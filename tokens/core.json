@@ -1,0 +1,34 @@
+{
+  "version": "0.3.0",
+  "gridUnit": "4px",
+  "radii": {
+    "none": "0px",
+    "xs": "2px",
+    "sm": "4px",
+    "md": "6px",
+    "lg": "8px"
+  },
+  "motion": {
+    "easeMechanical": "cubic-bezier(0.2, 0, 0, 1)",
+    "durationFast": "110ms",
+    "durationNormal": "160ms",
+    "durationSlow": "180ms"
+  },
+  "typography": {
+    "fontUi": "\"Segoe UI Variable Text\", \"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, sans-serif",
+    "fontData": "\"JetBrains Mono\", \"Cascadia Code\", Consolas, ui-monospace, monospace",
+    "fontDisplay": "\"Segoe UI Variable Display\", \"Segoe UI Variable\", \"Segoe UI\", system-ui, sans-serif"
+  },
+  "statusInvariant": {
+    "light": {
+      "success": "#2E7D4F",
+      "warning": "#B57814",
+      "danger": "#BA3434"
+    },
+    "dark": {
+      "success": "#4CC38A",
+      "warning": "#E5B54F",
+      "danger": "#F26D6D"
+    }
+  }
+}
