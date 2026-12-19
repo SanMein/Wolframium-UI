@@ -4,11 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wolframium UI — Дизайн-система для инженерных и аналитических интерфейсов</title>
-  <meta name="description" content="Спецификация, паспорта материальных семейств тем и план развития дизайн-системы Wolframium UI версии 0.3.">
+  <meta name="description" content="Спецификация, паспорта материальных семейств тем и план развития дизайн-системы Wolframium UI версии 0.3.1.1.">
+  <meta name="theme-color" content="#121417">
+  <meta name="application-name" content="Wolframium UI">
+  <meta name="color-scheme" content="dark light">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wolframium UI">
+  <meta property="og:title" content="Wolframium UI — дизайн-система для инженерных интерфейсов">
+  <meta property="og:description" content="Пять материальных семейств тем, 10 цветовых профилей, строгая сетка 4px. Открытая спецификация для плотных аналитических интерфейсов.">
+  <meta property="og:image" content="assets/icons/favicon.svg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Wolframium UI — дизайн-система">
+  <meta name="twitter:description" content="Пять материальных семейств тем для инженерных интерфейсов.">
+  <meta name="author" content="Wolframium UI">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/css/theme.css">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function(){try{var fam=['wolframium','uranium','aurum','argentum','cuprum'];var p=new URLSearchParams(location.search);var f=p.get('theme-family')||localStorage.getItem('wolframium-ui:family');var m=p.get('theme')||localStorage.getItem('wolframium-ui:mode');var d=document.documentElement;d.setAttribute('data-theme-family',fam.indexOf(f)>=0?f:'wolframium');d.setAttribute('data-theme',['light','dark'].indexOf(m)>=0?m:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));}catch(e){document.documentElement.setAttribute('data-theme-family','wolframium');document.documentElement.setAttribute('data-theme','dark');}})();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
@@ -21,7 +37,7 @@
           <path d="M4.5 6L7.2 14L10 8.5L12.8 14L15.5 6" stroke="var(--accent-primary)" stroke-width="1.6" stroke-linecap="square"/>
         </svg>
         <span>Wolframium UI</span>
-        <span class="brand-badge tabular">Версия 0.3</span>
+        <span class="brand-badge tabular">Версия 0.3.1.1</span>
       </a>
 
       <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
@@ -29,6 +45,7 @@
         <a class="nav-link" href="#lineup">Семейства</a>
         <a class="nav-link" href="#principles">Принципы</a>
         <a class="nav-link" href="#inspector">Токены</a>
+        <a class="nav-link" href="#companion">Экосистема</a>
         <a class="nav-link" href="#roadmap">План 0.4–0.5</a>
       </nav>
 
@@ -48,6 +65,9 @@
           </select>
           <button class="secondary-button" id="mode-toggle" type="button" aria-pressed="true">Режим: тёмный</button>
         </div>
+
+        <a class="secondary-button header-action" href="https://github.com/SanMein/Wolframium-UI" target="_blank" rel="noopener">Репозиторий</a>
+        <a class="primary-button header-action" href="#companion">Смотреть Elenetaria</a>
 
         <button class="secondary-button mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Меню</button>
       </div>
@@ -70,7 +90,7 @@
           <a class="secondary-button" href="#roadmap">План версий 0.4–0.5</a>
         </div>
         <div class="proof-strip">
-          <span>Версия 0.3</span>
+          <span>Версия 0.3.1.1</span>
           <span>·</span>
           <span>5 семейств и 10 цветовых профилей</span>
           <span>·</span>
@@ -144,6 +164,13 @@
           <span>Медь</span>
           <span class="element-symbol">Cu · 29</span>
         </button>
+      </div>
+
+      <div class="share-bar">
+        <span class="share-label">Поделиться:</span>
+        <button class="secondary-button" id="copy-share-link-2" type="button">Скопировать ссылку</button>
+        <a class="secondary-button" href="https://github.com/SanMein/Wolframium-UI" target="_blank" rel="noopener">GitHub</a>
+        <a class="secondary-button" href="https://github.com/SanMein/Elenetaria" target="_blank" rel="noopener">Elenetaria</a>
       </div>
     </section>
 
@@ -223,9 +250,54 @@
       </div>
     </section>
 
+    <section class="companion-panel" id="companion" aria-labelledby="companion-heading">
+      <div class="section-header">
+        <span class="section-index">05/ Экосистема</span>
+        <h2 class="section-title" id="companion-heading">Сопутствующий проект Elenetaria</h2>
+        <p class="section-desc">Elenetaria — интерактивная химическая энциклопедия, первоисточник дизайн-системы Wolframium UI. Демонстрирует все 10 цветовых профилей в working interface.</p>
+      </div>
+
+      <div class="companion-body">
+        <div class="companion-info">
+          <p>Elenetaria использует Wolframium UI как базовую дизайн-систему: периодическая таблица 118 элементов, карточки атомов, химические расчёты и справочные материалы. Все пять семейств тем проверены в реальном рабочем интерфейсе.</p>
+          <div class="hero-actions">
+            <a class="primary-button" href="https://github.com/SanMein/Elenetaria" target="_blank" rel="noopener">Открыть репозиторий</a>
+            <a class="secondary-button" href="https://sanmein.github.io/Elenetaria/" target="_blank" rel="noopener">Запустить в браузере</a>
+          </div>
+        </div>
+        <div class="companion-stats">
+          <div class="stat-item">
+            <strong class="mono">118</strong>
+            <span>элементов</span>
+          </div>
+          <div class="stat-item">
+            <strong class="mono">10</strong>
+            <span>профилей тем</span>
+          </div>
+          <div class="stat-item">
+            <strong class="mono">12</strong>
+            <span>инструментов</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="community-cta" id="community" aria-labelledby="community-heading">
+      <div class="community-inner">
+        <div>
+          <h2 class="section-title" id="community-heading">Участвуйте в развитии</h2>
+          <p class="section-desc">Изучите дорожную карту версий 0.4–0.5, предложите новые материальные семейства или помогите с тестированием контрастности.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="primary-button" href="https://github.com/SanMein/Wolframium-UI/issues" target="_blank" rel="noopener">Открыть Issues</a>
+          <a class="secondary-button" href="https://github.com/SanMein/Wolframium-UI/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener">Дорожная карта</a>
+        </div>
+      </div>
+    </section>
+
     <section class="roadmap-panel" id="roadmap" aria-labelledby="roadmap-heading">
       <div class="section-header">
-        <span class="section-index">05/ Дорожная карта развития</span>
+        <span class="section-index">06/ Дорожная карта развития</span>
         <h2 class="section-title" id="roadmap-heading">План работ на версии 0.4–0.5</h2>
         <p class="section-desc">Переход от базового эталона версии 0.3 к автоматизированной инфраструктуре тем и расширенной линейке элементов.</p>
       </div>
@@ -234,7 +306,7 @@
         <div class="roadmap-stage">
           <h3 class="principle-title">Версия 0.4 — Стабилизация и инфраструктура</h3>
           <ul class="roadmap-list">
-            <li><strong>Аудит и стабилизация эталона:</strong> устранение расхождений статусных токенов и фиксация расчёта <code>--accent-fill</code> во всех 10 профилях версии 0.3.</li>
+            <li><strong>Аудит и стабилизация эталона:</strong> устранение расхождений статусных токенов и фиксация расчёта <code>--accent-fill</code> во всех 10 профилях версии 0.3.1.1.</li>
             <li><strong>Генерация CSS из манифеста:</strong> сборка <code>assets/css/theme.css</code> из JSON-описаний в каталоге <code>tokens/</code> с помощью <code>scripts/build-tokens.mjs</code>.</li>
             <li><strong>Линтер токенов и визуальная регрессия:</strong> автоматическая проверка контраста WCAG 2.2 AA и рендер-контроль на <code>1440px</code> и <code>390px</code>.</li>
             <li><strong>Публичный playground:</strong> интерактивная среда проверки контраста и экспорта подмножеств CSS.</li>
@@ -255,9 +327,10 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <div>
+      <div class="footer-brand">
         <div class="brand-mark">Wolframium UI</div>
         <p class="section-desc">Открытая спецификация и библиотека токенов для прикладного и инженерного ПО.</p>
+        <p class="footer-contact">Связь: <a href="https://github.com/SanMein/Wolframium-UI">GitHub</a></p>
       </div>
       <div>
         <h3 class="footer-col-title">Спецификация</h3>
@@ -265,10 +338,11 @@
           <li><a href="#overview">Обзор системы</a></li>
           <li><a href="#lineup">Материальные семейства</a></li>
           <li><a href="#inspector">Таблица токенов</a></li>
+          <li><a href="#principles">Принципы</a></li>
         </ul>
       </div>
       <div>
-        <h3 class="footer-col-title">Семейства 0.3</h3>
+        <h3 class="footer-col-title">Семейства 0.3.1.1</h3>
         <ul class="footer-links">
           <li><a href="#card-wolframium">Вольфрам (W)</a></li>
           <li><a href="#card-uranium">Уран (U)</a></li>
@@ -283,6 +357,7 @@
           <li><a href="docs/SPECIFICATION.md">Единая спецификация</a></li>
           <li><a href="docs/ROADMAP.md">План 0.4–0.5</a></li>
           <li><a href="docs/GOVERNANCE.md">Управление и QA</a></li>
+          <li><a href="https://github.com/SanMein/Elenetaria">Elenetaria</a></li>
         </ul>
       </div>
       <div>
@@ -291,11 +366,12 @@
           <li><a href="scripts/build-tokens.mjs">Сборка токенов</a></li>
           <li><a href="scripts/lint-tokens.mjs">Линтер контраста</a></li>
           <li><a href="scripts/check-project.mjs">Аудит проекта</a></li>
+          <li><a href="scripts/visual-qa.mjs">Визуальный QA</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Wolframium UI · Текущая версия спецификации: 0.3</span>
+      <span>© 2026 Wolframium UI · Текущая версия спецификации: 0.3.1.1</span>
       <span>Открытый исходный код · Работает локально без подключения к сети</span>
     </div>
   </footer>

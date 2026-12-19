@@ -251,6 +251,18 @@ function bindEvents() {
     });
   }
 
+  const copyLinkBtn2 = document.getElementById("copy-share-link-2");
+  if (copyLinkBtn2) {
+    copyLinkBtn2.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast("Ссылка на спецификацию скопирована в буфер обмена.");
+      } catch {
+        showToast("Не удалось обратиться к буферу обмена. Скопируйте адрес из строки браузера.");
+      }
+    });
+  }
+
   const closeModalBtn = document.getElementById("close-modal");
   if (closeModalBtn) {
     closeModalBtn.addEventListener("click", closeFamilyModal);

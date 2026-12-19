@@ -1,4 +1,4 @@
-const CACHE_NAME = "wolframium-ui-v0.3";
+const CACHE_NAME = "wolframium-ui-v0.3.1.1";
 const ASSETS = [
   "./",
   "./index.html",
