@@ -16,7 +16,7 @@
   --font-display: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
 }
 
-/* Wolframium (Default) */
+/* Профиль по умолчанию: wolframium dark */
 :root,
 :root[data-theme-family="wolframium"][data-theme="dark"] {
   color-scheme: dark;
@@ -34,12 +34,13 @@
   --status-success: #4CC38A;
   --status-warning: #E5B54F;
   --status-danger: #F26D6D;
-  --accent-filament: #F08A3C;
-  --accent-filament-hover: #F59B56;
-  --accent-filament-active: #DC7628;
+  --accent-wolframium: #F08A3C;
+  --accent-wolframium-hover: #F59B56;
+  --accent-wolframium-active: #DC7628;
   --accent-alloy: #6EA0CC;
 }
 
+/* Wolframium (light) */
 :root[data-theme-family="wolframium"][data-theme="light"] {
   color-scheme: light;
   --bg-canvas: #ECEEEF;
@@ -54,11 +55,11 @@
   --text-secondary: #565E69;
   --text-disabled: #8F98A3;
   --status-success: #2E7D4F;
-  --status-warning: #B27B16;
-  --status-danger: #C43838;
-  --accent-filament: #C85A17;
-  --accent-filament-hover: #B04D12;
-  --accent-filament-active: #99410E;
+  --status-warning: #8F5F0C;
+  --status-danger: #BA3434;
+  --accent-wolframium: #C85A17;
+  --accent-wolframium-hover: #B04D12;
+  --accent-wolframium-active: #99410E;
   --accent-alloy: #3B668C;
 }
 
@@ -77,7 +78,7 @@
   --text-secondary: #505C52;
   --text-disabled: #88948A;
   --status-success: #2B754A;
-  --status-warning: #B57814;
+  --status-warning: #8F5F0C;
   --status-danger: #BA3434;
   --accent-uranium: #2F7A3E;
   --accent-uranium-hover: #256331;
@@ -122,7 +123,7 @@
   --text-secondary: #5C574E;
   --text-disabled: #948E82;
   --status-success: #2D754A;
-  --status-warning: #B57814;
+  --status-warning: #8F5F0C;
   --status-danger: #B83535;
   --accent-aurum: #9A7424;
   --accent-aurum-hover: #82611C;
@@ -167,7 +168,7 @@
   --text-secondary: #525862;
   --text-disabled: #8D949E;
   --status-success: #28754B;
-  --status-warning: #AD7615;
+  --status-warning: #8F5F0C;
   --status-danger: #BA3434;
   --accent-argentum: #2B3038;
   --accent-argentum-hover: #1B1F24;
@@ -212,7 +213,7 @@
   --text-secondary: #5E554D;
   --text-disabled: #968C82;
   --status-success: #2B754A;
-  --status-warning: #B57814;
+  --status-warning: #8F5F0C;
   --status-danger: #BA3434;
   --accent-cuprum: #B5542D;
   --accent-cuprum-hover: #9C4522;
@@ -242,13 +243,38 @@
   --accent-patina: #45B5A2;
 }
 
-:root,
-:root[data-theme-family="wolframium"] { --accent-primary: var(--accent-filament); --accent-secondary: var(--accent-alloy); }
-:root[data-theme-family="uranium"] { --accent-primary: var(--accent-uranium); --accent-secondary: var(--accent-isotope); }
-:root[data-theme-family="aurum"] { --accent-primary: var(--accent-aurum); --accent-secondary: var(--accent-bronze); }
-:root[data-theme-family="argentum"] { --accent-primary: var(--accent-argentum); --accent-secondary: var(--accent-ice); }
-:root[data-theme-family="cuprum"] { --accent-primary: var(--accent-cuprum); --accent-secondary: var(--accent-patina); }
+/* Фиксация максимального радиуса на уровне семейства */
+:root[data-theme-family="uranium"],
+:root[data-theme-family="aurum"],
+:root[data-theme-family="argentum"],
+:root[data-theme-family="cuprum"] {
+  --radius-lg: 6px;
+}
 
+/* Маппинг акцентных токенов */
+:root,
+:root[data-theme-family="wolframium"] {
+  --accent-primary: var(--accent-wolframium);
+  --accent-secondary: var(--accent-alloy);
+}
+:root[data-theme-family="uranium"] {
+  --accent-primary: var(--accent-uranium);
+  --accent-secondary: var(--accent-isotope);
+}
+:root[data-theme-family="aurum"] {
+  --accent-primary: var(--accent-aurum);
+  --accent-secondary: var(--accent-bronze);
+}
+:root[data-theme-family="argentum"] {
+  --accent-primary: var(--accent-argentum);
+  --accent-secondary: var(--accent-ice);
+}
+:root[data-theme-family="cuprum"] {
+  --accent-primary: var(--accent-cuprum);
+  --accent-secondary: var(--accent-patina);
+}
+
+/* Семантические алиасы */
 :root {
   --bg: var(--bg-canvas);
   --panel: var(--bg-surface);
@@ -265,6 +291,11 @@
   --success: var(--status-success);
   --warning: var(--status-warning);
   --danger: var(--status-danger);
+  --focus: var(--text-primary);
+  --radius: var(--radius-lg);
+  --radius-card: var(--radius-md);
+  --radius-control: var(--radius-sm);
+  --radius-chip: var(--radius-xs);
   --specular-inset: inset 0 1px 0 var(--specular-top);
 }
 
@@ -275,6 +306,8 @@
   --accent-fill-pressed: color-mix(in srgb, var(--accent-fill) 72%, var(--text-primary));
   --accent-text: color-mix(in srgb, var(--accent) 88%, var(--text-primary));
   --accent-text-hover: color-mix(in srgb, var(--accent) 74%, var(--text-primary));
+  --shadow: 0 4px 12px color-mix(in srgb, var(--text-primary) 10%, transparent), 0 0 0 1px var(--border-subtle);
+  --scrim: color-mix(in srgb, var(--text-primary) 38%, transparent);
 }
 
 :root[data-theme="dark"] {
@@ -284,6 +317,34 @@
   --accent-fill-pressed: color-mix(in srgb, var(--accent) 82%, var(--bg-canvas));
   --accent-text: var(--accent);
   --accent-text-hover: color-mix(in srgb, var(--accent) 82%, var(--text-primary));
+  --shadow: 0 8px 24px color-mix(in srgb, var(--bg-canvas) 62%, transparent), 0 0 0 1px var(--border-subtle);
+  --scrim: color-mix(in srgb, var(--bg-canvas) 72%, transparent);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 30%, var(--panel));
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+*, *::before, *::after {
+  transition-timing-function: var(--ease-mechanical);
+  animation-timing-function: var(--ease-mechanical);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Базовые компоненты */
@@ -300,7 +361,7 @@
   font-size: 13px;
   font-weight: 600;
   border: 1px solid transparent;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
   box-shadow: var(--specular-inset);
   cursor: pointer;
   transition: background-color var(--duration-fast) var(--ease-mechanical);
@@ -327,7 +388,7 @@
   font-size: 13px;
   font-weight: 500;
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
   box-shadow: var(--specular-inset);
   cursor: pointer;
   transition: background-color var(--duration-fast) var(--ease-mechanical), border-color var(--duration-fast) var(--ease-mechanical);
@@ -351,7 +412,7 @@
   font-size: 13px;
   border: 1px solid var(--line);
   border-bottom-color: var(--line-strong);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
   outline: none;
   transition: border-color var(--duration-fast) var(--ease-mechanical), box-shadow var(--duration-fast) var(--ease-mechanical);
 }
