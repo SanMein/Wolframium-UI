@@ -1,316 +1,436 @@
-import { applyTheme, getThemeState, initTheme } from "./theme.js";
+/* Wolframium UI: логика страницы.
+   Меню, подсветка разделов, живой образец, паспорт семейства, вкладки, горячие клавиши, офлайн-режим.
+   Пользовательские значения никогда не вставляются в разметку как HTML: узлы создаются через textContent. */
 
-const TOKEN_ROWS = [
-  { token: "--bg-canvas", group: "Поверхности", role: "Корневой фон окна приложения (слой 0)" },
-  { token: "--bg-surface", group: "Поверхности", role: "Основные панели и карточки (слой 1)" },
-  { token: "--bg-elevated", group: "Поверхности", role: "Вложенные блоки и поля ввода (слой 2)" },
-  { token: "--bg-hover", group: "Состояния", role: "Подсветка строки или кнопки при наведении" },
-  { token: "--border-subtle", group: "Границы", role: "Базовый разделитель толщиной 1px" },
-  { token: "--border-strong", group: "Границы", role: "Усиленная рамка контролов и таблиц" },
-  { token: "--text-primary", group: "Типографика", role: "Основной текст и заголовки" },
-  { token: "--text-secondary", group: "Типографика", role: "Подписи, метаданные и пояснения" },
-  { token: "--accent-primary", group: "Акценты", role: "Главный акцент семейства (лимит 5% площади)" },
-  { token: "--accent-secondary", group: "Акценты", role: "Системный вторичный акцент (часть лимита 10%)" },
-  { token: "--status-success", group: "Статусы", role: "Инвариант подтверждения и стабильного состояния" },
-  { token: "--status-warning", group: "Статусы", role: "Инвариант предупреждения и ранней версии" },
-  { token: "--status-danger", group: "Статусы", role: "Инвариант ошибки и критического сбоя" }
+const theme = window.WolframiumTheme;
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+/* ---------- Вспомогательные функции ---------- */
+
+function el(tag, options = {}, children = []) {
+  const node = document.createElement(tag);
+  if (options.className) node.className = options.className;
+  if (options.text !== undefined) node.textContent = options.text;
+  for (const [name, value] of Object.entries(options.attrs || {})) node.setAttribute(name, value);
+  for (const child of [].concat(children)) if (child) node.append(child);
+  return node;
+}
+
+let toastTimer = null;
+function showToast(message) {
+  const toast = $('#toast');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add('is-visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2400);
+}
+
+async function copyText(text, successMessage) {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(successMessage);
+  } catch {
+    showToast('Не удалось обратиться к буферу обмена. Выделите текст вручную и скопируйте его.');
+  }
+}
+
+const formatRatio = (value) => `${value.toFixed(2).replace('.', ',')}:1`;
+
+function isTypingTarget(target) {
+  return Boolean(target && (target.closest?.('input, textarea, select') || target.isContentEditable));
+}
+
+/* Вкладки: roving tabindex, стрелки, Home и End. */
+function initTabs(tablist, onChange) {
+  const tabs = $$('[role="tab"]', tablist);
+
+  function select(tab, moveFocus = false) {
+    for (const item of tabs) {
+      const active = item === tab;
+      item.setAttribute('aria-selected', String(active));
+      item.tabIndex = active ? 0 : -1;
+      const panel = document.getElementById(item.getAttribute('aria-controls'));
+      if (panel) panel.hidden = !active;
+    }
+    if (moveFocus) tab.focus();
+    onChange?.(tab);
+  }
+
+  tablist.addEventListener('click', (event) => {
+    const tab = event.target.closest('[role="tab"]');
+    if (tab) select(tab);
+  });
+
+  tablist.addEventListener('keydown', (event) => {
+    const index = tabs.indexOf(document.activeElement);
+    if (index < 0) return;
+    let next = null;
+    if (event.key === 'ArrowRight') next = tabs[(index + 1) % tabs.length];
+    else if (event.key === 'ArrowLeft') next = tabs[(index - 1 + tabs.length) % tabs.length];
+    else if (event.key === 'Home') next = tabs[0];
+    else if (event.key === 'End') next = tabs[tabs.length - 1];
+    if (next) {
+      event.preventDefault();
+      event.stopPropagation();
+      select(next, true);
+    }
+  });
+
+  return { select, tabs };
+}
+
+/* ---------- Мобильное меню ---------- */
+
+function initMenu() {
+  const button = $('#mobile-menu-btn');
+  const menu = $('#header-menu');
+  if (!button || !menu) return;
+
+  const setOpen = (open) => {
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    const long = $('.btn-long', button);
+    if (long) long.textContent = open ? 'Закрыть меню' : 'Открыть меню';
+    menu.classList.toggle('is-open', open);
+  };
+
+  button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+  menu.addEventListener('click', (event) => {
+    if (event.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.classList.contains('is-open')) {
+      setOpen(false);
+      button.focus();
+    }
+  });
+}
+
+/* ---------- Подсветка текущего раздела в навигации ---------- */
+
+function initScrollSpy() {
+  const links = new Map($$('.main-nav .nav-link').map((link) => [link.getAttribute('href').slice(1), link]));
+  const sections = [...links.keys()].map((id) => document.getElementById(id)).filter(Boolean);
+  if (!sections.length) return;
+
+  const mark = (id) => links.forEach((link, key) => {
+    if (key === id) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
+  mark('hero');
+
+  if (!('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) if (entry.isIntersecting) mark(entry.target.id);
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach((section) => observer.observe(section));
+}
+
+/* ---------- Переход к карточкам семейств ---------- */
+
+function highlightCard(id) {
+  const card = document.getElementById(id);
+  if (!card) return;
+  card.classList.add('is-highlighted');
+  setTimeout(() => card.classList.remove('is-highlighted'), 1200);
+}
+
+function initCardLinks() {
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="#card-"]');
+    if (link) highlightCard(link.getAttribute('href').slice(1));
+  });
+  if (location.hash.startsWith('#card-')) setTimeout(() => highlightCard(location.hash.slice(1)), 300);
+}
+
+/* ---------- Живой образец ---------- */
+
+function initSpecimen() {
+  const table = $('#specimen-table');
+  if (!table) return;
+  const rows = $$('tbody tr', table);
+  const filter = $('#specimen-filter');
+  const empty = $('#specimen-empty');
+
+  function readRow(row) {
+    const cells = $$('td', row);
+    const z = Number.parseInt(cells[1].textContent, 10);
+    const mass = Number.parseFloat(cells[2].textContent.replace(',', '.'));
+    return { z, neutrons: Math.round(mass) - z };
+  }
+
+  function sync() {
+    const { family } = theme.get();
+    for (const row of rows) {
+      const active = row.dataset.rowFamily === family;
+      $('.row-link', row).setAttribute('aria-pressed', String(active));
+      if (active) {
+        const { z, neutrons } = readRow(row);
+        $('#count-p').textContent = String(z);
+        $('#count-n').textContent = String(neutrons);
+        $('#count-e').textContent = String(z);
+      }
+    }
+    $$('.dock-tile').forEach((tile) => {
+      if (tile.dataset.dock === family) tile.setAttribute('aria-current', 'true');
+      else tile.removeAttribute('aria-current');
+    });
+  }
+
+  function applyFilter() {
+    const query = (filter?.value || '').trim().toLowerCase();
+    let visible = 0;
+    for (const row of rows) {
+      const match = !query || row.textContent.toLowerCase().includes(query);
+      row.hidden = !match;
+      if (match) visible += 1;
+    }
+    if (empty) empty.hidden = visible > 0;
+  }
+
+  table.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-apply-family]');
+    if (button) theme.apply(button.dataset.applyFamily, theme.get().mode);
+  });
+  filter?.addEventListener('input', applyFilter);
+  $('#specimen-reset')?.addEventListener('click', () => {
+    if (filter) filter.value = '';
+    applyFilter();
+    filter?.focus();
+  });
+
+  document.addEventListener('wolframium:theme-change', sync);
+  sync();
+}
+
+/* ---------- Сопутствующий инструмент ---------- */
+
+function initCompanionTabs() {
+  const list = $('#companion .tabs');
+  if (list) initTabs(list);
+}
+
+/* ---------- Паспорт семейства ---------- */
+
+const CONTRAST_ROWS = [
+  { key: 'textPrimary', label: 'Основной текст на поверхности', threshold: 7 },
+  { key: 'textSecondary', label: 'Вторичный текст на поверхности', threshold: 4.5 },
+  { key: 'onAccent', label: 'Текст кнопки на заливке акцента', threshold: 7 },
+  { key: 'accentText', label: 'Акцентный текст на поверхности', threshold: 4.5 },
+  { key: 'success', label: 'Статус «Принято» на поверхности', threshold: 4.5 },
+  { key: 'warning', label: 'Статус «Предупреждение» на поверхности', threshold: 4.5 },
+  { key: 'danger', label: 'Статус «Ошибка» на поверхности', threshold: 4.5 }
 ];
 
-let familiesData = [];
-let toastTimer = null;
-
-function showToast(message) {
-  const el = document.getElementById("toast");
-  if (!el) return;
-  el.textContent = message;
-  el.classList.add("is-visible");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    el.classList.remove("is-visible");
-  }, 2400);
+let registry = null;
+async function loadRegistry() {
+  if (registry) return registry;
+  const response = await fetch('assets/data/families.json');
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  registry = await response.json();
+  return registry;
 }
 
-function escapeHtml(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
+function initPassport() {
+  const dialog = $('#passport');
+  if (!dialog) return;
+  const tokensBody = $('#passport-tokens');
+  const filter = $('#passport-filter');
+  let currentId = null;
+  const tabControl = initTabs($('[role="tablist"]', dialog));
 
-function getComputedTokenValue(tokenName) {
-  return getComputedStyle(document.documentElement).getPropertyValue(tokenName).trim() || "—";
-}
+  const cssFor = (family) => ['dark', 'light'].map((mode) => {
+    const data = family.modes[mode];
+    const lines = [`:root[data-theme-family="${family.id}"][data-theme="${mode}"] {`, `  color-scheme: ${data.colorScheme};`];
+    for (const [name, value] of Object.entries(data.tokens)) lines.push(`  ${name}: ${value};`);
+    lines.push('}');
+    return lines.join('\n');
+  }).join('\n\n');
 
-function renderTokenTable(filterText = "") {
-  const tbody = document.getElementById("tokens-tbody");
-  if (!tbody) return;
-
-  const query = filterText.trim().toLowerCase();
-  const filtered = TOKEN_ROWS.filter(
-    (row) =>
-      row.token.toLowerCase().includes(query) ||
-      row.group.toLowerCase().includes(query) ||
-      row.role.toLowerCase().includes(query)
-  );
-
-  if (filtered.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="4">Совпадений не найдено. Очистите строку фильтра для отображения всех токенов.</td></tr>`;
-    return;
+  function tokenCell(value) {
+    const swatch = el('span', { className: 'swatch', attrs: { 'aria-hidden': 'true' } });
+    swatch.style.setProperty('--swatch', value);
+    return el('td', {}, el('span', { className: 'token-cell' }, [swatch, el('span', { className: 'mono', text: value })]));
   }
 
-  tbody.innerHTML = filtered
-    .map((row) => {
-      const val = getComputedTokenValue(row.token);
-      return `
-        <tr>
-          <td class="mono">${escapeHtml(row.token)}</td>
-          <td>${escapeHtml(row.group)}</td>
-          <td>
-            <span class="token-chip">
-              <span class="token-color-box" style="background: var(${escapeHtml(row.token)})"></span>
-              <span class="mono">${escapeHtml(val)}</span>
-            </span>
-          </td>
-          <td>${escapeHtml(row.role)}</td>
-        </tr>
-      `;
-    })
-    .join("");
-}
+  function renderTokens(family) {
+    tokensBody.replaceChildren();
+    const names = Object.keys(family.modes.dark.tokens);
+    for (const name of names) {
+      const tr = el('tr', { attrs: { 'data-token': name } });
+      tr.append(el('td', { className: 'mono', text: name }), tokenCell(family.modes.light.tokens[name]), tokenCell(family.modes.dark.tokens[name]));
+      tokensBody.append(tr);
+    }
+    for (const name of Object.keys(family.modes.dark.derived)) {
+      const tr = el('tr', { attrs: { 'data-token': name } });
+      tr.append(el('td', { className: 'mono', text: `${name} (расчётный)` }), tokenCell(family.modes.light.derived[name]), tokenCell(family.modes.dark.derived[name]));
+      tokensBody.append(tr);
+    }
+    applyTokenFilter();
+  }
 
-function renderFamilies(data) {
-  const grid = document.getElementById("families-grid");
-  if (!grid) return;
+  function applyTokenFilter() {
+    const query = (filter.value || '').trim().toLowerCase();
+    const rows = $$('tr', tokensBody);
+    let visible = 0;
+    for (const row of rows) {
+      const match = !query || row.dataset.token.toLowerCase().includes(query);
+      row.hidden = !match;
+      if (match) visible += 1;
+    }
+    $('#passport-count').textContent = `${visible} из ${rows.length}`;
+    $('#passport-empty').hidden = visible > 0;
+  }
 
-  grid.innerHTML = data
-    .map((item) => {
-      const palette = item.dark;
-      const isPlanned = item.stage === "planned";
-      return `
-        <article class="family-card" id="card-${escapeHtml(item.id)}" data-card-family="${escapeHtml(item.id)}">
-          <div class="card-top">
-            <span class="card-index">${escapeHtml(item.index)} / ${escapeHtml(item.symbol)} (Z=${escapeHtml(item.atomicNumber)})</span>
-            <span class="status-pill ${isPlanned ? "is-planned" : "is-stable"}">${escapeHtml(item.stageLabel)}</span>
-          </div>
-          <h3 class="principle-title">${escapeHtml(item.name)} (${escapeHtml(item.latinName)})</h3>
-          <p class="section-desc">${escapeHtml(item.description)}</p>
-          <div class="swatch-row" aria-label="Палитра тёмного режима семейства ${escapeHtml(item.name)}">
-            <span class="swatch-cell" style="background:${escapeHtml(palette.canvas)}" title="Фон окна"></span>
-            <span class="swatch-cell" style="background:${escapeHtml(palette.surface)}" title="Поверхность панели"></span>
-            <span class="swatch-cell" style="background:${escapeHtml(palette.elevated)}" title="Вложенный блок"></span>
-            <span class="swatch-cell" style="background:${escapeHtml(palette.accentPrimary)}" title="Главный акцент"></span>
-            <span class="swatch-cell" style="background:${escapeHtml(palette.accentSecondary)}" title="Системный акцент"></span>
-          </div>
-          ${item.id === "uranium" ? `<div class="uranium-ticks" aria-hidden="true"></div>` : ""}
-          <div class="card-actions">
-            ${
-              isPlanned
-                ? `<a class="secondary-button" href="#roadmap">План в 0.4–0.5</a>`
-                : `<button class="primary-button" type="button" data-apply-family="${escapeHtml(item.id)}">Применить профиль</button>
-                   <button class="secondary-button" type="button" data-inspect-family="${escapeHtml(item.id)}">Паспорт CSS</button>`
-            }
-          </div>
-        </article>
-      `;
-    })
-    .join("");
-}
-
-function openFamilyModal(familyId) {
-  const item = familiesData.find((f) => f.id === familyId);
-  const modal = document.getElementById("spec-modal");
-  if (!item || !modal) return;
-
-  document.getElementById("modal-title").textContent = `Паспорт семейства «${item.name}» (${item.latinName}, Z=${item.atomicNumber})`;
-  document.getElementById("modal-feature").textContent = `Конструктивная особенность: ${item.feature}`;
-  document.getElementById("modal-code").textContent = `:root[data-theme-family="${item.id}"][data-theme="dark"] {
-  --bg-canvas: ${item.dark.canvas};
-  --bg-surface: ${item.dark.surface};
-  --bg-elevated: ${item.dark.elevated};
-  --border-subtle: ${item.dark.borderSubtle};
-  --border-strong: ${item.dark.borderStrong};
-  --text-primary: ${item.dark.textPrimary};
-  --text-secondary: ${item.dark.textSecondary};
-  --accent-primary: ${item.dark.accentPrimary};
-  --accent-secondary: ${item.dark.accentSecondary};
-}`;
-
-  modal.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
-}
-
-function closeFamilyModal() {
-  const modal = document.getElementById("spec-modal");
-  if (!modal) return;
-  modal.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-}
-
-async function loadFamilies() {
-  try {
-    const response = await fetch("assets/data/families.json");
-    if (!response.ok) throw new Error("HTTP error");
-    const json = await response.json();
-    familiesData = json.families || [];
-    renderFamilies(familiesData);
-  } catch {
-    const grid = document.getElementById("families-grid");
-    if (grid) {
-      grid.innerHTML = `<p>Не удалось загрузить реестр семейств. Запустите проект через локальный HTTP-сервер для чтения JSON-файлов.</p>`;
+  function renderContrast(family, exceptions) {
+    const body = $('#passport-contrast');
+    body.replaceChildren();
+    for (const row of CONTRAST_ROWS) {
+      const tr = el('tr');
+      tr.append(el('td', { text: row.label }), el('td', { className: 'is-num mono', text: `${String(row.threshold).replace('.', ',')}:1` }));
+      for (const mode of ['light', 'dark']) {
+        const value = family.modes[mode].contrast[row.key];
+        const cell = el('td', { className: 'is-num mono', text: formatRatio(value) });
+        if (value < row.threshold) {
+          const known = exceptions.some((e) => e.family === family.id && e.mode === mode && e.pair === row.key);
+          cell.append(' ', el('span', { className: 'badge is-warning', text: known ? 'зафиксированное расхождение' : 'ниже порога' }));
+        }
+        tr.append(cell);
+      }
+      body.append(tr);
     }
   }
-}
 
-function bindEvents() {
-  const familySelect = document.getElementById("family-select");
-  if (familySelect) {
-    familySelect.addEventListener("change", (event) => {
-      const { mode } = getThemeState();
-      applyTheme(event.target.value, mode);
-    });
+  function renderFacts(family) {
+    const facts = $('#passport-facts');
+    facts.replaceChildren();
+    const items = [
+      ['Референс', family.reference],
+      ['Конструктивная особенность', family.feature],
+      ['Максимальный радиус', family.radiusLg],
+      ['Акценты семейства', `${family.accentPrimaryToken}, ${family.accentSecondaryToken}`]
+    ];
+    for (const [term, value] of items) {
+      facts.append(el('div', {}, [el('dt', { text: term }), el('dd', { className: term === 'Акценты семейства' || term === 'Максимальный радиус' ? 'mono' : '', text: value })]));
+    }
   }
 
-  const modeToggle = document.getElementById("mode-toggle");
-  if (modeToggle) {
-    modeToggle.addEventListener("click", () => {
-      const { family, mode } = getThemeState();
-      applyTheme(family, mode === "dark" ? "light" : "dark");
-    });
-  }
-
-  document.querySelectorAll(".jump-tile").forEach((tile) => {
-    tile.addEventListener("click", () => {
-      const targetFamily = tile.dataset.family;
-      const { mode } = getThemeState();
-      applyTheme(targetFamily, mode);
-
-      const card = document.getElementById(`card-${targetFamily}`);
-      if (card) {
-        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        card.classList.add("is-highlighted");
-        setTimeout(() => card.classList.remove("is-highlighted"), 1200);
-      }
-    });
-  });
-
-  document.addEventListener("click", (event) => {
-    const applyBtn = event.target.closest("[data-apply-family]");
-    if (applyBtn) {
-      const { mode } = getThemeState();
-      applyTheme(applyBtn.dataset.applyFamily, mode);
-      showToast("Профиль оформления применён к текущей странице.");
+  async function open(id, { focusFilter = false } = {}) {
+    let data;
+    try {
+      data = await loadRegistry();
+    } catch {
+      showToast('Не удалось загрузить реестр семейств. Откройте страницу через HTTP-сервер, а не как файл.');
       return;
     }
+    const familyId = id === 'current' ? theme.get().family : id;
+    const family = data.families.find((item) => item.id === familyId);
+    if (!family) return;
+    currentId = family.id;
 
-    const inspectBtn = event.target.closest("[data-inspect-family]");
-    if (inspectBtn) {
-      openFamilyModal(inspectBtn.dataset.inspectFamily);
+    $('#passport-kicker').textContent = `${family.index} · ${family.symbol} · Z = ${family.atomicNumber} · ${family.category}`;
+    $('#passport-title').textContent = `Семейство «${family.name}» (${family.latinName})`;
+    $('#passport-desc').textContent = family.description;
+    renderFacts(family);
+    renderTokens(family);
+    renderContrast(family, data.exceptions || []);
+    $('#passport-css').textContent = cssFor(family);
+
+    if (!dialog.open) dialog.showModal();
+    if (focusFilter) {
+      tabControl.select(tabControl.tabs[0]);
+      filter.focus();
     }
+  }
+
+  async function step(delta) {
+    const data = await loadRegistry();
+    const index = data.families.findIndex((item) => item.id === currentId);
+    const next = data.families[(index + delta + data.families.length) % data.families.length];
+    open(next.id);
+  }
+
+  document.addEventListener('click', (event) => {
+    const trigger = event.target.closest('[data-open-passport]');
+    if (trigger) open(trigger.dataset.openPassport);
   });
 
-  const tokenSearch = document.getElementById("token-filter");
-  if (tokenSearch) {
-    tokenSearch.addEventListener("input", (event) => {
-      renderTokenTable(event.target.value);
-    });
-  }
-
-  const globalSearch = document.getElementById("global-search-input");
-  if (globalSearch) {
-    globalSearch.addEventListener("input", (event) => {
-      if (tokenSearch) {
-        tokenSearch.value = event.target.value;
-      }
-      renderTokenTable(event.target.value);
-    });
-  }
-
-  const copyCssBtn = document.getElementById("copy-modal-css");
-  if (copyCssBtn) {
-    copyCssBtn.addEventListener("click", async () => {
-      const code = document.getElementById("modal-code")?.textContent || "";
-      try {
-        await navigator.clipboard.writeText(code);
-        showToast("Фрагмент CSS-токенов скопирован в буфер обмена.");
-      } catch {
-        showToast("Не удалось скопировать текст. Выделите блок кода вручную.");
-      }
-    });
-  }
-
-  const copyLinkBtn = document.getElementById("copy-share-link");
-  if (copyLinkBtn) {
-    copyLinkBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        showToast("Ссылка на спецификацию скопирована в буфер обмена.");
-      } catch {
-        showToast("Не удалось обратиться к буферу обмена. Скопируйте адрес из строки браузера.");
-      }
-    });
-  }
-
-  const copyLinkBtn2 = document.getElementById("copy-share-link-2");
-  if (copyLinkBtn2) {
-    copyLinkBtn2.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        showToast("Ссылка на спецификацию скопирована в буфер обмена.");
-      } catch {
-        showToast("Не удалось обратиться к буферу обмена. Скопируйте адрес из строки браузера.");
-      }
-    });
-  }
-
-  const closeModalBtn = document.getElementById("close-modal");
-  if (closeModalBtn) {
-    closeModalBtn.addEventListener("click", closeFamilyModal);
-  }
-
-  const modalOverlay = document.getElementById("spec-modal");
-  if (modalOverlay) {
-    modalOverlay.addEventListener("click", (event) => {
-      if (event.target === modalOverlay) {
-        closeFamilyModal();
-      }
-    });
-  }
-
-  const mobileMenuBtn = document.getElementById("mobile-menu-btn");
-  const mainNav = document.getElementById("main-nav");
-  if (mobileMenuBtn && mainNav) {
-    mobileMenuBtn.addEventListener("click", () => {
-      const expanded = mobileMenuBtn.getAttribute("aria-expanded") === "true";
-      mobileMenuBtn.setAttribute("aria-expanded", String(!expanded));
-      mainNav.classList.toggle("is-open", !expanded);
-    });
-  }
-
-  document.addEventListener("keydown", (event) => {
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
-      event.preventDefault();
-      globalSearch?.focus();
-    } else if (event.key === "/" && document.activeElement?.tagName !== "INPUT") {
-      event.preventDefault();
-      tokenSearch?.focus();
-    } else if (event.key === "Escape") {
-      closeFamilyModal();
-    }
+  filter.addEventListener('input', applyTokenFilter);
+  $('#passport-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+  $('#passport-prev').addEventListener('click', () => step(-1));
+  $('#passport-next').addEventListener('click', () => step(1));
+  $('#passport-copy').addEventListener('click', () => copyText($('#passport-css').textContent, 'Фрагмент CSS-токенов скопирован в буфер обмена.'));
+  $('#passport-apply').addEventListener('click', () => {
+    theme.apply(currentId, theme.get().mode);
+    showToast('Профиль применён к странице.');
   });
 
-  document.addEventListener("wolframium:theme-change", () => {
-    renderTokenTable(tokenSearch?.value || "");
+  dialog.addEventListener('keydown', (event) => {
+    if (isTypingTarget(event.target) || event.target.closest('[role="tablist"]')) return;
+    if (event.key === 'ArrowLeft') { event.preventDefault(); step(-1); }
+    else if (event.key === 'ArrowRight') { event.preventDefault(); step(1); }
+  });
+
+  return { open, dialog, filter };
+}
+
+/* ---------- Быстрый старт ---------- */
+
+function initQuickstart() {
+  const dialog = $('#quickstart');
+  if (!dialog) return;
+  $$('[data-open-quickstart]').forEach((button) => button.addEventListener('click', () => dialog.showModal()));
+  $('#quickstart-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+  $('#quickstart-copy').addEventListener('click', () => copyText($('#quickstart-code').textContent, 'Пример подключения скопирован в буфер обмена.'));
+}
+
+/* ---------- Ссылка на страницу ---------- */
+
+function initShare() {
+  $('#copy-share-link')?.addEventListener('click', () => {
+    const url = `${location.origin}${location.pathname}`;
+    copyText(url, 'Ссылка на страницу скопирована в буфер обмена.');
   });
 }
 
-document.addEventListener("DOMContentLoaded", async () => {
-  initTheme();
-  bindEvents();
-  await loadFamilies();
-  renderTokenTable();
+/* ---------- Горячие клавиши ---------- */
 
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("service-worker.js").catch(() => {});
+function initShortcuts(passport) {
+  document.addEventListener('keydown', (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      passport?.open('current', { focusFilter: true });
+      return;
+    }
+    if (event.key === '/' && !isTypingTarget(event.target)) {
+      event.preventDefault();
+      if (passport?.dialog.open) passport.filter.focus();
+      else $('#specimen-filter')?.focus();
+    }
+  });
+}
+
+/* ---------- Запуск ---------- */
+
+function start() {
+  initMenu();
+  initScrollSpy();
+  initCardLinks();
+  initSpecimen();
+  initCompanionTabs();
+  initQuickstart();
+  initShare();
+  const passport = initPassport();
+  initShortcuts(passport);
+
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('service-worker.js').catch(() => { /* офлайн-режим недоступен, страница работает онлайн */ });
   }
-});
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+else start();

@@ -1,79 +1,107 @@
-// Контроллер переключения профилей Wolframium UI
-const STORAGE_FAMILY_KEY = "wolframium-ui:family";
-const STORAGE_MODE_KEY = "wolframium-ui:mode";
+/* Контроллер профилей Wolframium UI.
+   Подключается обычным скриптом в <head>, чтобы атрибуты data-theme-family и data-theme
+   были заданы до первой отрисовки. Отвечает за выбор профиля, сохранение выбора в localStorage
+   и синхронизацию метаданных PWA (theme-color и манифест текущего профиля). */
+(() => {
+  'use strict';
 
-const VALID_FAMILIES = new Set(["wolframium", "uranium", "aurum", "argentum", "cuprum"]);
-const VALID_MODES = new Set(["light", "dark"]);
-
-const FAMILY_LABELS = {
-  wolframium: "Вольфрам",
-  uranium: "Уран",
-  aurum: "Золото",
-  argentum: "Серебро",
-  cuprum: "Медь"
-};
-
-export function getThemeState() {
+  const FAMILIES = ['wolframium', 'uranium', 'aurum', 'argentum', 'cuprum'];
+  const MODES = ['light', 'dark'];
+  const FAMILY_NAMES = { wolframium: 'Вольфрам', uranium: 'Уран', aurum: 'Золото', argentum: 'Серебро', cuprum: 'Медь' };
+  const MODE_NAMES = { light: 'светлая тема', dark: 'тёмная тема' };
+  const KEY_FAMILY = 'theme-family';
+  const KEY_MODE = 'theme-mode';
+  const DEFAULT = { family: 'wolframium', mode: 'dark' };
   const root = document.documentElement;
-  const family = root.getAttribute("data-theme-family") || "wolframium";
-  const mode = root.getAttribute("data-theme") || "dark";
-  return { family, mode };
-}
 
-export function applyTheme(family, mode, persist = true) {
-  const safeFamily = VALID_FAMILIES.has(family) ? family : "wolframium";
-  const safeMode = VALID_MODES.has(mode) ? mode : "dark";
+  const safeFamily = (value) => (FAMILIES.includes(value) ? value : DEFAULT.family);
+  const safeMode = (value) => (MODES.includes(value) ? value : DEFAULT.mode);
 
-  const root = document.documentElement;
-  root.setAttribute("data-theme-family", safeFamily);
-  root.setAttribute("data-theme", safeMode);
-
-  if (persist) {
+  function readStored() {
     try {
-      localStorage.setItem(STORAGE_FAMILY_KEY, safeFamily);
-      localStorage.setItem(STORAGE_MODE_KEY, safeMode);
+      return { family: localStorage.getItem(KEY_FAMILY), mode: localStorage.getItem(KEY_MODE) };
     } catch {
-      // Игнорирование недоступности хранилища в изолированном режиме
+      return { family: null, mode: null };
     }
   }
 
-  const familySelect = document.getElementById("family-select");
-  if (familySelect && familySelect.value !== safeFamily) {
-    familySelect.value = safeFamily;
+  function persist(family, mode) {
+    try {
+      localStorage.setItem(KEY_FAMILY, family);
+      localStorage.setItem(KEY_MODE, mode);
+    } catch {
+      /* хранилище недоступно: выбор действует до закрытия вкладки */
+    }
   }
 
-  const modeToggle = document.getElementById("mode-toggle");
-  if (modeToggle) {
-    const isDark = safeMode === "dark";
-    modeToggle.setAttribute("aria-pressed", String(isDark));
-    modeToggle.textContent = isDark ? "Режим: тёмный" : "Режим: светлый";
+  function get() {
+    return {
+      family: safeFamily(root.getAttribute('data-theme-family')),
+      mode: safeMode(root.getAttribute('data-theme'))
+    };
   }
 
-  const activeBadge = document.getElementById("active-profile-label");
-  if (activeBadge) {
-    const modeLabel = safeMode === "dark" ? "тёмная тема" : "светлая тема";
-    activeBadge.textContent = `Оформление: ${FAMILY_LABELS[safeFamily]} (${modeLabel})`;
+  function label(family = get().family, mode = get().mode) {
+    return `${FAMILY_NAMES[family]} · ${MODE_NAMES[mode]}`;
   }
 
-  document.querySelectorAll(".jump-tile").forEach((tile) => {
-    tile.setAttribute("aria-pressed", String(tile.dataset.family === safeFamily));
+  /* Метаданные PWA: цвет интерфейса браузера и манифест выбранного профиля. */
+  function syncMeta(family, mode) {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      const value = getComputedStyle(root).getPropertyValue('--bg-surface').trim();
+      if (value) meta.setAttribute('content', value);
+    }
+    const manifest = document.getElementById('app-manifest');
+    if (manifest) manifest.setAttribute('href', `theme-${family}-${mode}.webmanifest`);
+  }
+
+  function syncControls(family, mode) {
+    const select = document.getElementById('family-select');
+    if (select && select.value !== family) select.value = family;
+
+    const toggle = document.getElementById('mode-toggle');
+    if (toggle) toggle.setAttribute('aria-pressed', String(mode === 'dark'));
+
+    document.querySelectorAll('[data-profile-label]').forEach((el) => {
+      el.textContent = label(family, mode);
+    });
+  }
+
+  function apply(family, mode, save = true) {
+    const nextFamily = safeFamily(family);
+    const nextMode = safeMode(mode);
+    root.setAttribute('data-theme-family', nextFamily);
+    root.setAttribute('data-theme', nextMode);
+    if (save) persist(nextFamily, nextMode);
+    syncMeta(nextFamily, nextMode);
+    syncControls(nextFamily, nextMode);
+    document.dispatchEvent(new CustomEvent('wolframium:theme-change', { detail: { family: nextFamily, mode: nextMode } }));
+  }
+
+  /* Приоритет: параметры адреса (для проверки и ссылок), сохранённый выбор, профиль по умолчанию. */
+  (function init() {
+    const stored = readStored();
+    let params = new URLSearchParams();
+    try { params = new URLSearchParams(location.search); } catch { /* пустой набор */ }
+    const family = params.get('theme-family') || stored.family;
+    const mode = params.get('theme') || stored.mode;
+    root.setAttribute('data-theme-family', safeFamily(family));
+    root.setAttribute('data-theme', safeMode(mode));
+  })();
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const { family, mode } = get();
+    syncMeta(family, mode);
+    syncControls(family, mode);
+
+    document.getElementById('family-select')?.addEventListener('change', (event) => {
+      apply(event.target.value, get().mode);
+    });
+    document.getElementById('mode-toggle')?.addEventListener('click', () => {
+      apply(get().family, get().mode === 'dark' ? 'light' : 'dark');
+    });
   });
 
-  document.dispatchEvent(
-    new CustomEvent("wolframium:theme-change", {
-      detail: { family: safeFamily, mode: safeMode }
-    })
-  );
-}
-
-export function initTheme() {
-  let savedFamily = "wolframium";
-  let savedMode = "dark";
-  try {
-    savedFamily = localStorage.getItem(STORAGE_FAMILY_KEY) || "wolframium";
-    savedMode = localStorage.getItem(STORAGE_MODE_KEY) || "dark";
-  } catch {
-    // Использование значений по умолчанию
-  }
-  applyTheme(savedFamily, savedMode, false);
-}
+  window.WolframiumTheme = { families: FAMILIES, modes: MODES, names: FAMILY_NAMES, get, apply, label };
+})();

@@ -1,0 +1,16 @@
+{
+  "name": "wolframium-ui",
+  "version": "0.3.2",
+  "description": "Дизайн-система для инженерных интерфейсов: CSS-токены, пять материальных семейств, десять профилей",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build-tokens.mjs --write",
+    "lint": "node scripts/lint-tokens.mjs",
+    "check": "node scripts/check-project.mjs",
+    "qa": "node scripts/visual-qa.mjs",
+    "test": "node scripts/build-tokens.mjs --check && node scripts/lint-tokens.mjs && node scripts/check-project.mjs"
+  }
+}

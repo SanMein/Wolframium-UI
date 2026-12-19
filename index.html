@@ -3,392 +3,738 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wolframium UI — Дизайн-система для инженерных и аналитических интерфейсов</title>
-  <meta name="description" content="Спецификация, паспорта материальных семейств тем и план развития дизайн-системы Wolframium UI версии 0.3.1.1.">
-  <meta name="theme-color" content="#121417">
-  <meta name="application-name" content="Wolframium UI">
-  <meta name="color-scheme" content="dark light">
-  <meta name="robots" content="index,follow,max-image-preview:large">
+  <title>Wolframium UI — дизайн-система для инженерных интерфейсов</title>
+  <meta name="description" content="Открытая дизайн-система: пять материальных семейств, десять цветовых профилей, сетка 4px, CSS-токены и JSON-манифесты. Работает на нативном веб-стеке без зависимостей и подписки.">
+  <meta name="theme-color" content="#1A1D22">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Wolframium UI">
   <meta property="og:title" content="Wolframium UI — дизайн-система для инженерных интерфейсов">
-  <meta property="og:description" content="Пять материальных семейств тем, 10 цветовых профилей, строгая сетка 4px. Открытая спецификация для плотных аналитических интерфейсов.">
-  <meta property="og:image" content="assets/icons/favicon.svg">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Wolframium UI — дизайн-система">
-  <meta name="twitter:description" content="Пять материальных семейств тем для инженерных интерфейсов.">
-  <meta name="author" content="Wolframium UI">
+  <meta property="og:description" content="Пять материальных семейств, десять цветовых профилей, CSS-токены и JSON-манифесты. Открытый исходный код, лицензия MIT.">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="manifest" id="app-manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/css/theme.css">
   <link rel="stylesheet" href="assets/css/style.css">
-  <script>
-    (function(){try{var fam=['wolframium','uranium','aurum','argentum','cuprum'];var p=new URLSearchParams(location.search);var f=p.get('theme-family')||localStorage.getItem('wolframium-ui:family');var m=p.get('theme')||localStorage.getItem('wolframium-ui:mode');var d=document.documentElement;d.setAttribute('data-theme-family',fam.indexOf(f)>=0?f:'wolframium');d.setAttribute('data-theme',['light','dark'].indexOf(m)>=0?m:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));}catch(e){document.documentElement.setAttribute('data-theme-family','wolframium');document.documentElement.setAttribute('data-theme','dark');}})();
-  </script>
+  <script src="assets/js/theme.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
 
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <div class="header-inner">
-      <a class="brand-mark" href="#hero">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <rect x="1" y="1" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.5"/>
-          <path d="M4.5 6L7.2 14L10 8.5L12.8 14L15.5 6" stroke="var(--accent-primary)" stroke-width="1.6" stroke-linecap="square"/>
+      <a class="brand-mark" href="#hero" aria-label="Wolframium UI, перейти к началу страницы">
+        <svg class="logo" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect class="logo-frame" x="1" y="1" width="22" height="22" rx="4"/>
+          <path class="logo-mark" d="M5 7.5L8.5 17L12 10.5L15.5 17L19 7.5"/>
         </svg>
         <span>Wolframium UI</span>
-        <span class="brand-badge tabular">Версия 0.3.1.1</span>
       </a>
 
-      <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
-        <a class="nav-link" href="#overview">Обзор</a>
-        <a class="nav-link" href="#lineup">Семейства</a>
-        <a class="nav-link" href="#principles">Принципы</a>
-        <a class="nav-link" href="#inspector">Токены</a>
-        <a class="nav-link" href="#companion">Экосистема</a>
-        <a class="nav-link" href="#roadmap">План 0.4–0.5</a>
-      </nav>
-
-      <div class="header-controls">
-        <div class="global-search">
-          <input class="tool-input" id="global-search-input" type="search" placeholder="Поиск токена..." aria-label="Поиск по дизайн-токенам">
-          <span class="search-kbd">Ctrl + K</span>
+      <div class="header-menu" id="header-menu">
+        <nav class="main-nav" aria-label="Основная навигация">
+          <a class="nav-link" href="#hero">Главная</a>
+          <a class="nav-link" href="#overview">Обзор</a>
+          <a class="nav-link" href="#lineup">Модули</a>
+          <a class="nav-link" href="#principles">Принципы</a>
+          <a class="nav-link" href="#companion">Экосистема</a>
+          <a class="nav-link" href="#community">Сообщество</a>
+        </nav>
+        <div class="header-actions">
+          <a class="secondary-button" href="https://github.com/SanMein/Wolframium-UI/blob/main/docs/SPECIFICATION.md" rel="noopener">Документация</a>
+          <a class="primary-button" href="assets/css/theme.css" download>Скачать theme.css</a>
         </div>
-
-        <div class="theme-controls">
-          <select class="tool-select" id="family-select" aria-label="Выбор материального семейства">
-            <option value="wolframium">Вольфрам (W)</option>
-            <option value="uranium">Уран (U)</option>
-            <option value="aurum">Золото (Au)</option>
-            <option value="argentum">Серебро (Ag)</option>
-            <option value="cuprum">Медь (Cu)</option>
-          </select>
-          <button class="secondary-button" id="mode-toggle" type="button" aria-pressed="true">Режим: тёмный</button>
-        </div>
-
-        <a class="secondary-button header-action" href="https://github.com/SanMein/Wolframium-UI" target="_blank" rel="noopener">Репозиторий</a>
-        <a class="primary-button header-action" href="#companion">Смотреть Elenetaria</a>
-
-        <button class="secondary-button mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Меню</button>
       </div>
+
+      <div class="theme-controls">
+        <select class="tool-select" id="family-select" aria-label="Материальное семейство оформления">
+          <option value="wolframium">Вольфрам</option>
+          <option value="uranium">Уран</option>
+          <option value="aurum">Золото</option>
+          <option value="argentum">Серебро</option>
+          <option value="cuprum">Медь</option>
+        </select>
+        <button class="secondary-button" id="mode-toggle" type="button" aria-pressed="true"><span class="btn-long">Тёмная тема</span><span class="btn-short" aria-hidden="true">Тёмная</span></button>
+      </div>
+
+      <button class="secondary-button mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="header-menu" aria-label="Открыть меню"><span class="btn-long">Открыть меню</span><span class="btn-short" aria-hidden="true">Меню</span></button>
     </div>
   </header>
 
-  <main class="content-wrap" id="main-content">
-    <section class="hero-panel" id="hero" aria-labelledby="hero-heading">
-      <div>
-        <div class="hero-meta-tag">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span id="active-profile-label">Оформление: Вольфрам (тёмная тема)</span>
-        </div>
-        <h1 class="hero-title" id="hero-heading">Дизайн-система с материальными профилями химических элементов</h1>
-        <p class="hero-lead">
-          Набор CSS-токенов, правил компоновки и конструктивных ограничений для аналитических терминалов, настольных утилит и САПР-интерфейсов. Работает на нативном веб-стеке без внешних зависимостей.
-        </p>
-        <div class="hero-actions">
-          <a class="primary-button" href="#lineup">Изучить семейства тем</a>
-          <a class="secondary-button" href="#roadmap">План версий 0.4–0.5</a>
-        </div>
-        <div class="proof-strip">
-          <span>Версия 0.3.1.1</span>
-          <span>·</span>
-          <span>5 семейств и 10 цветовых профилей</span>
-          <span>·</span>
-          <span>Сетка 4px</span>
-          <span>·</span>
-          <span>Без внешних CSS-фреймворков</span>
-        </div>
-      </div>
-
-      <aside class="proportion-card" aria-label="Контроль цветового баланса 85 / 10 / 5">
-        <div>
-          <h2 class="section-title">Правило распределения площади 85 / 10 / 5</h2>
-          <p class="section-desc">Доля акцентного цвета в видимой области экрана ограничена порогом 5%.</p>
-        </div>
-        <div class="proportion-bar" role="img" aria-label="Диаграмма распределения: 85% поверхности, 10% разделители и вторичный акцент, 5% главный акцент">
-          <div class="seg-85"></div>
-          <div class="seg-10"></div>
-          <div class="seg-5"></div>
-        </div>
-        <div class="proportion-legend tabular">
-          <div class="legend-item">
-            <strong class="mono">85%</strong>
-            <div>Нейтральные слои</div>
-          </div>
-          <div class="legend-item">
-            <strong class="mono">10%</strong>
-            <div>Линии 1px и сплав</div>
-          </div>
-          <div class="legend-item">
-            <strong class="mono">5%</strong>
-            <div>Главный акцент</div>
-          </div>
-        </div>
-      </aside>
-    </section>
-
-    <section class="section-block" id="overview" aria-labelledby="overview-heading">
-      <div class="section-header">
-        <span class="section-index">01/ Обзор и переключатель профилей</span>
-        <h2 class="section-title" id="overview-heading">Единый конструктивный каркас для пяти материальных профилей</h2>
-        <p class="section-desc">
-          Переключение корневых атрибутов <code>data-theme-family</code> и <code>data-theme</code> изменяет цветовую палитру и конструктивные детали без пересчёта модульной сетки.
-        </p>
-      </div>
-
-      <div class="callout-box">
-        <div>
-          <strong>Рекомендуется:</strong> подключать файл <code>assets/css/theme.css</code> первым в каскаде стилей и хранить пользовательский выбор профиля в <code>localStorage</code>.
-        </div>
-        <button class="secondary-button" id="copy-share-link" type="button">Скопировать ссылку на страницу</button>
-      </div>
-
-      <div class="jump-strip" role="group" aria-label="Быстрое переключение активного семейства">
-        <button class="jump-tile" type="button" data-family="wolframium" aria-pressed="true">
-          <span>Вольфрам</span>
-          <span class="element-symbol">W · 74</span>
-        </button>
-        <button class="jump-tile" type="button" data-family="uranium" aria-pressed="false">
-          <span>Уран</span>
-          <span class="element-symbol">U · 92</span>
-        </button>
-        <button class="jump-tile" type="button" data-family="aurum" aria-pressed="false">
-          <span>Золото</span>
-          <span class="element-symbol">Au · 79</span>
-        </button>
-        <button class="jump-tile" type="button" data-family="argentum" aria-pressed="false">
-          <span>Серебро</span>
-          <span class="element-symbol">Ag · 47</span>
-        </button>
-        <button class="jump-tile" type="button" data-family="cuprum" aria-pressed="false">
-          <span>Медь</span>
-          <span class="element-symbol">Cu · 29</span>
-        </button>
-      </div>
-
-      <div class="share-bar">
-        <span class="share-label">Поделиться:</span>
-        <button class="secondary-button" id="copy-share-link-2" type="button">Скопировать ссылку</button>
-        <a class="secondary-button" href="https://github.com/SanMein/Wolframium-UI" target="_blank" rel="noopener">GitHub</a>
-        <a class="secondary-button" href="https://github.com/SanMein/Elenetaria" target="_blank" rel="noopener">Elenetaria</a>
-      </div>
-    </section>
-
-    <section class="section-block" id="lineup" aria-labelledby="lineup-heading">
-      <div class="section-header">
-        <span class="section-index">02/ Каталог семейств тем</span>
-        <h2 class="section-title" id="lineup-heading">Материальные профили версии 0.3 и подготовка 0.4</h2>
-        <p class="section-desc">Выберите семейство для применения к текущему интерфейсу или откройте паспорт CSS-переменных.</p>
-      </div>
-
-      <div class="families-grid" id="families-grid"></div>
-    </section>
-
-    <section class="section-block" id="principles" aria-labelledby="principles-heading">
-      <div class="section-header">
-        <span class="section-index">03/ Инженерные принципы</span>
-        <h2 class="section-title" id="principles-heading">Нормативные ограничения визуального слоя</h2>
-      </div>
-
-      <div class="principles-grid">
-        <article class="principle-card">
-          <span class="card-index">01</span>
-          <h3 class="principle-title">Отказ от декоративного шума</h3>
-          <p class="section-desc">Исключены размытые тени на статичных блоках, имитация металлических градиентов, <code>backdrop-filter</code> и неоновые свечения.</p>
-        </article>
-        <article class="principle-card">
-          <span class="card-index">02</span>
-          <h3 class="principle-title">Ступенчатая иерархия слоёв</h3>
-          <p class="section-desc">Разделение зон строится через переход светлоты <code>--bg-canvas</code> → <code>--bg-surface</code> → <code>--bg-elevated</code> и границы толщиной <code>1px</code>.</p>
-        </article>
-        <article class="principle-card">
-          <span class="card-index">03</span>
-          <h3 class="principle-title">Геометрия обработки металла</h3>
-          <p class="section-desc">Радиусы скругления ограничены диапазоном <code>0px–8px</code>; для акцентных блоков применяются прямые скосы угла под <code>45°</code>.</p>
-        </article>
-        <article class="principle-card">
-          <span class="card-index">04</span>
-          <h3 class="principle-title">Табличные числовые показатели</h3>
-          <p class="section-desc">Для всех счётчиков, кодов, таблиц и технических индексов обязательно свойство <code>font-variant-numeric: tabular-nums</code>.</p>
-        </article>
-        <article class="principle-card">
-          <span class="card-index">05</span>
-          <h3 class="principle-title">Механическая кинематика</h3>
-          <p class="section-desc">Переходы используют кривую <code>cubic-bezier(0.2, 0, 0, 1)</code> с длительностью <code>110–180ms</code> без инерционного отскока.</p>
-        </article>
-        <article class="principle-card">
-          <span class="card-index">06</span>
-          <h3 class="principle-title">Автономность без зависимостей</h3>
-          <p class="section-desc">Репозиторий использует только нативный стек <code>HTML5</code>, <code>CSS3</code> и <code>ES2022+</code> с поддержкой локального кэширования.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section-block" id="inspector" aria-labelledby="inspector-heading">
-      <div class="section-header">
-        <span class="section-index">04/ Инспектор активных токенов</span>
-        <h2 class="section-title" id="inspector-heading">Вычисленные значения CSS-переменных выбранного профиля</h2>
-      </div>
-
-      <div class="inspector-toolbar">
-        <input class="tool-input" id="token-filter" type="search" placeholder="Фильтр по имени или назначению (нажмите /)" aria-label="Фильтр таблицы токенов">
-        <span class="section-desc mono">Контраст текста: WCAG 2.2 AA</span>
-      </div>
-
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Токен</th>
-              <th>Категория</th>
-              <th>Текущее значение</th>
-              <th>Назначение в интерфейсе</th>
-            </tr>
-          </thead>
-          <tbody id="tokens-tbody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="companion-panel" id="companion" aria-labelledby="companion-heading">
-      <div class="section-header">
-        <span class="section-index">05/ Экосистема</span>
-        <h2 class="section-title" id="companion-heading">Сопутствующий проект Elenetaria</h2>
-        <p class="section-desc">Elenetaria — интерактивная химическая энциклопедия, первоисточник дизайн-системы Wolframium UI. Демонстрирует все 10 цветовых профилей в working interface.</p>
-      </div>
-
-      <div class="companion-body">
-        <div class="companion-info">
-          <p>Elenetaria использует Wolframium UI как базовую дизайн-систему: периодическая таблица 118 элементов, карточки атомов, химические расчёты и справочные материалы. Все пять семейств тем проверены в реальном рабочем интерфейсе.</p>
+  <main id="main-content">
+    <!-- Первый экран -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-tag mono"><span class="status-dot" aria-hidden="true"></span>Версия 0.3.2 · Открытый исходный код</p>
+          <h1 id="hero-title">Дизайн-система для инженерных интерфейсов</h1>
+          <p class="hero-lead">Набор CSS-токенов, правил компоновки и пяти материальных семейств оформления для аналитических терминалов, настольных утилит и САПР. Работает на нативном веб-стеке без внешних зависимостей, сборщиков и подписки.</p>
           <div class="hero-actions">
-            <a class="primary-button" href="https://github.com/SanMein/Elenetaria" target="_blank" rel="noopener">Открыть репозиторий</a>
-            <a class="secondary-button" href="https://sanmein.github.io/Elenetaria/" target="_blank" rel="noopener">Запустить в браузере</a>
+            <a class="primary-button is-lg" href="assets/css/theme.css" download>Скачать theme.css</a>
+            <a class="secondary-button is-lg" href="#lineup">Изучить модули</a>
           </div>
+          <p class="hero-alt"><a href="https://github.com/SanMein/Wolframium-UI/tree/main/tokens" rel="noopener">Манифесты токенов в формате JSON</a> и скрипты сборки в репозитории</p>
+          <ul class="badge-row" aria-label="Лицензия и технологии">
+            <li class="badge is-accent">Лицензия MIT</li>
+            <li class="badge">HTML5</li>
+            <li class="badge">CSS3</li>
+            <li class="badge">ES2022+</li>
+            <li class="badge">Работает офлайн</li>
+          </ul>
+          <p class="proof-strip">Открытый исходный код · 10 цветовых профилей · Сетка 4px · Без зависимостей · Без подписки</p>
         </div>
-        <div class="companion-stats">
-          <div class="stat-item">
-            <strong class="mono">118</strong>
-            <span>элементов</span>
+
+        <aside class="panel specimen" aria-labelledby="specimen-title">
+          <div class="specimen-head">
+            <h2 class="label" id="specimen-title">Образец интерфейса</h2>
+            <span class="mono is-secondary" data-profile-label>Вольфрам · тёмная тема</span>
           </div>
-          <div class="stat-item">
-            <strong class="mono">10</strong>
-            <span>профилей тем</span>
+
+          <div class="specimen-controls">
+            <input class="tool-input" id="specimen-filter" type="search" placeholder="Название или символ" aria-label="Фильтр строк образца">
+            <button class="secondary-button" id="specimen-reset" type="button">Сбросить</button>
+            <button class="primary-button" type="button" data-open-passport="current">Паспорт семейства</button>
           </div>
-          <div class="stat-item">
-            <strong class="mono">12</strong>
-            <span>инструментов</span>
+
+          <div class="table-wrap">
+            <table class="data-table specimen-table" id="specimen-table">
+              <caption class="visually-hidden">Пять элементов, по одному на семейство. Выбор строки применяет профиль к странице</caption>
+              <thead>
+                <tr><th scope="col">Семейство</th><th scope="col" class="is-num">Z</th><th scope="col" class="is-num">Масса, u</th></tr>
+              </thead>
+              <tbody>
+              <tr data-row-family="wolframium">
+                <td><button class="row-link" type="button" data-apply-family="wolframium" aria-pressed="false"><span class="mono">W</span> Вольфрам</button></td>
+                <td class="is-num tabular">74</td>
+                <td class="is-num tabular">183,84</td>
+              </tr>
+              <tr data-row-family="uranium">
+                <td><button class="row-link" type="button" data-apply-family="uranium" aria-pressed="false"><span class="mono">U</span> Уран</button></td>
+                <td class="is-num tabular">92</td>
+                <td class="is-num tabular">238,03</td>
+              </tr>
+              <tr data-row-family="aurum">
+                <td><button class="row-link" type="button" data-apply-family="aurum" aria-pressed="false"><span class="mono">Au</span> Золото</button></td>
+                <td class="is-num tabular">79</td>
+                <td class="is-num tabular">196,97</td>
+              </tr>
+              <tr data-row-family="argentum">
+                <td><button class="row-link" type="button" data-apply-family="argentum" aria-pressed="false"><span class="mono">Ag</span> Серебро</button></td>
+                <td class="is-num tabular">47</td>
+                <td class="is-num tabular">107,87</td>
+              </tr>
+              <tr data-row-family="cuprum">
+                <td><button class="row-link" type="button" data-apply-family="cuprum" aria-pressed="false"><span class="mono">Cu</span> Медь</button></td>
+                <td class="is-num tabular">29</td>
+                <td class="is-num tabular">63,55</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="specimen-empty is-secondary" id="specimen-empty" hidden>Совпадений нет. Нажмите «Сбросить», чтобы показать все строки.</p>
+
+          <dl class="particles" aria-label="Состав атома выбранного элемента">
+            <div><dt><span class="particle is-proton" aria-hidden="true"></span>Протоны</dt><dd class="mono" id="count-p">74</dd></div>
+            <div><dt><span class="particle is-neutron" aria-hidden="true"></span>Нейтроны</dt><dd class="mono" id="count-n">110</dd></div>
+            <div><dt><span class="particle is-electron" aria-hidden="true"></span>Электроны</dt><dd class="mono" id="count-e">74</dd></div>
+          </dl>
+
+          <ul class="badge-row" aria-label="Статусные цвета">
+            <li class="badge is-success"><span class="status-dot is-success" aria-hidden="true"></span>Принято</li>
+            <li class="badge is-warning"><span class="status-dot is-warning" aria-hidden="true"></span>Предупреждение</li>
+            <li class="badge is-danger"><span class="status-dot is-danger" aria-hidden="true"></span>Ошибка</li>
+          </ul>
+
+          <div class="proportion">
+            <div class="proportion-bar" role="img" aria-label="Распределение площади: 85% нейтральные поверхности, 10% разделители и вторичный акцент, 5% главный акцент">
+              <span class="seg-85"></span><span class="seg-10"></span><span class="seg-5"></span>
+            </div>
+            <p class="proportion-legend mono"><span>85% поверхности</span><span>10% линии и сплав</span><span>5% акцент</span></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 01 / Обзор -->
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-index mono"><span>01/ Обзор</span><span class="is-secondary">5 семейств · 10 профилей · Открытый исходный код · Нативный CSS</span></p>
+          <h2 class="section-title" id="overview-title">Единая система. Пять материальных семейств</h2>
+          <p class="section-desc">Wolframium UI задаёт единый визуальный язык для программ, в которых работают с таблицами и справочниками, расчётами, схемами и чертежами, научными и инженерными данными. Система описывает поверхности и границы, геометрию углов, типографику, кнопки, поля ввода, таблицы, переходы и состояния фокуса. Оформление переключается двумя атрибутами корневого элемента, а разметка и сетка при этом не меняются.</p>
+        </header>
+
+        <div class="overview-grid">
+          <dl class="spec-sheet panel" aria-label="Сводка параметров системы">
+            <div><dt>Профили</dt><dd class="mono">5 семейств × 2 режима = 10</dd></div>
+            <div><dt>Модуль сетки</dt><dd class="mono">4px, микроэлементы 2px, линии 1px</dd></div>
+            <div><dt>Скругления</dt><dd class="mono">до 8px, в четырёх семействах до 6px</dd></div>
+            <div><dt>Границы и слои</dt><dd>Линия 1px, три уровня поверхностей</dd></div>
+            <div><dt>Тени</dt><dd>Только у перекрывающих слоёв</dd></div>
+            <div><dt>Баланс площади</dt><dd class="mono">85 / 10 / 5</dd></div>
+            <div><dt>Шрифты</dt><dd>Системные Segoe UI Variable и Inter, данные в JetBrains Mono, цифры табличные</dd></div>
+            <div><dt>Движение</dt><dd class="mono">cubic-bezier(0.2, 0, 0, 1), 110–180 мс</dd></div>
+            <div><dt>Доступность</dt><dd>Контраст не ниже AA, контур фокуса 2px, учёт prefers-reduced-motion</dd></div>
+          </dl>
+
+          <div class="overview-side">
+            <div class="callout">
+              <p><strong>Рекомендуется:</strong> подключить <code>assets/css/theme.css</code> первым в каскаде и задать на теге <code>html</code> оба атрибута: <code>data-theme-family</code> и <code>data-theme</code>.</p>
+              <button class="secondary-button" type="button" data-open-quickstart>Подробнее</button>
+            </div>
+
+            <div>
+              <h3 class="side-title">Быстрый переход к семействам</h3>
+              <ul class="dock" aria-label="Переход к карточкам семейств">
+          <li><a class="dock-tile" href="#card-wolframium" data-dock="wolframium"><span class="element-tile tile-32 mono" aria-hidden="true">W</span><span>Вольфрам</span></a></li>
+          <li><a class="dock-tile" href="#card-uranium" data-dock="uranium"><span class="element-tile tile-32 mono" aria-hidden="true">U</span><span>Уран</span></a></li>
+          <li><a class="dock-tile" href="#card-aurum" data-dock="aurum"><span class="element-tile tile-32 mono" aria-hidden="true">Au</span><span>Золото</span></a></li>
+          <li><a class="dock-tile" href="#card-argentum" data-dock="argentum"><span class="element-tile tile-32 mono" aria-hidden="true">Ag</span><span>Серебро</span></a></li>
+          <li><a class="dock-tile" href="#card-cuprum" data-dock="cuprum"><span class="element-tile tile-32 mono" aria-hidden="true">Cu</span><span>Медь</span></a></li>
+              </ul>
+            </div>
+
+            <div class="share-bar" role="group" aria-label="Поделиться страницей">
+              <button class="secondary-button is-sm" id="copy-share-link" type="button">Скопировать ссылку</button>
+              <a class="share-link" href="https://github.com/SanMein/Wolframium-UI" rel="noopener">GitHub</a>
+              <a class="share-link" href="https://github.com/SanMein/Wolframium-UI/issues" rel="noopener">Обсуждения</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="community-cta" id="community" aria-labelledby="community-heading">
-      <div class="community-inner">
-        <div>
-          <h2 class="section-title" id="community-heading">Участвуйте в развитии</h2>
-          <p class="section-desc">Изучите дорожную карту версий 0.4–0.5, предложите новые материальные семейства или помогите с тестированием контрастности.</p>
+    <!-- 02 / Каталог -->
+    <section class="section" id="lineup" aria-labelledby="lineup-title">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-index mono"><span>02/ Каталог</span><span class="is-secondary">5 семейств в версии 0.3.2 · 6 запланировано</span></p>
+          <h2 class="section-title" id="lineup-title">Материальные семейства оформления</h2>
+          <p class="section-desc">Выберите модуль для изучения. На скриншотах один и тот же экран справочника Elenetaria в разных семействах, поэтому различия палитры, границ и акцента видны напрямую. Переключатель темы в шапке меняет сразу и страницу, и снимки.</p>
+        </header>
+
+        <div class="module-grid">
+        <article class="panel module-card" id="card-wolframium" data-family="wolframium" aria-labelledby="card-wolframium-title">
+          <div class="card-top">
+            <span class="card-category label">Базовый эталон</span>
+            <span class="card-index mono">01</span>
+          </div>
+          <figure class="shot">
+          <img class="shot-dark" src="assets/img/shots/lineup-wolframium-dark.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе «Вольфрам», тёмная тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент оранжевый.">
+          <img class="shot-light" src="assets/img/shots/lineup-wolframium-light.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе «Вольфрам», светлая тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент тёмно-оранжевый.">
+          </figure>
+          <div class="card-body">
+            <h3 id="card-wolframium-title"><span class="element-tile mono" aria-hidden="true">W</span>Вольфрам (Wolframium)</h3>
+            <p class="is-secondary">Графитовые непрозрачные поверхности и оранжевый маркер нити накала для плотных аналитических экранов.</p>
+          </div>
+          <ul class="badge-row" aria-label="Состояние и поставка">
+            <li class="badge is-success">Стабильная версия</li>
+            <li class="badge">Светлый и тёмный</li>
+            <li class="badge">CSS, JSON</li>
+          </ul>
+          <button class="secondary-button" type="button" data-open-passport="wolframium">Подробнее о семействе «Вольфрам»</button>
+        </article>
+        <article class="panel module-card" id="card-uranium" data-family="uranium" aria-labelledby="card-uranium-title">
+          <div class="card-top">
+            <span class="card-category label">Приборная индикация</span>
+            <span class="card-index mono">02</span>
+          </div>
+          <figure class="shot">
+          <img class="shot-dark" src="assets/img/shots/lineup-uranium-dark.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе «Уран», тёмная тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент зелёный.">
+          <img class="shot-light" src="assets/img/shots/lineup-uranium-light.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе «Уран», светлая тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент тёмно-зелёный.">
+          </figure>
+          <div class="card-body">
+            <h3 id="card-uranium-title"><span class="element-tile mono" aria-hidden="true">U</span>Уран (Uranium)</h3>
+            <p class="is-secondary">Сланцевый корпус прибора и зелёная люминофорная индикация со штриховой градуировкой шкал.</p>
+            <div class="ticks" aria-hidden="true"></div>
+          </div>
+          <ul class="badge-row" aria-label="Состояние и поставка">
+            <li class="badge is-success">Стабильная версия</li>
+            <li class="badge">Светлый и тёмный</li>
+            <li class="badge">CSS, JSON</li>
+          </ul>
+          <button class="secondary-button" type="button" data-open-passport="uranium">Подробнее о семействе «Уран»</button>
+        </article>
+        <article class="panel module-card frame-double" id="card-aurum" data-family="aurum" aria-labelledby="card-aurum-title">
+          <div class="card-top">
+            <span class="card-category label">Прецизионные рамки</span>
+            <span class="card-index mono">03</span>
+          </div>
+          <figure class="shot">
+          <img class="shot-dark" src="assets/img/shots/lineup-aurum-dark.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе «Золото», тёмная тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент золотой.">
+          <img class="shot-light" src="assets/img/shots/lineup-aurum-light.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе «Золото», светлая тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент тёмно-золотой.">
+          </figure>
+          <div class="card-body">
+            <h3 id="card-aurum-title"><span class="element-tile mono" aria-hidden="true">Au</span>Золото (Aurum)</h3>
+            <p class="is-secondary">Золотой акцент на матовом обсидиане и техническом фарфоре, двойные рамки и гексагональные маркеры.</p>
+          </div>
+          <ul class="badge-row" aria-label="Состояние и поставка">
+            <li class="badge is-success">Стабильная версия</li>
+            <li class="badge">Светлый и тёмный</li>
+            <li class="badge">CSS, JSON</li>
+          </ul>
+          <button class="secondary-button" type="button" data-open-passport="aurum">Подробнее о семействе «Золото»</button>
+        </article>
+        <article class="panel module-card" id="card-argentum" data-family="argentum" aria-labelledby="card-argentum-title">
+          <div class="card-top">
+            <span class="card-category label">Монохромные действия</span>
+            <span class="card-index mono">04</span>
+          </div>
+          <figure class="shot">
+          <img class="shot-dark" src="assets/img/shots/lineup-argentum-dark.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе «Серебро», тёмная тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент светло-серый.">
+          <img class="shot-light" src="assets/img/shots/lineup-argentum-light.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе «Серебро», светлая тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент графитовый.">
+          </figure>
+          <div class="card-body">
+            <h3 id="card-argentum-title"><span class="element-tile mono" aria-hidden="true">Ag</span>Серебро (Argentum)</h3>
+            <p class="is-secondary">Сатиновое серебро с монохромными первичными действиями и выраженным бликом кромки.</p>
+          </div>
+          <ul class="badge-row" aria-label="Состояние и поставка">
+            <li class="badge is-success">Стабильная версия</li>
+            <li class="badge">Светлый и тёмный</li>
+            <li class="badge">CSS, JSON</li>
+          </ul>
+          <button class="secondary-button" type="button" data-open-passport="argentum">Подробнее о семействе «Серебро»</button>
+        </article>
+        <article class="panel module-card chamfer-md" id="card-cuprum" data-family="cuprum" aria-labelledby="card-cuprum-title">
+          <div class="card-top">
+            <span class="card-category label">Схемы и графики</span>
+            <span class="card-index mono">05</span>
+          </div>
+          <figure class="shot">
+          <img class="shot-dark" src="assets/img/shots/lineup-cuprum-dark.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе «Медь», тёмная тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент медный.">
+          <img class="shot-light" src="assets/img/shots/lineup-cuprum-light.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе «Медь», светлая тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент тёмно-медный.">
+          </figure>
+          <div class="card-body">
+            <h3 id="card-cuprum-title"><span class="element-tile mono" aria-hidden="true">Cu</span>Медь (Cuprum)</h3>
+            <p class="is-secondary">Медные дорожки на текстолите и оксидная патина, фаски 45° и контактные узлы для схем и графов.</p>
+          </div>
+          <ul class="badge-row" aria-label="Состояние и поставка">
+            <li class="badge is-success">Стабильная версия</li>
+            <li class="badge">Светлый и тёмный</li>
+            <li class="badge">CSS, JSON</li>
+          </ul>
+          <button class="secondary-button" type="button" data-open-passport="cuprum">Подробнее о семействе «Медь»</button>
+        </article>
+          <article class="panel module-card planned-card" id="card-planned" aria-labelledby="card-planned-title">
+            <div class="card-top">
+              <span class="card-category label">Дорожная карта</span>
+              <span class="card-index mono">06</span>
+            </div>
+            <div class="card-body">
+              <h3 id="card-planned-title">Запланировано в 0.4–0.5</h3>
+              <p class="is-secondary">Скриншотов у этих семейств пока нет: спецификация описывает их назначение, палитры будут добавлены вместе с манифестами.</p>
+            </div>
+            <ul class="planned-list">
+              <li><span class="element-tile mono" aria-hidden="true">Fe</span>Железо (Ferrum)</li>
+              <li><span class="element-tile mono" aria-hidden="true">Ti</span>Титан (Titanium)</li>
+              <li><span class="element-tile mono" aria-hidden="true">Pb</span>Свинец (Plumbum)</li>
+              <li><span class="element-tile mono" aria-hidden="true">Hg</span>Ртуть (Hydrargyrum)</li>
+              <li><span class="element-tile mono" aria-hidden="true">P</span>Фосфор (Phosphor)</li>
+              <li><span class="element-tile mono" aria-hidden="true">C</span>Графит (Graphite)</li>
+            </ul>
+            <ul class="badge-row" aria-label="Состояние">
+              <li class="badge is-warning">Запланировано</li>
+            </ul>
+            <a class="secondary-button" href="https://github.com/SanMein/Wolframium-UI/blob/main/docs/ROADMAP.md" rel="noopener">Подробнее о плане 0.4–0.5</a>
+          </article>
         </div>
-        <div class="hero-actions">
-          <a class="primary-button" href="https://github.com/SanMein/Wolframium-UI/issues" target="_blank" rel="noopener">Открыть Issues</a>
-          <a class="secondary-button" href="https://github.com/SanMein/Wolframium-UI/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener">Дорожная карта</a>
+
+        <div class="matrix-block">
+          <h3 id="matrix-title">Состав линейки и контраст основных пар</h3>
+          <p class="is-secondary">Значения рассчитывает <code>scripts/lint-tokens.mjs</code> по токенам профиля, как отношение яркостей WCAG. Порог внутреннего эталона для основного текста и текста кнопки — 7:1, минимум WCAG 2.2 AA для обычного текста — 4,5:1. У семейства «Медь» в тёмной теме кнопка даёт 6,87:1: порог AA выполняется, порог эталона нет. Расхождение зафиксировано в <code>tokens/exceptions.json</code>, значения токенов не менялись.</p>
+          <div class="table-wrap matrix-wrap" role="region" aria-labelledby="matrix-title" tabindex="0">
+          <table class="data-table matrix">
+            <caption class="visually-hidden">Состав линейки и контраст основных пар по профилям</caption>
+            <thead>
+              <tr>
+                <th scope="col">№</th>
+                <th scope="col">Семейство</th>
+                <th scope="col">Статус</th>
+                <th scope="col">Режимы</th>
+                <th scope="col" class="is-num">Радиус, макс.</th>
+                <th scope="col" class="is-num">Текст, светл.</th>
+                <th scope="col" class="is-num">Текст, тёмн.</th>
+                <th scope="col" class="is-num">Кнопка, светл.</th>
+                <th scope="col" class="is-num">Кнопка, тёмн.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono tabular">01</td>
+                <th scope="row">Вольфрам <span class="is-secondary">(Wolframium)</span></th>
+                <td><span class="badge is-success">Стабильная версия</span></td>
+                <td>Светлая, тёмная</td>
+                <td class="is-num tabular">8px</td>
+                <td class="is-num" data-family="wolframium" data-mode="light" data-metric="textPrimary">16,24</td><td class="is-num" data-family="wolframium" data-mode="dark" data-metric="textPrimary">14,11</td><td class="is-num" data-family="wolframium" data-mode="light" data-metric="onAccent">7,19</td><td class="is-num" data-family="wolframium" data-mode="dark" data-metric="onAccent">7,80</td>
+              </tr>
+              <tr>
+                <td class="mono tabular">02</td>
+                <th scope="row">Уран <span class="is-secondary">(Uranium)</span></th>
+                <td><span class="badge is-success">Стабильная версия</span></td>
+                <td>Светлая, тёмная</td>
+                <td class="is-num tabular">6px</td>
+                <td class="is-num" data-family="uranium" data-mode="light" data-metric="textPrimary">16,19</td><td class="is-num" data-family="uranium" data-mode="dark" data-metric="textPrimary">14,85</td><td class="is-num" data-family="uranium" data-mode="light" data-metric="onAccent">8,22</td><td class="is-num" data-family="uranium" data-mode="dark" data-metric="onAccent">11,53</td>
+              </tr>
+              <tr>
+                <td class="mono tabular">03</td>
+                <th scope="row">Золото <span class="is-secondary">(Aurum)</span></th>
+                <td><span class="badge is-success">Стабильная версия</span></td>
+                <td>Светлая, тёмная</td>
+                <td class="is-num tabular">6px</td>
+                <td class="is-num" data-family="aurum" data-mode="light" data-metric="textPrimary">16,41</td><td class="is-num" data-family="aurum" data-mode="dark" data-metric="textPrimary">15,04</td><td class="is-num" data-family="aurum" data-mode="light" data-metric="onAccent">7,15</td><td class="is-num" data-family="aurum" data-mode="dark" data-metric="onAccent">9,48</td>
+              </tr>
+              <tr>
+                <td class="mono tabular">04</td>
+                <th scope="row">Серебро <span class="is-secondary">(Argentum)</span></th>
+                <td><span class="badge is-success">Стабильная версия</span></td>
+                <td>Светлая, тёмная</td>
+                <td class="is-num tabular">6px</td>
+                <td class="is-num" data-family="argentum" data-mode="light" data-metric="textPrimary">17,05</td><td class="is-num" data-family="argentum" data-mode="dark" data-metric="textPrimary">15,71</td><td class="is-num" data-family="argentum" data-mode="light" data-metric="onAccent">15,00</td><td class="is-num" data-family="argentum" data-mode="dark" data-metric="onAccent">14,21</td>
+              </tr>
+              <tr>
+                <td class="mono tabular">05</td>
+                <th scope="row">Медь <span class="is-secondary">(Cuprum)</span></th>
+                <td><span class="badge is-success">Стабильная версия</span></td>
+                <td>Светлая, тёмная</td>
+                <td class="is-num tabular">6px</td>
+                <td class="is-num" data-family="cuprum" data-mode="light" data-metric="textPrimary">16,19</td><td class="is-num" data-family="cuprum" data-mode="dark" data-metric="textPrimary">15,29</td><td class="is-num" data-family="cuprum" data-mode="light" data-metric="onAccent">7,95</td><td class="is-num" data-family="cuprum" data-mode="dark" data-metric="onAccent">6,87 <span class="badge is-warning">ниже 7:1</span></td>
+              </tr>
+              <tr>
+                <td class="mono tabular">06</td>
+                <th scope="row">Железо <span class="is-secondary">(Ferrum)</span></th>
+                <td><span class="badge is-warning">Запланировано</span></td>
+                <td class="is-secondary nowrap">Примордиальное, 0.4–0.5</td>
+                <td class="is-num is-secondary">—</td>
+                <td class="is-num is-secondary">—</td><td class="is-num is-secondary">—</td><td class="is-num is-secondary">—</td><td class="is-num is-secondary">—</td>
+              </tr>
+              <tr>
+                <td class="mono tabular">07</td>
+                <th scope="row">Титан <span class="is-secondary">(Titanium)</span></th>
+                <td><span class="badge is-warning">Запланировано</span></td>
+                <td class="is-secondary nowrap">Примордиальное, 0.4–0.5</td>
+                <td class="is-num is-secondary">—</td>
+                <td class="is-num is-secondary">—</td><td class="is-num is-secondary">—</td><td class="is-num is-secondary">—</td><td class="is-num is-secondary">—</td>
+              </tr>
+              <tr>
+                <td class="mono tabular">08</td>
+                <th scope="row">Свинец <span class="is-secondary">(Plumbum)</span></th>
+                <td><span class="badge is-warning">Запланировано</span></td>
+                <td class="is-secondary nowrap">Примордиальное, 0.4–0.5</td>
+                <td class="is-num is-secondary">—</td>
+                <td class="is-num is-secondary">—</td><td class="is-num is-secondary">—</td><td class="is-num is-secondary">—</td><td class="is-num is-secondary">—</td>
+              </tr>
+              <tr>
+                <td class="mono tabular">09</td>
+                <th scope="row">Ртуть <span class="is-secondary">(Hydrargyrum)</span></th>
+                <td><span class="badge is-warning">Запланировано</span></td>
+                <td class="is-secondary nowrap">Примордиальное, 0.4–0.5</td>
+                <td class="is-num is-secondary">—</td>
+                <td class="is-num is-secondary">—</td><td class="is-num is-secondary">—</td><td class="is-num is-secondary">—</td><td class="is-num is-secondary">—</td>
+              </tr>
+              <tr>
+                <td class="mono tabular">10</td>
+                <th scope="row">Фосфор <span class="is-secondary">(Phosphor)</span></th>
+                <td><span class="badge is-warning">Запланировано</span></td>
+                <td class="is-secondary nowrap">Специализированное, 0.4–0.5</td>
+                <td class="is-num is-secondary">—</td>
+                <td class="is-num is-secondary">—</td><td class="is-num is-secondary">—</td><td class="is-num is-secondary">—</td><td class="is-num is-secondary">—</td>
+              </tr>
+              <tr>
+                <td class="mono tabular">11</td>
+                <th scope="row">Графит <span class="is-secondary">(Graphite)</span></th>
+                <td><span class="badge is-warning">Запланировано</span></td>
+                <td class="is-secondary nowrap">Специализированное, 0.4–0.5</td>
+                <td class="is-num is-secondary">—</td>
+                <td class="is-num is-secondary">—</td><td class="is-num is-secondary">—</td><td class="is-num is-secondary">—</td><td class="is-num is-secondary">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         </div>
       </div>
     </section>
 
-    <section class="roadmap-panel" id="roadmap" aria-labelledby="roadmap-heading">
-      <div class="section-header">
-        <span class="section-index">06/ Дорожная карта развития</span>
-        <h2 class="section-title" id="roadmap-heading">План работ на версии 0.4–0.5</h2>
-        <p class="section-desc">Переход от базового эталона версии 0.3 к автоматизированной инфраструктуре тем и расширенной линейке элементов.</p>
-      </div>
+    <!-- 03 / Принципы -->
+    <section class="section" id="principles" aria-labelledby="principles-title">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-index mono"><span>03/ Принципы</span><span class="is-secondary">6 правил архитектуры</span></p>
+          <h2 class="section-title" id="principles-title">Спроектировано по строгим правилам</h2>
+        </header>
 
-      <div class="roadmap-grid">
-        <div class="roadmap-stage">
-          <h3 class="principle-title">Версия 0.4 — Стабилизация и инфраструктура</h3>
-          <ul class="roadmap-list">
-            <li><strong>Аудит и стабилизация эталона:</strong> устранение расхождений статусных токенов и фиксация расчёта <code>--accent-fill</code> во всех 10 профилях версии 0.3.1.1.</li>
-            <li><strong>Генерация CSS из манифеста:</strong> сборка <code>assets/css/theme.css</code> из JSON-описаний в каталоге <code>tokens/</code> с помощью <code>scripts/build-tokens.mjs</code>.</li>
-            <li><strong>Линтер токенов и визуальная регрессия:</strong> автоматическая проверка контраста WCAG 2.2 AA и рендер-контроль на <code>1440px</code> и <code>390px</code>.</li>
-            <li><strong>Публичный playground:</strong> интерактивная среда проверки контраста и экспорта подмножеств CSS.</li>
-          </ul>
+        <div class="principles-grid">
+          <article class="panel principle">
+            <span class="principle-index mono">01</span>
+            <h3>Открытый исходный код</h3>
+            <p class="is-secondary">Код, токены и спецификация опубликованы под лицензией MIT. Любое значение можно проверить, изменить в своём проекте или перенести в форк.</p>
+          </article>
+          <article class="panel principle">
+            <span class="principle-index mono">02</span>
+            <h3>Нативная производительность</h3>
+            <p class="is-secondary">Система написана на HTML5, CSS3 и ES2022+ без фреймворков и UI-библиотек. Непрозрачные поверхности, отсутствие размытия и теней в потоке документа снижают нагрузку на отрисовку.</p>
+          </article>
+          <article class="panel principle">
+            <span class="principle-index mono">03</span>
+            <h3>Привычная эргономика</h3>
+            <p class="is-secondary">Контролы имеют стандартные высоты 28, 32 и 36px, а фокус клавиатуры отмечен контуром 2px. Страница управляется с клавиатуры: Ctrl + K, Esc и стрелки работают так, как ожидает пользователь.</p>
+          </article>
+          <article class="panel principle">
+            <span class="principle-index mono">04</span>
+            <h3>Локальное хранение данных</h3>
+            <p class="is-secondary">Страница не отправляет данные и не подключает внешние ресурсы. В localStorage сохраняется только выбранный профиль оформления.</p>
+          </article>
+          <article class="panel principle">
+            <span class="principle-index mono">05</span>
+            <h3>Готовность к автоматизации</h3>
+            <p class="is-secondary">Токены хранятся в JSON, а theme.css собирается из них скриптом. Проверка контраста, статический аудит и визуальный контроль запускаются из командной строки без зависимостей.</p>
+          </article>
+          <article class="panel principle">
+            <span class="principle-index mono">06</span>
+            <h3>Работа в браузере</h3>
+            <p class="is-secondary">Для запуска не нужны установка и сборка: достаточно открыть страницу через любой статический HTTP-сервер. После первого открытия страница работает офлайн.</p>
+          </article>
         </div>
+      </div>
+    </section>
 
-        <div class="roadmap-stage">
-          <h3 class="principle-title">Версия 0.5 — Примордиальные семейства и регламент</h3>
-          <ul class="roadmap-list">
-            <li><strong>Примордиальные семейства:</strong> добавление фундаментальных профилей химических элементов (<code>Ferrum</code>, <code>Titanium</code>, <code>Plumbum</code>, <code>Hydrargyrum</code>) и специализированных профилей (<code>Phosphor</code>, <code>Graphite</code>).</li>
-            <li><strong>Спецификация оформления:</strong> нормативные правила для диаграмм, схемотехнических графов и таблиц высокой плотности.</li>
-            <li><strong>Управление и версионирование:</strong> регламент депрекации токенов, ведение журнала изменений и автоматическая валидация документации.</li>
-          </ul>
+    <!-- 04 / Экосистема -->
+    <section class="section" id="companion" aria-labelledby="companion-title">
+      <div class="container">
+        <div class="companion" id="companion-box">
+          <header class="section-header">
+            <p class="section-index mono"><span>04/ Экосистема</span><span class="is-secondary">Apache-2.0 · Работает офлайн · Без сборщика</span></p>
+            <h2 class="section-title" id="companion-title">Elenetaria: справочник элементов на Wolframium UI</h2>
+            <p class="section-desc">Elenetaria — интерактивная химическая энциклопедия: периодическая система из 118 элементов, карточки атомов и 12 расчётных инструментов. Проект стал первоисточником Wolframium UI и остаётся рабочим примером системы: в нём применены все пять семейств в светлом и тёмном режимах. Скриншоты в каталоге и на этой вкладке сняты с Elenetaria.</p>
+          </header>
+
+          <div class="companion-viewer">
+            <div class="tabs" role="tablist" aria-label="Экраны Elenetaria">
+            <button class="tab" role="tab" id="comp-tab-table" aria-controls="comp-panel-table" aria-selected="true" tabindex="0" type="button">Периодическая система</button>
+            <button class="tab" role="tab" id="comp-tab-card" aria-controls="comp-panel-card" aria-selected="false" tabindex="-1" type="button">Карточка элемента</button>
+            <button class="tab" role="tab" id="comp-tab-tools" aria-controls="comp-panel-tools" aria-selected="false" tabindex="-1" type="button">Инструменты</button>
+            <button class="tab" role="tab" id="comp-tab-lab" aria-controls="comp-panel-lab" aria-selected="false" tabindex="-1" type="button">Конструктор соединений</button>
+            </div>
+          <div class="tab-panel" role="tabpanel" id="comp-panel-table" aria-labelledby="comp-tab-table">
+            <figure class="shot shot-wide">
+              <img class="shot-dark" src="assets/img/shots/companion-table-dark.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Тёмная тема. Периодическая система в Elenetaria: боковая панель разделов, строка поиска, фильтры по семейству, блоку и состоянию, сетка ячеек элементов с символами и атомными номерами.">
+              <img class="shot-light" src="assets/img/shots/companion-table-light.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Светлая тема. Периодическая система в Elenetaria: боковая панель разделов, строка поиска, фильтры по семейству, блоку и состоянию, сетка ячеек элементов с символами и атомными номерами.">
+            </figure>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="comp-panel-card" aria-labelledby="comp-tab-card" hidden>
+            <figure class="shot shot-wide">
+              <img class="shot-dark" src="assets/img/shots/companion-card-dark.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Тёмная тема. Открытая карточка вольфрама в Elenetaria: символ W в круге с орбитами, атомный номер 74, период 6, группа 6, вкладки «Обзор», «Атом», «Свойства», «Химия», «Изотопы», «История» и плитки значений.">
+              <img class="shot-light" src="assets/img/shots/companion-card-light.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Светлая тема. Открытая карточка вольфрама в Elenetaria: символ W в круге с орбитами, атомный номер 74, период 6, группа 6, вкладки «Обзор», «Атом», «Свойства», «Химия», «Изотопы», «История» и плитки значений.">
+            </figure>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="comp-panel-tools" aria-labelledby="comp-tab-tools" hidden>
+            <figure class="shot shot-wide">
+              <img class="shot-dark" src="assets/img/shots/companion-tools-dark.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Тёмная тема. Раздел «Инструменты» в Elenetaria: слева список расчётов, справа форма расчёта молярной массы с полем формулы, кнопкой «Рассчитать» и готовыми примерами формул.">
+              <img class="shot-light" src="assets/img/shots/companion-tools-light.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Светлая тема. Раздел «Инструменты» в Elenetaria: слева список расчётов, справа форма расчёта молярной массы с полем формулы, кнопкой «Рассчитать» и готовыми примерами формул.">
+            </figure>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="comp-panel-lab" aria-labelledby="comp-tab-lab" hidden>
+            <figure class="shot shot-wide">
+              <img class="shot-dark" src="assets/img/shots/companion-lab-dark.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Тёмная тема. Конструктор соединений в Elenetaria: выбор двух элементов и степеней окисления, кнопка «Составить формулу», панель результата и пояснение расчёта.">
+              <img class="shot-light" src="assets/img/shots/companion-lab-light.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Светлая тема. Конструктор соединений в Elenetaria: выбор двух элементов и степеней окисления, кнопка «Составить формулу», панель результата и пояснение расчёта.">
+            </figure>
+          </div>
+          </div>
+
+          <div class="companion-actions">
+            <a class="primary-button" href="https://github.com/SanMein/Elenetaria#readme" rel="noopener">Открыть обзор</a>
+            <a class="secondary-button" href="https://github.com/SanMein/Elenetaria" rel="noopener">Исходный код и запуск</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Сообщество -->
+    <section class="section" id="community" aria-labelledby="community-title">
+      <div class="container">
+        <div class="community panel">
+          <div class="community-copy">
+            <p class="section-index mono"><span>Участие</span><span class="is-secondary">Тестирование · Замечания · Новые семейства</span></p>
+            <h2 class="section-title" id="community-title">Присоединяйтесь к разработке</h2>
+            <p class="section-desc">Проекту нужны тестировщики профилей, авторы замечаний по контрасту и доступности, а также те, кто предложит новые семейства. Дорожная карта версий 0.4–0.5 открыта, ниже перечислены её основные задачи и текущее состояние.</p>
+            <div class="community-actions">
+              <a class="primary-button" href="https://github.com/SanMein/Wolframium-UI/issues" rel="noopener">Открыть обсуждения</a>
+              <a class="secondary-button" href="https://github.com/SanMein/Wolframium-UI/blob/main/docs/ROADMAP.md" rel="noopener">Дорожная карта</a>
+              <a class="secondary-button" href="https://github.com/SanMein/Wolframium-UI/issues/new" rel="noopener">Предложить функцию</a>
+            </div>
+          </div>
+
+          <div class="roadmap-grid">
+            <section class="panel-raised roadmap-stage" aria-labelledby="road-04">
+              <h3 id="road-04">Версия 0.4: стабилизация и инфраструктура</h3>
+              <ul class="road-list">
+                <li><span>Аудит эталона и значений токенов</span><span class="badge is-warning">В работе</span></li>
+                <li><span>Генерация theme.css из JSON-манифестов</span><span class="badge is-success">Готово</span></li>
+                <li><span>Линтер контраста WCAG 2.2 AA</span><span class="badge is-success">Готово</span></li>
+                <li><span>Визуальный контроль на 1440px и 390px</span><span class="badge is-success">Готово</span></li>
+                <li><span>Playground с экспортом подмножеств CSS</span><span class="badge">Запланировано</span></li>
+              </ul>
+            </section>
+            <section class="panel-raised roadmap-stage" aria-labelledby="road-05">
+              <h3 id="road-05">Версия 0.5: новые семейства и регламент</h3>
+              <ul class="road-list">
+                <li><span>Семейства Ferrum, Titanium, Plumbum, Hydrargyrum</span><span class="badge">Запланировано</span></li>
+                <li><span>Профили Phosphor и Graphite</span><span class="badge">Запланировано</span></li>
+                <li><span>Правила для диаграмм, схем и плотных таблиц</span><span class="badge">Запланировано</span></li>
+                <li><span>Регламент депрекации токенов и журнал изменений</span><span class="badge">Запланировано</span></li>
+              </ul>
+            </section>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner">
+    <div class="container footer-grid">
       <div class="footer-brand">
-        <div class="brand-mark">Wolframium UI</div>
-        <p class="section-desc">Открытая спецификация и библиотека токенов для прикладного и инженерного ПО.</p>
-        <p class="footer-contact">Связь: <a href="https://github.com/SanMein/Wolframium-UI">GitHub</a></p>
+        <a class="brand-mark" href="#hero" aria-label="Wolframium UI, перейти к началу страницы">
+          <svg class="logo" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect class="logo-frame" x="1" y="1" width="22" height="22" rx="4"/>
+            <path class="logo-mark" d="M5 7.5L8.5 17L12 10.5L15.5 17L19 7.5"/>
+          </svg>
+          <span>Wolframium UI</span>
+        </a>
+        <p class="is-secondary">Открытая спецификация и библиотека токенов для прикладного и инженерного ПО.</p>
+        <p class="is-secondary">Связь с автором: <a href="https://github.com/SanMein/Wolframium-UI/issues" rel="noopener">GitHub Issues</a></p>
       </div>
-      <div>
-        <h3 class="footer-col-title">Спецификация</h3>
-        <ul class="footer-links">
-          <li><a href="#overview">Обзор системы</a></li>
-          <li><a href="#lineup">Материальные семейства</a></li>
-          <li><a href="#inspector">Таблица токенов</a></li>
-          <li><a href="#principles">Принципы</a></li>
+      <nav class="footer-col" aria-labelledby="f-platform">
+        <h3 id="f-platform">Платформа</h3>
+        <ul>
+          <li><a href="#overview">Обзор</a></li>
+          <li><a href="assets/css/theme.css" download>Скачать theme.css</a></li>
+          <li><a href="https://github.com/SanMein/Wolframium-UI/tree/main/tokens" rel="noopener">Манифесты токенов</a></li>
         </ul>
-      </div>
-      <div>
-        <h3 class="footer-col-title">Семейства 0.3.1.1</h3>
-        <ul class="footer-links">
+      </nav>
+      <nav class="footer-col" aria-labelledby="f-modules">
+        <h3 id="f-modules">Модули</h3>
+        <ul>
           <li><a href="#card-wolframium">Вольфрам (W)</a></li>
           <li><a href="#card-uranium">Уран (U)</a></li>
           <li><a href="#card-aurum">Золото (Au)</a></li>
           <li><a href="#card-argentum">Серебро (Ag)</a></li>
           <li><a href="#card-cuprum">Медь (Cu)</a></li>
         </ul>
-      </div>
-      <div>
-        <h3 class="footer-col-title">Документация</h3>
-        <ul class="footer-links">
-          <li><a href="docs/SPECIFICATION.md">Единая спецификация</a></li>
-          <li><a href="docs/ROADMAP.md">План 0.4–0.5</a></li>
-          <li><a href="docs/GOVERNANCE.md">Управление и QA</a></li>
-          <li><a href="https://github.com/SanMein/Elenetaria">Elenetaria</a></li>
+      </nav>
+      <nav class="footer-col" aria-labelledby="f-resources">
+        <h3 id="f-resources">Ресурсы</h3>
+        <ul>
+          <li><a href="https://github.com/SanMein/Wolframium-UI/blob/main/docs/SPECIFICATION.md" rel="noopener">Спецификация оформления</a></li>
+          <li><a href="https://github.com/SanMein/Wolframium-UI/blob/main/docs/ROADMAP.md" rel="noopener">Дорожная карта</a></li>
+          <li><a href="https://github.com/SanMein/Wolframium-UI/blob/main/docs/GOVERNANCE.md" rel="noopener">Управление и QA</a></li>
+          <li><a href="about.html">О проекте</a></li>
+          <li><a href="sources.html">Источники данных</a></li>
+          <li><a href="accessibility.html">Доступность</a></li>
+          <li><a href="privacy.html">Политика конфиденциальности</a></li>
+          <li><a href="terms.html">Условия использования</a></li>
         </ul>
-      </div>
-      <div>
-        <h3 class="footer-col-title">Инструменты</h3>
-        <ul class="footer-links">
-          <li><a href="scripts/build-tokens.mjs">Сборка токенов</a></li>
-          <li><a href="scripts/lint-tokens.mjs">Линтер контраста</a></li>
-          <li><a href="scripts/check-project.mjs">Аудит проекта</a></li>
-          <li><a href="scripts/visual-qa.mjs">Визуальный QA</a></li>
+      </nav>
+      <nav class="footer-col" aria-labelledby="f-community">
+        <h3 id="f-community">Сообщество</h3>
+        <ul>
+          <li><a href="https://github.com/SanMein/Wolframium-UI" rel="noopener">GitHub</a></li>
+          <li><a href="https://github.com/SanMein/Wolframium-UI/issues" rel="noopener">Обсуждения и замечания</a></li>
+          <li><a href="https://github.com/SanMein/Wolframium-UI/issues/new" rel="noopener">Предложить функцию</a></li>
+          <li><a href="https://github.com/SanMein/Elenetaria" rel="noopener">Elenetaria</a></li>
         </ul>
-      </div>
+      </nav>
     </div>
-    <div class="footer-bottom">
-      <span>© 2026 Wolframium UI · Текущая версия спецификации: 0.3.1.1</span>
-      <span>Открытый исходный код · Работает локально без подключения к сети</span>
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 Wolframium UI · Версия 0.3.2</span>
+        <span>Свободное ПО с открытым исходным кодом (MIT)</span>
+      </div>
     </div>
   </footer>
 
-  <div class="modal-overlay" id="spec-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
-    <div class="modal-window">
-      <div class="card-top">
-        <h2 class="section-title" id="modal-title">Паспорт семейства</h2>
-        <button class="secondary-button" id="close-modal" type="button">Закрыть (Esc)</button>
+  <!-- Паспорт семейства -->
+  <dialog class="modal" id="passport" aria-labelledby="passport-title">
+    <div class="modal-head">
+      <div>
+        <p class="label" id="passport-kicker"></p>
+        <h2 id="passport-title"></h2>
       </div>
-      <p class="section-desc" id="modal-feature"></p>
-      <pre class="code-block" id="modal-code"></pre>
-      <div class="hero-actions">
-        <button class="primary-button" id="copy-modal-css" type="button">Скопировать CSS</button>
+      <button class="secondary-button is-sm" id="passport-close" type="button">Закрыть</button>
+    </div>
+    <div class="modal-body">
+      <p id="passport-desc"></p>
+      <dl class="fact-list" id="passport-facts"></dl>
+      <div class="tabs" role="tablist" aria-label="Разделы паспорта">
+        <button class="tab" role="tab" id="pp-tab-tokens" aria-controls="pp-panel-tokens" aria-selected="true" tabindex="0" type="button">Токены</button>
+        <button class="tab" role="tab" id="pp-tab-contrast" aria-controls="pp-panel-contrast" aria-selected="false" tabindex="-1" type="button">Контраст</button>
+        <button class="tab" role="tab" id="pp-tab-css" aria-controls="pp-panel-css" aria-selected="false" tabindex="-1" type="button">CSS</button>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="pp-panel-tokens" aria-labelledby="pp-tab-tokens">
+        <div class="filter-row">
+          <input class="tool-input" id="passport-filter" type="search" placeholder="Фильтр по имени токена" aria-label="Фильтр таблицы токенов">
+          <span class="mono is-secondary" id="passport-count"></span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th scope="col">Токен</th><th scope="col">Светлая тема</th><th scope="col">Тёмная тема</th></tr></thead>
+            <tbody id="passport-tokens"></tbody>
+          </table>
+        </div>
+        <p class="is-secondary" id="passport-empty" hidden>Токенов с таким именем нет. Очистите строку фильтра.</p>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="pp-panel-contrast" aria-labelledby="pp-tab-contrast" hidden>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th scope="col">Пара цветов</th><th scope="col" class="is-num">Порог</th><th scope="col" class="is-num">Светлая</th><th scope="col" class="is-num">Тёмная</th></tr></thead>
+            <tbody id="passport-contrast"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="pp-panel-css" aria-labelledby="pp-tab-css" hidden>
+        <pre class="code-block" id="passport-css" tabindex="0"></pre>
       </div>
     </div>
-  </div>
+    <div class="modal-foot">
+      <div class="modal-nav">
+        <button class="secondary-button is-sm" id="passport-prev" type="button" aria-label="Предыдущее семейство">←</button>
+        <button class="secondary-button is-sm" id="passport-next" type="button" aria-label="Следующее семейство">→</button>
+      </div>
+      <div class="modal-actions">
+        <button class="secondary-button" id="passport-copy" type="button">Скопировать CSS</button>
+        <button class="primary-button" id="passport-apply" type="button">Применить к странице</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Быстрый старт -->
+  <dialog class="modal" id="quickstart" aria-labelledby="quickstart-title">
+    <div class="modal-head">
+      <div>
+        <p class="label">Подключение</p>
+        <h2 id="quickstart-title">Быстрый старт</h2>
+      </div>
+      <button class="secondary-button is-sm" id="quickstart-close" type="button">Закрыть</button>
+    </div>
+    <div class="modal-body">
+      <p>Подключите <code>theme.css</code> первым и задайте оба атрибута на теге <code>html</code>. Без атрибутов применяется профиль «Вольфрам», тёмная тема.</p>
+      <pre class="code-block" id="quickstart-code" tabindex="0">&lt;!doctype html&gt;
+&lt;html lang="ru" data-theme-family="wolframium" data-theme="dark"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;link rel="stylesheet" href="assets/css/theme.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;button class="primary-button" type="button"&gt;Выполнить расчёт&lt;/button&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      <p>Смена профиля из скрипта:</p>
+      <pre class="code-block" tabindex="0">document.documentElement.setAttribute('data-theme-family', 'cuprum');
+document.documentElement.setAttribute('data-theme', 'light');</pre>
+      <p class="is-secondary">Допустимые семейства: <code>wolframium</code>, <code>uranium</code>, <code>aurum</code>, <code>argentum</code>, <code>cuprum</code>. Режимы: <code>light</code> и <code>dark</code>.</p>
+    </div>
+    <div class="modal-foot">
+      <span></span>
+      <div class="modal-actions">
+        <button class="primary-button" id="quickstart-copy" type="button">Скопировать пример</button>
+      </div>
+    </div>
+  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

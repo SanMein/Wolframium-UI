@@ -1,0 +1,6 @@
+/* Предметные токены: частицы строятся от базовых акцентов, статусов и нейтралей (раздел 3.6) */
+:root {
+  --proton: color-mix(in srgb, var(--status-danger) 70%, var(--accent-primary));
+  --neutron: color-mix(in srgb, var(--text-secondary) 60%, var(--bg-elevated));
+  --electron: color-mix(in srgb, var(--accent-secondary) 70%, var(--bg-elevated));
+}

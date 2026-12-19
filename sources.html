@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru" data-theme-family="wolframium" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Источники данных — Wolframium UI</title>
+  <meta name="description" content="Откуда взяты значения токенов, скриншоты и справочные величины на странице Wolframium UI.">
+  <meta name="theme-color" content="#1A1D22">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" id="app-manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-mark" href="index.html" aria-label="Wolframium UI, перейти на главную страницу">
+        <svg class="logo" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect class="logo-frame" x="1" y="1" width="22" height="22" rx="4"/>
+          <path class="logo-mark" d="M5 7.5L8.5 17L12 10.5L15.5 17L19 7.5"/>
+        </svg>
+        <span>Wolframium UI</span>
+      </a>
+      <nav class="doc-nav" aria-label="Навигация по справочным страницам">
+        <a class="nav-link" href="index.html">На главную</a>
+      </nav>
+      <div class="theme-controls">
+        <select class="tool-select" id="family-select" aria-label="Материальное семейство оформления">
+          <option value="wolframium">Вольфрам</option>
+          <option value="uranium">Уран</option>
+          <option value="aurum">Золото</option>
+          <option value="argentum">Серебро</option>
+          <option value="cuprum">Медь</option>
+        </select>
+        <button class="secondary-button" id="mode-toggle" type="button" aria-pressed="true"><span class="btn-long">Тёмная тема</span><span class="btn-short" aria-hidden="true">Тёмная</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="doc-main">
+    <div class="container">
+      <article class="doc-article">
+        <p class="section-index mono"><span>Справка</span></p>
+        <h1>Источники данных</h1>
+        <p>На странице использованы только данные, которые можно проверить по первоисточнику. Ниже указано, что и откуда взято.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th scope="col">Что</th><th scope="col">Источник</th><th scope="col">Как использовано</th></tr></thead>
+            <tbody>
+              <tr><td>Значения токенов, радиусы, шкалы и правила оформления</td><td><a href="https://github.com/SanMein/Wolframium-UI/blob/main/docs/SPECIFICATION.md" rel="noopener"><code>docs/SPECIFICATION.md</code></a></td><td>Манифесты в <code>tokens/</code> и файл <code>theme.css</code> собраны по этой спецификации без изменения значений</td></tr>
+              <tr><td>Скриншоты интерфейса</td><td><a href="https://github.com/SanMein/Elenetaria" rel="noopener">Elenetaria</a>, лицензия Apache-2.0</td><td>Снимки 1440×900 пикселей сделаны в Chromium для каждого профиля и сохранены в WebP</td></tr>
+              <tr><td>Значки на скриншотах</td><td><a href="https://lucide.dev/" rel="noopener">Lucide</a>, лицензия ISC</td><td>Видны внутри снимков Elenetaria, отдельно на странице не подключаются</td></tr>
+              <tr><td>Атомные номера и массы в образце</td><td><a href="https://ciaaw.org/atomic-weights.htm" rel="noopener">CIAAW, атомные массы</a></td><td>Массы округлены до сотых. Число нейтронов в образце — учебное приближение: округлённая масса минус атомный номер</td></tr>
+              <tr><td>Значения контраста</td><td><a href="https://www.w3.org/TR/WCAG22/" rel="noopener">WCAG 2.2</a>, формула относительной яркости</td><td>Рассчитаны скриптом <code>scripts/lint-tokens.mjs</code> по токенам каждого профиля</td></tr>
+              <tr><td>Шрифты</td><td>Системные гарнитуры пользователя</td><td>Файлы шрифтов не поставляются. Если Segoe UI Variable и JetBrains Mono не установлены, браузер подставляет запасные гарнитуры из стека</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h2>Ограничения</h2>
+        <ul>
+          <li>Скриншоты отражают состояние Elenetaria на момент съёмки и не обновляются автоматически.</li>
+          <li>Для запланированных семейств скриншотов и палитр нет: их описание взято из <a href="https://github.com/SanMein/Wolframium-UI/blob/main/docs/ROADMAP.md" rel="noopener">дорожной карты</a>.</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 Wolframium UI · Версия 0.3.2</span>
+        <span><a href="about.html">О проекте</a> · <a href="sources.html">Источники данных</a> · <a href="privacy.html">Конфиденциальность</a> · <a href="accessibility.html">Доступность</a> · <a href="terms.html">Условия использования</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

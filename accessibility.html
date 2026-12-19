@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru" data-theme-family="wolframium" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Доступность — Wolframium UI</title>
+  <meta name="description" content="Что сделано для доступности страницы Wolframium UI и какие ограничения есть.">
+  <meta name="theme-color" content="#1A1D22">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" id="app-manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-mark" href="index.html" aria-label="Wolframium UI, перейти на главную страницу">
+        <svg class="logo" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect class="logo-frame" x="1" y="1" width="22" height="22" rx="4"/>
+          <path class="logo-mark" d="M5 7.5L8.5 17L12 10.5L15.5 17L19 7.5"/>
+        </svg>
+        <span>Wolframium UI</span>
+      </a>
+      <nav class="doc-nav" aria-label="Навигация по справочным страницам">
+        <a class="nav-link" href="index.html">На главную</a>
+      </nav>
+      <div class="theme-controls">
+        <select class="tool-select" id="family-select" aria-label="Материальное семейство оформления">
+          <option value="wolframium">Вольфрам</option>
+          <option value="uranium">Уран</option>
+          <option value="aurum">Золото</option>
+          <option value="argentum">Серебро</option>
+          <option value="cuprum">Медь</option>
+        </select>
+        <button class="secondary-button" id="mode-toggle" type="button" aria-pressed="true"><span class="btn-long">Тёмная тема</span><span class="btn-short" aria-hidden="true">Тёмная</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="doc-main">
+    <div class="container">
+      <article class="doc-article">
+        <p class="section-index mono"><span>Справка</span></p>
+        <h1>Доступность</h1>
+        <p>Цель страницы — соответствие WCAG 2.2 уровня AA. Ниже перечислено, что реализовано и проверяется скриптами репозитория.</p>
+        <h2>Что реализовано</h2>
+        <ul>
+          <li>Ссылка быстрого перехода к основному содержимому и смысловые области: шапка, основное содержимое, подвал, навигация.</li>
+          <li>Полное управление с клавиатуры. Контур фокуса 2px виден во всех десяти профилях.</li>
+          <li>Вкладки по шаблону ARIA: <code>tablist</code>, <code>tab</code>, <code>tabpanel</code>, стрелки, Home и End. Переключатели имеют <code>aria-pressed</code>.</li>
+          <li>Модальные окна на элементе <code>dialog</code>: фокус остаётся внутри окна, Esc закрывает его и возвращает фокус.</li>
+          <li>У каждого скриншота есть описание в атрибуте <code>alt</code>.</li>
+          <li>При настройке <code>prefers-reduced-motion: reduce</code> переходы сокращаются до 0,01 мс, плавная прокрутка отключается.</li>
+          <li>Страница не требует горизонтальной прокрутки на ширинах 1440px и 390px.</li>
+        </ul>
+        <h2>Контраст</h2>
+        <p>Для всех десяти профилей рассчитан контраст основного и вторичного текста, текста кнопок, акцентного текста и статусных цветов. Все пары проходят порог AA (4,5:1). Единственная пара ниже внутреннего порога эталона 7:1 — текст кнопки в семействе «Медь», тёмная тема (6,87:1). Подробности приведены в <a href="index.html#lineup">матрице на главной странице</a>.</p>
+        <h2>Ограничения</h2>
+        <ul>
+          <li>Скриншоты Elenetaria уменьшены, мелкий текст на них читается плохо. Для этого у снимков есть текстовое описание.</li>
+          <li>Независимый аудит доступности не проводился.</li>
+        </ul>
+        <h2>Сообщить о проблеме</h2>
+        <p>Опишите проблему в <a href="https://github.com/SanMein/Wolframium-UI/issues" rel="noopener">GitHub Issues</a>: укажите браузер, профиль оформления и действия, после которых она появилась.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 Wolframium UI · Версия 0.3.2</span>
+        <span><a href="about.html">О проекте</a> · <a href="sources.html">Источники данных</a> · <a href="privacy.html">Конфиденциальность</a> · <a href="accessibility.html">Доступность</a> · <a href="terms.html">Условия использования</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
