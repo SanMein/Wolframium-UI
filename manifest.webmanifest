@@ -1,7 +1,7 @@
 {
   "name": "Wolframium UI — Дизайн-система",
   "short_name": "Wolframium UI",
-  "description": "Спецификация и инспектор тем дизайн-системы Wolframium UI версии 0.3",
+  "description": "Спецификация и инспектор тем дизайн-системы Wolframium UI версии 0.3.1.1",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#121417",
