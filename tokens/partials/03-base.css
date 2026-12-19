@@ -1,0 +1,26 @@
+/* Базовые правила: выделение, фокус, кривая плавности, уменьшение движения (разделы 2.2 и 2.6) */
+::selection {
+  background: color-mix(in srgb, var(--accent) 30%, var(--panel));
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+*, *::before, *::after {
+  transition-timing-function: var(--ease-mechanical);
+  animation-timing-function: var(--ease-mechanical);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}

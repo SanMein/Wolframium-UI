@@ -3,22 +3,61 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>404 — Страница не найдена · Wolframium UI</title>
+  <title>Страница не найдена — Wolframium UI</title>
+  <meta name="description" content="Запрошенная страница не найдена.">
+  <meta name="theme-color" content="#1A1D22">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" id="app-manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/css/theme.css">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/theme.js"></script>
 </head>
 <body>
-  <main class="content-wrap">
-    <section class="hero-panel">
-      <div>
-        <div class="hero-meta-tag"><span class="mono">Код состояния: 404</span></div>
-        <h1 class="hero-title">Запрошенный раздел не найден</h1>
-        <p class="hero-lead">Проверьте правильность адреса в строке браузера или вернитесь на главную страницу спецификации Wolframium UI.</p>
-        <div class="hero-actions">
-          <a class="primary-button" href="index.html">Перейти на главную страницу</a>
-        </div>
+  <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-mark" href="index.html" aria-label="Wolframium UI, перейти на главную страницу">
+        <svg class="logo" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect class="logo-frame" x="1" y="1" width="22" height="22" rx="4"/>
+          <path class="logo-mark" d="M5 7.5L8.5 17L12 10.5L15.5 17L19 7.5"/>
+        </svg>
+        <span>Wolframium UI</span>
+      </a>
+      <nav class="doc-nav" aria-label="Навигация по справочным страницам">
+        <a class="nav-link" href="index.html">На главную</a>
+      </nav>
+      <div class="theme-controls">
+        <select class="tool-select" id="family-select" aria-label="Материальное семейство оформления">
+          <option value="wolframium">Вольфрам</option>
+          <option value="uranium">Уран</option>
+          <option value="aurum">Золото</option>
+          <option value="argentum">Серебро</option>
+          <option value="cuprum">Медь</option>
+        </select>
+        <button class="secondary-button" id="mode-toggle" type="button" aria-pressed="true"><span class="btn-long">Тёмная тема</span><span class="btn-short" aria-hidden="true">Тёмная</span></button>
       </div>
-    </section>
+    </div>
+  </header>
+
+  <main id="main-content" class="doc-main">
+    <div class="container">
+      <article class="doc-article">
+        <p class="section-index mono"><span>Код состояния: 404</span></p>
+        <h1>Запрошенный раздел не найден</h1>
+        <p>Запрошенный адрес не найден. Проверьте правильность адреса в строке браузера или вернитесь на главную страницу.</p>
+        <div class="hero-actions"><a class="primary-button" href="index.html">Перейти на главную страницу</a></div>
+      </article>
+    </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 Wolframium UI · Версия 0.3.2</span>
+        <span><a href="about.html">О проекте</a> · <a href="sources.html">Источники данных</a> · <a href="privacy.html">Конфиденциальность</a> · <a href="accessibility.html">Доступность</a> · <a href="terms.html">Условия использования</a></span>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

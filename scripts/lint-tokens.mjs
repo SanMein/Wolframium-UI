@@ -1,79 +1,167 @@
-import fs from "node:fs";
-import path from "node:path";
+#!/usr/bin/env node
+// Линтер токенов и визуальных правил (разделы 2–5 спецификации оформления).
+//   1. Полнота и формат манифестов токенов.
+//   2. Смысловая стабильность статусных цветов.
+//   3. Контраст по профилям: WCAG 2.2 AA и внутренние пороги эталона (раздел 5.6).
+//   4. Запреты в CSS: размытие, градиенты, тени, радиусы, шкала отступов, кривая плавности.
 
-const FAMILIES_DIR = path.join(process.cwd(), "tokens", "families");
-const REQUIRED_KEYS = [
-  "bgCanvas",
-  "bgSurface",
-  "bgElevated",
-  "borderSubtle",
-  "borderStrong",
-  "textPrimary",
-  "textSecondary",
-  "accentPrimary",
-  "accentSecondary"
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { deriveTokens, contrastPairs, hueDistance } from './lib/color.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const json = (...p) => JSON.parse(fs.readFileSync(path.join(ROOT, ...p), 'utf8'));
+const text = (...p) => fs.readFileSync(path.join(ROOT, ...p), 'utf8');
+
+const errors = [];
+const warnings = [];
+const fail = (msg) => errors.push(msg);
+const warn = (msg) => warnings.push(msg);
+
+const FAMILIES = ['wolframium', 'uranium', 'aurum', 'argentum', 'cuprum'];
+const MODES = ['dark', 'light'];
+const REQUIRED = [
+  '--bg-canvas', '--bg-surface', '--bg-elevated', '--bg-hover', '--bg-active',
+  '--border-subtle', '--border-strong', '--specular-top',
+  '--text-primary', '--text-secondary', '--text-disabled',
+  '--status-success', '--status-warning', '--status-danger'
+];
+const HEX = /^#[0-9A-Fa-f]{6}$/;
+const RGBA = /^rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0|1|0?\.\d+)\s*\)$/;
+
+const core = json('tokens', 'core.json');
+const exceptions = json('tokens', 'exceptions.json').contrast;
+
+/* ---------- 1. Манифесты ---------- */
+let profiles = 0;
+for (const id of FAMILIES) {
+  const file = path.join('tokens', 'families', `${id}.json`);
+  if (!fs.existsSync(path.join(ROOT, file))) { fail(`${file}: файл отсутствует`); continue; }
+  const fam = json(file);
+  if (fam.id !== id) fail(`${file}: поле id должно быть «${id}»`);
+  for (const key of ['accentPrimaryToken', 'accentSecondaryToken', 'radiusLg']) if (!fam[key]) fail(`${file}: нет поля ${key}`);
+  if (id === 'wolframium' ? fam.radiusLg !== '8px' : fam.radiusLg !== '6px') fail(`${file}: radiusLg=${fam.radiusLg}, ожидалось ${id === 'wolframium' ? '8px' : '6px'}`);
+
+  for (const mode of MODES) {
+    const m = fam.modes?.[mode];
+    if (!m) { fail(`${file}: нет режима ${mode}`); continue; }
+    profiles++;
+    const t = m.tokens;
+    const need = [...REQUIRED, fam.accentPrimaryToken, `${fam.accentPrimaryToken}-hover`, `${fam.accentPrimaryToken}-active`, fam.accentSecondaryToken];
+    for (const key of need) {
+      if (!(key in t)) { fail(`${id}/${mode}: нет токена ${key}`); continue; }
+      if (!HEX.test(t[key]) && !RGBA.test(t[key])) fail(`${id}/${mode}: значение ${key}=${t[key]} не является цветом #RRGGBB или rgba()`);
+    }
+    if (m.colorScheme !== mode) fail(`${id}/${mode}: color-scheme=${m.colorScheme}`);
+    // Запрет чистых белого и чёрного в фонах
+    for (const key of ['--bg-canvas', '--bg-surface', '--bg-elevated']) {
+      if (/^#(FFFFFF|000000)$/i.test(t[key])) fail(`${id}/${mode}: ${key} не должен быть чистым белым или чёрным`);
+    }
+    // Смысловой оттенок статусов
+    const ref = core.statusReference[mode];
+    for (const [name, base] of [['success', ref.success], ['warning', ref.warning], ['danger', ref.danger]]) {
+      const value = t[`--status-${name}`];
+      if (HEX.test(value) && hueDistance(value, base) > 15) fail(`${id}/${mode}: --status-${name}=${value} уходит от опорного оттенка ${base} более чем на 15°`);
+    }
+    if (t['--status-warning'].toUpperCase() !== ref.warning.toUpperCase()) fail(`${id}/${mode}: --status-warning должен совпадать с эталоном ${ref.warning}`);
+  }
+}
+
+/* ---------- 2. Контраст ---------- */
+const THRESHOLDS = [
+  ['textPrimary', 7, 'основной текст на поверхности'],
+  ['textSecondary', 4.5, 'вторичный текст на поверхности'],
+  ['textSecondaryElevated', 4.5, 'вторичный текст на приподнятой поверхности'],
+  ['onAccent', 7, 'текст кнопки на заливке акцента'],
+  ['accentText', 4.5, 'акцентный текст на поверхности'],
+  ['success', 4.5, 'статус «успех»'],
+  ['warning', 4.5, 'статус «предупреждение»'],
+  ['danger', 4.5, 'статус «ошибка»']
 ];
 
-function hexToRgb(hex) {
-  const clean = hex.replace("#", "");
-  const num = parseInt(clean, 16);
-  return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
-}
-
-function luminance([r, g, b]) {
-  const a = [r, g, b].map((v) => {
-    const s = v / 255;
-    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
-  });
-  return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
-}
-
-function contrastRatio(hex1, hex2) {
-  const l1 = luminance(hexToRgb(hex1));
-  const l2 = luminance(hexToRgb(hex2));
-  const brightest = Math.max(l1, l2);
-  const darkest = Math.min(l1, l2);
-  return (brightest + 0.05) / (darkest + 0.05);
-}
-
-let errors = 0;
-
-for (const file of fs.readdirSync(FAMILIES_DIR).filter((f) => f.endsWith(".json"))) {
-  const data = JSON.parse(fs.readFileSync(path.join(FAMILIES_DIR, file), "utf8"));
-  for (const mode of ["dark", "light"]) {
-    const tokens = data.modes?.[mode];
-    if (!tokens) {
-      console.error(`[Ошибка] ${file}: отсутствует режим ${mode}`);
-      errors++;
-      continue;
-    }
-    for (const key of REQUIRED_KEYS) {
-      if (!tokens[key]) {
-        console.error(`[Ошибка] ${file} (${mode}): отсутствует токен ${key}`);
-        errors++;
-      }
-    }
-    for (const bgKey of ["bgCanvas", "bgSurface", "bgElevated"]) {
-      const val = tokens[bgKey]?.toUpperCase();
-      if (val === "#FFFFFF" || val === "#000000") {
-        console.error(`[Ошибка] ${file} (${mode}): запрещённый экстремум ${val} в ${bgKey}`);
-        errors++;
-      }
-    }
-    const primaryContrast = contrastRatio(tokens.textPrimary, tokens.bgSurface);
-    const secondaryContrast = contrastRatio(tokens.textSecondary, tokens.bgSurface);
-    if (primaryContrast < 7.0) {
-      console.error(`[Ошибка] ${file} (${mode}): низкий контраст textPrimary (${primaryContrast.toFixed(2)} < 7.0)`);
-      errors++;
-    }
-    if (secondaryContrast < 4.5) {
-      console.error(`[Ошибка] ${file} (${mode}): низкий контраст textSecondary (${secondaryContrast.toFixed(2)} < 4.5)`);
-      errors++;
+const rows = [];
+let knownDeviations = 0;
+for (const id of FAMILIES) {
+  const fam = json('tokens', 'families', `${id}.json`);
+  for (const mode of MODES) {
+    const t = fam.modes[mode].tokens;
+    const derived = deriveTokens(mode, t, t[fam.accentPrimaryToken]);
+    const c = contrastPairs(t, derived);
+    rows.push({ id, mode, c });
+    for (const [key, min, label] of THRESHOLDS) {
+      if (c[key] >= min) continue;
+      const known = exceptions.find((e) => e.family === id && e.mode === mode && e.pair === key);
+      const message = `${id}/${mode}: ${label} ${c[key].toFixed(2)}:1 при пороге ${min}:1`;
+      if (known && c[key] >= 4.5) { knownDeviations++; warn(`${message} (зафиксированное расхождение эталона; AA выполняется)`); }
+      else fail(message);
     }
   }
 }
 
-if (errors > 0) {
-  process.exit(1);
+/* ---------- 3. CSS ---------- */
+const SPACING = new Set([0, 1, 2, 4, 8, 12, 16, 20, 24, 32, 48]);
+const cssFiles = ['assets/css/theme.css', 'assets/css/style.css'];
+
+function stripComments(css) { return css.replace(/\/\*[\s\S]*?\*\//g, ''); }
+
+for (const file of cssFiles) {
+  const css = stripComments(text(file));
+  const lines = css.split('\n');
+  const at = (i) => `${file}:${i + 1}`;
+  lines.forEach((line, i) => {
+    if (/backdrop-filter|filter\s*:\s*blur|drop-shadow|text-shadow/.test(line)) fail(`${at(i)}: размытие и свечение запрещены`);
+    if (/(?<!repeating-)(linear|radial|conic)-gradient\(/.test(line)) fail(`${at(i)}: градиенты запрещены (допустим только repeating-linear-gradient для штриховой градуировки)`);
+    if (/@import|url\(\s*['"]?https?:/.test(line)) fail(`${at(i)}: внешние ресурсы в CSS запрещены`);
+    if (/transition[^:]*:/.test(line) && /\b(ease|ease-in|ease-out|ease-in-out|linear)\b/.test(line.replace('ease-mechanical', ''))) fail(`${at(i)}: переходы используют только var(--ease-mechanical)`);
+
+    const radius = line.match(/border-radius\s*:\s*([^;]+);/);
+    if (radius && !/var\(/.test(radius[1]) && !/^0(px)?$/.test(radius[1].trim()) && radius[1].trim() !== '50%') {
+      const nums = [...radius[1].matchAll(/(\d+(?:\.\d+)?)px/g)].map((n) => Number(n[1]));
+      if (nums.some((n) => n > 8) || /%|9999/.test(radius[1])) fail(`${at(i)}: радиус ${radius[1].trim()} превышает 8px`);
+    }
+
+    const shadow = line.match(/box-shadow\s*:\s*([^;]+);/);
+    if (shadow) {
+      const value = shadow[1].trim();
+      if (!/^var\(--(shadow|specular-inset)\)$/.test(value) && value !== 'none') {
+        const m = value.match(/^(?:inset\s+)?(-?\d+)(?:px)?\s+(-?\d+)(?:px)?\s+(\d+)(?:px)?/);
+        if (!m || Number(m[3]) !== 0) fail(`${at(i)}: тень с размытием допустима только через var(--shadow) у перекрывающих слоёв`);
+      }
+    }
+
+    for (const decl of line.matchAll(/(?:^|[;{\s])(padding|margin|gap|row-gap|column-gap)(?:-[a-z]+)?\s*:\s*([^;}]+)/g)) {
+      if (/calc\(|var\(/.test(decl[2])) continue;
+      for (const n of decl[2].matchAll(/(-?\d+(?:\.\d+)?)px/g)) {
+        if (!SPACING.has(Math.abs(Number(n[1])))) fail(`${at(i)}: значение ${n[1]}px вне шкалы 2/4/8/12/16/20/24/32/48 (${decl[0].trim()})`);
+      }
+    }
+  });
 }
-console.log("Линтер токенов: все проверки пройдены без ошибок.");
+
+const themeCss = text('assets/css/theme.css');
+for (const [needle, label] of [
+  [':focus-visible', 'контур :focus-visible'],
+  ['prefers-reduced-motion', 'медиазапрос prefers-reduced-motion'],
+  ['::selection', 'правило ::selection'],
+  ['tabular-nums', 'табличные цифры'],
+  ['cubic-bezier(0.2, 0, 0, 1)', 'кривая плавности cubic-bezier(0.2, 0, 0, 1)'],
+  ['--radius-lg: 6px', 'радиус 6px для четырёх семейств']
+]) if (!themeCss.includes(needle)) fail(`assets/css/theme.css: нет «${label}»`);
+
+if (/(?:^|\n)\s*--(?:bg|text|border|accent|status)-[\w-]+\s*:/.test(stripComments(text('assets/css/style.css')))) {
+  fail('assets/css/style.css: файл не должен переопределять визуальные токены');
+}
+
+/* ---------- Вывод ---------- */
+const fmt = (v) => v.toFixed(2).padStart(5);
+console.log('Контраст по профилям (отношение яркостей WCAG):');
+console.log('профиль               текст  вторичн. кнопка  акцент.  успех  предупр. ошибка');
+for (const { id, mode, c } of rows) {
+  console.log(`${(id + '/' + mode).padEnd(20)} ${fmt(c.textPrimary)}  ${fmt(c.textSecondary)}    ${fmt(c.onAccent)}   ${fmt(c.accentText)}   ${fmt(c.success)}   ${fmt(c.warning)}   ${fmt(c.danger)}`);
+}
+console.log('');
+for (const w of warnings) console.warn(`[Предупреждение] ${w}`);
+for (const e of errors) console.error(`[Ошибка] ${e}`);
+console.log(`Профилей проверено: ${profiles}. Ошибок: ${errors.length}. Зафиксированных расхождений: ${knownDeviations}.`);
+process.exit(errors.length ? 1 : 0);

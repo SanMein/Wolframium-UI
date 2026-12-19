@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru" data-theme-family="wolframium" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Политика конфиденциальности — Wolframium UI</title>
+  <meta name="description" content="Какие данные обрабатывает страница Wolframium UI: только выбор профиля оформления в браузере.">
+  <meta name="theme-color" content="#1A1D22">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" id="app-manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-mark" href="index.html" aria-label="Wolframium UI, перейти на главную страницу">
+        <svg class="logo" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect class="logo-frame" x="1" y="1" width="22" height="22" rx="4"/>
+          <path class="logo-mark" d="M5 7.5L8.5 17L12 10.5L15.5 17L19 7.5"/>
+        </svg>
+        <span>Wolframium UI</span>
+      </a>
+      <nav class="doc-nav" aria-label="Навигация по справочным страницам">
+        <a class="nav-link" href="index.html">На главную</a>
+      </nav>
+      <div class="theme-controls">
+        <select class="tool-select" id="family-select" aria-label="Материальное семейство оформления">
+          <option value="wolframium">Вольфрам</option>
+          <option value="uranium">Уран</option>
+          <option value="aurum">Золото</option>
+          <option value="argentum">Серебро</option>
+          <option value="cuprum">Медь</option>
+        </select>
+        <button class="secondary-button" id="mode-toggle" type="button" aria-pressed="true"><span class="btn-long">Тёмная тема</span><span class="btn-short" aria-hidden="true">Тёмная</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="doc-main">
+    <div class="container">
+      <article class="doc-article">
+        <p class="section-index mono"><span>Справка</span></p>
+        <h1>Политика конфиденциальности</h1>
+        <p>Страница работает локально в браузере. Она не отправляет данные на сервер, не использует файлы cookie, аналитику, счётчики и внешние шрифты.</p>
+        <h2>Что хранится в браузере</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th scope="col">Ключ localStorage</th><th scope="col">Значение</th><th scope="col">Назначение</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">theme-family</td><td>Одно из пяти семейств</td><td>Запомнить выбранное семейство оформления</td></tr>
+              <tr><td class="mono">theme-mode</td><td>light или dark</td><td>Запомнить светлую или тёмную тему</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h2>Офлайн-кэш</h2>
+        <p>После первого открытия service worker сохраняет файлы страницы в кэше браузера, чтобы она работала без сети. В кэш попадают только файлы этого сайта.</p>
+        <h2>Буфер обмена</h2>
+        <p>Страница записывает текст в буфер обмена только после нажатия кнопки копирования и ничего не читает из него.</p>
+        <h2>Внешние ссылки</h2>
+        <p>Ссылки на GitHub и другие сайты ведут на ресурсы со своими правилами обработки данных. Страница не передаёт им никаких сведений до перехода по ссылке.</p>
+        <h2>Как удалить данные</h2>
+        <p>Очистите данные сайта в настройках браузера: будут удалены сохранённый выбор оформления и офлайн-кэш.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 Wolframium UI · Версия 0.3.2</span>
+        <span><a href="about.html">О проекте</a> · <a href="sources.html">Источники данных</a> · <a href="privacy.html">Конфиденциальность</a> · <a href="accessibility.html">Доступность</a> · <a href="terms.html">Условия использования</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

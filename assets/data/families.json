@@ -1,5 +1,14 @@
 {
-  "version": "0.3.1.1",
+  "version": "0.3.2",
+  "exceptions": [
+    {
+      "family": "cuprum",
+      "mode": "dark",
+      "pair": "onAccent",
+      "required": 7,
+      "note": "Формула --accent-fill из раздела 4 даёт для cuprum (тёмный режим) контраст кнопки около 6,87:1 при пороге 7:1 из раздела 5.6. Порог WCAG 2.2 AA (4,5:1) выполняется."
+    }
+  ],
   "families": [
     {
       "id": "wolframium",
@@ -8,31 +17,96 @@
       "latinName": "Wolframium",
       "symbol": "W",
       "atomicNumber": 74,
-      "stage": "stable",
-      "stageLabel": "Стабильная версия 0.3.1.1",
-      "description": "Базовый эталон с максимальной визуальной плотностью, глухими графитовыми поверхностями и маркером нити накала.",
-      "feature": "Глухие непрозрачные слои и оранжевый маркер активного состояния.",
-      "dark": {
-        "canvas": "#121417",
-        "surface": "#1A1D22",
-        "elevated": "#23272E",
-        "borderSubtle": "#313742",
-        "borderStrong": "#454D5B",
-        "textPrimary": "#E7EBF0",
-        "textSecondary": "#939CA8",
-        "accentPrimary": "#F08A3C",
-        "accentSecondary": "#6EA0CC"
-      },
-      "light": {
-        "canvas": "#ECEEEF",
-        "surface": "#F7F8F9",
-        "elevated": "#E3E6E9",
-        "borderSubtle": "#CFD4DA",
-        "borderStrong": "#AEB6C0",
-        "textPrimary": "#181B20",
-        "textSecondary": "#565E69",
-        "accentPrimary": "#C85A17",
-        "accentSecondary": "#3B668C"
+      "status": "stable",
+      "since": "0.3.2",
+      "category": "Базовый эталон",
+      "reference": "Тугоплавкий вольфрам: матовый графит, техническая бумага, нить накала.",
+      "description": "Базовый эталон с высокой плотностью, непрозрачными поверхностями и оранжевым акцентом нити накала.",
+      "feature": "Высокая визуальная плотность, непрозрачные поверхности, оранжевый акцент.",
+      "radiusLg": "8px",
+      "accentPrimaryToken": "--accent-wolframium",
+      "accentSecondaryToken": "--accent-alloy",
+      "modes": {
+        "dark": {
+          "colorScheme": "dark",
+          "tokens": {
+            "--bg-canvas": "#121417",
+            "--bg-surface": "#1A1D22",
+            "--bg-elevated": "#23272E",
+            "--bg-hover": "#2B3038",
+            "--bg-active": "#323842",
+            "--border-subtle": "#313742",
+            "--border-strong": "#454D5B",
+            "--specular-top": "rgba(255, 255, 255, 0.06)",
+            "--text-primary": "#E7EBF0",
+            "--text-secondary": "#939CA8",
+            "--text-disabled": "#5A626E",
+            "--status-success": "#4CC38A",
+            "--status-warning": "#E5B54F",
+            "--status-danger": "#F26D6D",
+            "--accent-wolframium": "#F08A3C",
+            "--accent-wolframium-hover": "#F59B56",
+            "--accent-wolframium-active": "#DC7628",
+            "--accent-alloy": "#6EA0CC"
+          },
+          "derived": {
+            "--on-accent": "#121417",
+            "--accent-fill": "#EF924A",
+            "--accent-fill-hover": "#F08A3C",
+            "--accent-fill-pressed": "#C87535",
+            "--accent-text": "#F08A3C"
+          },
+          "contrast": {
+            "textPrimary": 14.11,
+            "textSecondary": 6.08,
+            "textSecondaryElevated": 5.4,
+            "onAccent": 7.8,
+            "accentText": 6.76,
+            "success": 7.63,
+            "warning": 8.89,
+            "danger": 5.78
+          }
+        },
+        "light": {
+          "colorScheme": "light",
+          "tokens": {
+            "--bg-canvas": "#ECEEEF",
+            "--bg-surface": "#F7F8F9",
+            "--bg-elevated": "#E3E6E9",
+            "--bg-hover": "#DCE0E4",
+            "--bg-active": "#D3D8DE",
+            "--border-subtle": "#CFD4DA",
+            "--border-strong": "#AEB6C0",
+            "--specular-top": "rgba(255, 255, 255, 0.70)",
+            "--text-primary": "#181B20",
+            "--text-secondary": "#565E69",
+            "--text-disabled": "#8F98A3",
+            "--status-success": "#2E7D4F",
+            "--status-warning": "#8F5F0C",
+            "--status-danger": "#BA3434",
+            "--accent-wolframium": "#C85A17",
+            "--accent-wolframium-hover": "#B04D12",
+            "--accent-wolframium-active": "#99410E",
+            "--accent-alloy": "#3B668C"
+          },
+          "derived": {
+            "--on-accent": "#FFFFFF",
+            "--accent-fill": "#8A441A",
+            "--accent-fill-hover": "#783D1B",
+            "--accent-fill-pressed": "#6A391C",
+            "--accent-text": "#B35218"
+          },
+          "contrast": {
+            "textPrimary": 16.24,
+            "textSecondary": 6.17,
+            "textSecondaryElevated": 5.24,
+            "onAccent": 7.19,
+            "accentText": 4.77,
+            "success": 4.74,
+            "warning": 5.18,
+            "danger": 5.44
+          }
+        }
       }
     },
     {
@@ -42,31 +116,96 @@
       "latinName": "Uranium",
       "symbol": "U",
       "atomicNumber": 92,
-      "stage": "stable",
-      "stageLabel": "Стабильная версия 0.3.1.1",
-      "description": "Чёрно-сланцевый корпус прибора, урановое стекло на дневном свету и люминофорная зелёная индикация.",
-      "feature": "Приборная градуировка разделителей и шкал штрихами 1px с шагом 4px или 8px.",
-      "dark": {
-        "canvas": "#0D110E",
-        "surface": "#141915",
-        "elevated": "#1D241E",
-        "borderSubtle": "#2A352C",
-        "borderStrong": "#3F4F42",
-        "textPrimary": "#E6ECE7",
-        "textSecondary": "#8E9E91",
-        "accentPrimary": "#6CE058",
-        "accentSecondary": "#4DB8A8"
-      },
-      "light": {
-        "canvas": "#ECEFE9",
-        "surface": "#F5F7F3",
-        "elevated": "#E1E6DD",
-        "borderSubtle": "#C7D0C1",
-        "borderStrong": "#A7B49F",
-        "textPrimary": "#161B17",
-        "textSecondary": "#505C52",
-        "accentPrimary": "#2F7A3E",
-        "accentSecondary": "#3B6E68"
+      "status": "stable",
+      "since": "0.3.2",
+      "category": "Приборная индикация",
+      "reference": "Урановое стекло, сланцевый корпус прибора, люминофорная индикация.",
+      "description": "Сланцевый корпус прибора, урановое стекло и зелёная люминофорная индикация для измерительных интерфейсов.",
+      "feature": "Приборная градуировка: штрихи 1px с шагом 4px или 8px.",
+      "radiusLg": "6px",
+      "accentPrimaryToken": "--accent-uranium",
+      "accentSecondaryToken": "--accent-isotope",
+      "modes": {
+        "dark": {
+          "colorScheme": "dark",
+          "tokens": {
+            "--bg-canvas": "#0D110E",
+            "--bg-surface": "#141915",
+            "--bg-elevated": "#1D241E",
+            "--bg-hover": "#252E27",
+            "--bg-active": "#2E3930",
+            "--border-subtle": "#2A352C",
+            "--border-strong": "#3F4F42",
+            "--specular-top": "rgba(118, 224, 92, 0.08)",
+            "--text-primary": "#E6ECE7",
+            "--text-secondary": "#8E9E91",
+            "--text-disabled": "#556157",
+            "--status-success": "#4CC38A",
+            "--status-warning": "#E5B54F",
+            "--status-danger": "#F26D6D",
+            "--accent-uranium": "#6CE058",
+            "--accent-uranium-hover": "#85EB73",
+            "--accent-uranium-active": "#54C441",
+            "--accent-isotope": "#4DB8A8"
+          },
+          "derived": {
+            "--on-accent": "#0D110E",
+            "--accent-fill": "#76E163",
+            "--accent-fill-hover": "#6CE058",
+            "--accent-fill-pressed": "#5BBB4B",
+            "--accent-text": "#6CE058"
+          },
+          "contrast": {
+            "textPrimary": 14.85,
+            "textSecondary": 6.32,
+            "textSecondaryElevated": 5.63,
+            "onAccent": 11.53,
+            "accentText": 10.55,
+            "success": 8.04,
+            "warning": 9.37,
+            "danger": 6.09
+          }
+        },
+        "light": {
+          "colorScheme": "light",
+          "tokens": {
+            "--bg-canvas": "#ECEFE9",
+            "--bg-surface": "#F5F7F3",
+            "--bg-elevated": "#E1E6DD",
+            "--bg-hover": "#D7DDD2",
+            "--bg-active": "#CCD4C6",
+            "--border-subtle": "#C7D0C1",
+            "--border-strong": "#A7B49F",
+            "--specular-top": "rgba(255, 255, 250, 0.75)",
+            "--text-primary": "#161B17",
+            "--text-secondary": "#505C52",
+            "--text-disabled": "#88948A",
+            "--status-success": "#2B754A",
+            "--status-warning": "#8F5F0C",
+            "--status-danger": "#BA3434",
+            "--accent-uranium": "#2F7A3E",
+            "--accent-uranium-hover": "#256331",
+            "--accent-uranium-active": "#1C4D26",
+            "--accent-isotope": "#3B6E68"
+          },
+          "derived": {
+            "--on-accent": "#FFFFFF",
+            "--accent-fill": "#265930",
+            "--accent-fill-hover": "#234F2C",
+            "--accent-fill-pressed": "#224829",
+            "--accent-text": "#2C6F39"
+          },
+          "contrast": {
+            "textPrimary": 16.19,
+            "textSecondary": 6.51,
+            "textSecondaryElevated": 5.53,
+            "onAccent": 8.22,
+            "accentText": 5.66,
+            "success": 5.2,
+            "warning": 5.11,
+            "danger": 5.37
+          }
+        }
       }
     },
     {
@@ -76,31 +215,96 @@
       "latinName": "Aurum",
       "symbol": "Au",
       "atomicNumber": 79,
-      "stage": "stable",
-      "stageLabel": "Стабильная версия 0.3.1.1",
-      "description": "Аэрокосмическое напыление золота на матовый обсидиан и технический фарфор с прецизионными контурами.",
-      "feature": "Двойные рамки с отступом 2px и гексагональные маркеры узлов.",
-      "dark": {
-        "canvas": "#11100E",
-        "surface": "#181613",
-        "elevated": "#211E1A",
-        "borderSubtle": "#2F2B24",
-        "borderStrong": "#464035",
-        "textPrimary": "#EDEAE4",
-        "textSecondary": "#9A9386",
-        "accentPrimary": "#D4AF37",
-        "accentSecondary": "#A69274"
-      },
-      "light": {
-        "canvas": "#EFECE6",
-        "surface": "#F8F6F2",
-        "elevated": "#E6E2DA",
-        "borderSubtle": "#D1CCC0",
-        "borderStrong": "#B5AE9E",
-        "textPrimary": "#1A1815",
-        "textSecondary": "#5C574E",
-        "accentPrimary": "#9A7424",
-        "accentSecondary": "#6E5D44"
+      "status": "stable",
+      "since": "0.3.2",
+      "category": "Прецизионные рамки",
+      "reference": "Тонкое напыление золота на матовый обсидиан и технический фарфор.",
+      "description": "Золотое напыление на матовый обсидиан и технический фарфор с двойными прецизионными рамками.",
+      "feature": "Двойные прецизионные рамки и гексагональные маркеры.",
+      "radiusLg": "6px",
+      "accentPrimaryToken": "--accent-aurum",
+      "accentSecondaryToken": "--accent-bronze",
+      "modes": {
+        "dark": {
+          "colorScheme": "dark",
+          "tokens": {
+            "--bg-canvas": "#11100E",
+            "--bg-surface": "#181613",
+            "--bg-elevated": "#211E1A",
+            "--bg-hover": "#292520",
+            "--bg-active": "#322D27",
+            "--border-subtle": "#2F2B24",
+            "--border-strong": "#464035",
+            "--specular-top": "rgba(212, 175, 55, 0.10)",
+            "--text-primary": "#EDEAE4",
+            "--text-secondary": "#9A9386",
+            "--text-disabled": "#5E5950",
+            "--status-success": "#4CC38A",
+            "--status-warning": "#E5B54F",
+            "--status-danger": "#F26D6D",
+            "--accent-aurum": "#D4AF37",
+            "--accent-aurum-hover": "#E0BE4B",
+            "--accent-aurum-active": "#BD9A28",
+            "--accent-bronze": "#A69274"
+          },
+          "derived": {
+            "--on-accent": "#11100E",
+            "--accent-fill": "#D6B445",
+            "--accent-fill-hover": "#D4AF37",
+            "--accent-fill-pressed": "#B19230",
+            "--accent-text": "#D4AF37"
+          },
+          "contrast": {
+            "textPrimary": 15.04,
+            "textSecondary": 5.93,
+            "textSecondaryElevated": 5.45,
+            "onAccent": 9.48,
+            "accentText": 8.59,
+            "success": 8.15,
+            "warning": 9.5,
+            "danger": 6.18
+          }
+        },
+        "light": {
+          "colorScheme": "light",
+          "tokens": {
+            "--bg-canvas": "#EFECE6",
+            "--bg-surface": "#F8F6F2",
+            "--bg-elevated": "#E6E2DA",
+            "--bg-hover": "#DED9CF",
+            "--bg-active": "#D4CEC2",
+            "--border-subtle": "#D1CCC0",
+            "--border-strong": "#B5AE9E",
+            "--specular-top": "rgba(255, 253, 248, 0.75)",
+            "--text-primary": "#1A1815",
+            "--text-secondary": "#5C574E",
+            "--text-disabled": "#948E82",
+            "--status-success": "#2D754A",
+            "--status-warning": "#8F5F0C",
+            "--status-danger": "#B83535",
+            "--accent-aurum": "#9A7424",
+            "--accent-aurum-hover": "#82611C",
+            "--accent-aurum-active": "#6B4F15",
+            "--accent-bronze": "#6E5D44"
+          },
+          "derived": {
+            "--on-accent": "#FFFFFF",
+            "--accent-fill": "#6D541F",
+            "--accent-fill-hover": "#604A1D",
+            "--accent-fill-pressed": "#56431C",
+            "--accent-text": "#8B6922"
+          },
+          "contrast": {
+            "textPrimary": 16.41,
+            "textSecondary": 6.64,
+            "textSecondaryElevated": 5.55,
+            "onAccent": 7.15,
+            "accentText": 4.7,
+            "success": 5.18,
+            "warning": 5.11,
+            "danger": 5.41
+          }
+        }
       }
     },
     {
@@ -110,31 +314,96 @@
       "latinName": "Argentum",
       "symbol": "Ag",
       "atomicNumber": 47,
-      "stage": "stable",
-      "stageLabel": "Стабильная версия 0.3.1.1",
-      "description": "Сатиновое стерлинговое серебро и чернёная зеркальная амальгама с монохромной инверсией основных кнопок.",
-      "feature": "Усиленный двухсторонний зеркальный блик на панелях в тёмном режиме.",
-      "dark": {
-        "canvas": "#101113",
-        "surface": "#17191C",
-        "elevated": "#202328",
-        "borderSubtle": "#2E333B",
-        "borderStrong": "#464D58",
-        "textPrimary": "#F0F2F5",
-        "textSecondary": "#969EA9",
-        "accentPrimary": "#D8DEE6",
-        "accentSecondary": "#7AA8CC"
-      },
-      "light": {
-        "canvas": "#ECEEF0",
-        "surface": "#F7F8F9",
-        "elevated": "#E4E7EA",
-        "borderSubtle": "#CED3D9",
-        "borderStrong": "#AEB5BE",
-        "textPrimary": "#141619",
-        "textSecondary": "#525862",
-        "accentPrimary": "#2B3038",
-        "accentSecondary": "#426A8C"
+      "status": "stable",
+      "since": "0.3.2",
+      "category": "Монохромные действия",
+      "reference": "Сатиновое серебро и тёмный зеркальный металл.",
+      "description": "Сатиновое серебро и тёмный зеркальный металл с монохромной логикой первичных действий.",
+      "feature": "Монохромные первичные действия и выраженный блик кромки.",
+      "radiusLg": "6px",
+      "accentPrimaryToken": "--accent-argentum",
+      "accentSecondaryToken": "--accent-ice",
+      "modes": {
+        "dark": {
+          "colorScheme": "dark",
+          "tokens": {
+            "--bg-canvas": "#101113",
+            "--bg-surface": "#17191C",
+            "--bg-elevated": "#202328",
+            "--bg-hover": "#282C32",
+            "--bg-active": "#31363E",
+            "--border-subtle": "#2E333B",
+            "--border-strong": "#464D58",
+            "--specular-top": "rgba(240, 244, 248, 0.14)",
+            "--text-primary": "#F0F2F5",
+            "--text-secondary": "#969EA9",
+            "--text-disabled": "#585F69",
+            "--status-success": "#4CC38A",
+            "--status-warning": "#E5B54F",
+            "--status-danger": "#F26D6D",
+            "--accent-argentum": "#D8DEE6",
+            "--accent-argentum-hover": "#EBF0F5",
+            "--accent-argentum-active": "#BFC7D1",
+            "--accent-ice": "#7AA8CC"
+          },
+          "derived": {
+            "--on-accent": "#101113",
+            "--accent-fill": "#DAE0E7",
+            "--accent-fill-hover": "#D8DEE6",
+            "--accent-fill-pressed": "#B4B9C0",
+            "--accent-text": "#D8DEE6"
+          },
+          "contrast": {
+            "textPrimary": 15.71,
+            "textSecondary": 6.51,
+            "textSecondaryElevated": 5.82,
+            "onAccent": 14.21,
+            "accentText": 13.01,
+            "success": 7.95,
+            "warning": 9.27,
+            "danger": 6.03
+          }
+        },
+        "light": {
+          "colorScheme": "light",
+          "tokens": {
+            "--bg-canvas": "#ECEEF0",
+            "--bg-surface": "#F7F8F9",
+            "--bg-elevated": "#E4E7EA",
+            "--bg-hover": "#DCE0E5",
+            "--bg-active": "#D2D7DD",
+            "--border-subtle": "#CED3D9",
+            "--border-strong": "#AEB5BE",
+            "--specular-top": "rgba(255, 255, 255, 0.85)",
+            "--text-primary": "#141619",
+            "--text-secondary": "#525862",
+            "--text-disabled": "#8D949E",
+            "--status-success": "#28754B",
+            "--status-warning": "#8F5F0C",
+            "--status-danger": "#BA3434",
+            "--accent-argentum": "#2B3038",
+            "--accent-argentum-hover": "#1B1F24",
+            "--accent-argentum-active": "#101216",
+            "--accent-ice": "#426A8C"
+          },
+          "derived": {
+            "--on-accent": "#FFFFFF",
+            "--accent-fill": "#23272D",
+            "--accent-fill-hover": "#21242A",
+            "--accent-fill-pressed": "#1F2227",
+            "--accent-text": "#282D34"
+          },
+          "contrast": {
+            "textPrimary": 17.05,
+            "textSecondary": 6.74,
+            "textSecondaryElevated": 5.77,
+            "onAccent": 15,
+            "accentText": 13.03,
+            "success": 5.29,
+            "warning": 5.18,
+            "danger": 5.44
+          }
+        }
       }
     },
     {
@@ -144,66 +413,171 @@
       "latinName": "Cuprum",
       "symbol": "Cu",
       "atomicNumber": 29,
-      "stage": "stable",
-      "stageLabel": "Стабильная версия 0.3.1.1",
-      "description": "Электротехнические медные дорожки на текстолите и оксидная патина для схемотехнических интерфейсов.",
-      "feature": "Фаски 45° на карточках и контактные узлы via-маркеров.",
-      "dark": {
-        "canvas": "#12100E",
-        "surface": "#191614",
-        "elevated": "#231F1C",
-        "borderSubtle": "#332D28",
-        "borderStrong": "#4A423B",
-        "textPrimary": "#EFECE8",
-        "textSecondary": "#9E9389",
-        "accentPrimary": "#E07A4F",
-        "accentSecondary": "#45B5A2"
-      },
-      "light": {
-        "canvas": "#EFECE5",
-        "surface": "#F7F5F0",
-        "elevated": "#E6E1D8",
-        "borderSubtle": "#D1C9BC",
-        "borderStrong": "#B5AA9A",
-        "textPrimary": "#1C1815",
-        "textSecondary": "#5E554D",
-        "accentPrimary": "#B5542D",
-        "accentSecondary": "#267368"
+      "status": "stable",
+      "since": "0.3.2",
+      "category": "Схемы и графики",
+      "reference": "Медные дорожки на текстолите и оксидная патина.",
+      "description": "Медные дорожки на текстолите и оксидная патина для схем, графиков и графов.",
+      "feature": "Фаски 45° и контактные узлы (via-маркеры) в схемах и графиках.",
+      "radiusLg": "6px",
+      "accentPrimaryToken": "--accent-cuprum",
+      "accentSecondaryToken": "--accent-patina",
+      "modes": {
+        "dark": {
+          "colorScheme": "dark",
+          "tokens": {
+            "--bg-canvas": "#12100E",
+            "--bg-surface": "#191614",
+            "--bg-elevated": "#231F1C",
+            "--bg-hover": "#2C2723",
+            "--bg-active": "#36302B",
+            "--border-subtle": "#332D28",
+            "--border-strong": "#4A423B",
+            "--specular-top": "rgba(224, 122, 79, 0.10)",
+            "--text-primary": "#EFECE8",
+            "--text-secondary": "#9E9389",
+            "--text-disabled": "#615952",
+            "--status-success": "#4CC38A",
+            "--status-warning": "#E5B54F",
+            "--status-danger": "#F26D6D",
+            "--accent-cuprum": "#E07A4F",
+            "--accent-cuprum-hover": "#EB8D65",
+            "--accent-cuprum-active": "#C9663C",
+            "--accent-patina": "#45B5A2"
+          },
+          "derived": {
+            "--on-accent": "#12100E",
+            "--accent-fill": "#E1835B",
+            "--accent-fill-hover": "#E07A4F",
+            "--accent-fill-pressed": "#BB6743",
+            "--accent-text": "#E07A4F"
+          },
+          "contrast": {
+            "textPrimary": 15.29,
+            "textSecondary": 5.99,
+            "textSecondaryElevated": 5.44,
+            "onAccent": 6.87,
+            "accentText": 6.06,
+            "success": 8.13,
+            "warning": 9.48,
+            "danger": 6.16
+          }
+        },
+        "light": {
+          "colorScheme": "light",
+          "tokens": {
+            "--bg-canvas": "#EFECE5",
+            "--bg-surface": "#F7F5F0",
+            "--bg-elevated": "#E6E1D8",
+            "--bg-hover": "#DDD7CC",
+            "--bg-active": "#D3CCC0",
+            "--border-subtle": "#D1C9BC",
+            "--border-strong": "#B5AA9A",
+            "--specular-top": "rgba(255, 252, 246, 0.75)",
+            "--text-primary": "#1C1815",
+            "--text-secondary": "#5E554D",
+            "--text-disabled": "#968C82",
+            "--status-success": "#2B754A",
+            "--status-warning": "#8F5F0C",
+            "--status-danger": "#BA3434",
+            "--accent-cuprum": "#B5542D",
+            "--accent-cuprum-hover": "#9C4522",
+            "--accent-cuprum-active": "#82371A",
+            "--accent-patina": "#267368"
+          },
+          "derived": {
+            "--on-accent": "#FFFFFF",
+            "--accent-fill": "#7F3F25",
+            "--accent-fill-hover": "#6F3922",
+            "--accent-fill-pressed": "#633421",
+            "--accent-text": "#A34D2A"
+          },
+          "contrast": {
+            "textPrimary": 16.19,
+            "textSecondary": 6.69,
+            "textSecondaryElevated": 5.59,
+            "onAccent": 7.95,
+            "accentText": 5.28,
+            "success": 5.15,
+            "warning": 5.06,
+            "danger": 5.31
+          }
+        }
       }
-    },
+    }
+  ],
+  "planned": [
     {
-      "id": "ferrum-planned",
-      "index": "06",
-      "name": "Железо (план 0.4–0.5)",
+      "id": "ferrum",
+      "name": "Железо",
       "latinName": "Ferrum",
       "symbol": "Fe",
       "atomicNumber": 26,
+      "kind": "Примордиальное",
+      "description": "Воронёная сталь и окалина, холодный графит с акцентом горячего проката.",
+      "index": "06",
       "stage": "planned",
-      "stageLabel": "Запланировано в 0.4–0.5",
-      "description": "Примордиальное семейство: воронёная сталь, холодный графит и акцент горячего проката.",
-      "feature": "Включается в состав примордиальных семейств следующей версии спецификации.",
-      "dark": {
-        "canvas": "#111315",
-        "surface": "#181B1E",
-        "elevated": "#21252A",
-        "borderSubtle": "#2E343B",
-        "borderStrong": "#434C56",
-        "textPrimary": "#E6E9ED",
-        "textSecondary": "#9199A3",
-        "accentPrimary": "#D96B43",
-        "accentSecondary": "#6488A8"
-      },
-      "light": {
-        "canvas": "#ECEDEF",
-        "surface": "#F6F7F8",
-        "elevated": "#E2E4E8",
-        "borderSubtle": "#CDD1D7",
-        "borderStrong": "#ACB3BC",
-        "textPrimary": "#171A1E",
-        "textSecondary": "#555C66",
-        "accentPrimary": "#B34B27",
-        "accentSecondary": "#3A5F80"
-      }
+      "stageLabel": "Запланировано в 0.4–0.5"
+    },
+    {
+      "id": "titanium",
+      "name": "Титан",
+      "latinName": "Titanium",
+      "symbol": "Ti",
+      "atomicNumber": 22,
+      "kind": "Примордиальное",
+      "description": "Авиационный титан и анодированный оксидный слой с пониженной насыщенностью для длительной работы в САПР.",
+      "index": "07",
+      "stage": "planned",
+      "stageLabel": "Запланировано в 0.4–0.5"
+    },
+    {
+      "id": "plumbum",
+      "name": "Свинец",
+      "latinName": "Plumbum",
+      "symbol": "Pb",
+      "atomicNumber": 82,
+      "kind": "Примордиальное",
+      "description": "Свинцовый экран и рентгенографическая плёнка, сверхнизкая яркость фона для затемнённых помещений.",
+      "index": "08",
+      "stage": "planned",
+      "stageLabel": "Запланировано в 0.4–0.5"
+    },
+    {
+      "id": "hydrargyrum",
+      "name": "Ртуть",
+      "latinName": "Hydrargyrum",
+      "symbol": "Hg",
+      "atomicNumber": 80,
+      "kind": "Примордиальное",
+      "description": "Жидкая ртуть и кварцевое стекло, высококонтрастная монохромная шкала с холодным голубым маркером.",
+      "index": "09",
+      "stage": "planned",
+      "stageLabel": "Запланировано в 0.4–0.5"
+    },
+    {
+      "id": "phosphor",
+      "name": "Фосфор",
+      "latinName": "Phosphor",
+      "symbol": "P",
+      "atomicNumber": 15,
+      "kind": "Специализированное",
+      "description": "Люминофорная индикация осциллографов и измерительных стендов.",
+      "index": "10",
+      "stage": "planned",
+      "stageLabel": "Запланировано в 0.4–0.5"
+    },
+    {
+      "id": "graphite",
+      "name": "Графит",
+      "latinName": "Graphite",
+      "symbol": "C",
+      "atomicNumber": 6,
+      "kind": "Специализированное",
+      "description": "Технический карандаш и чертёжная бумага для систем текстовой и табличной документации.",
+      "index": "11",
+      "stage": "planned",
+      "stageLabel": "Запланировано в 0.4–0.5"
     }
   ]
 }

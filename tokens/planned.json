@@ -1,0 +1,12 @@
+{
+  "stage": "planned",
+  "stageLabel": "Запланировано в 0.4–0.5",
+  "families": [
+    { "id": "ferrum", "name": "Железо", "latinName": "Ferrum", "symbol": "Fe", "atomicNumber": 26, "kind": "Примордиальное", "description": "Воронёная сталь и окалина, холодный графит с акцентом горячего проката." },
+    { "id": "titanium", "name": "Титан", "latinName": "Titanium", "symbol": "Ti", "atomicNumber": 22, "kind": "Примордиальное", "description": "Авиационный титан и анодированный оксидный слой с пониженной насыщенностью для длительной работы в САПР." },
+    { "id": "plumbum", "name": "Свинец", "latinName": "Plumbum", "symbol": "Pb", "atomicNumber": 82, "kind": "Примордиальное", "description": "Свинцовый экран и рентгенографическая плёнка, сверхнизкая яркость фона для затемнённых помещений." },
+    { "id": "hydrargyrum", "name": "Ртуть", "latinName": "Hydrargyrum", "symbol": "Hg", "atomicNumber": 80, "kind": "Примордиальное", "description": "Жидкая ртуть и кварцевое стекло, высококонтрастная монохромная шкала с холодным голубым маркером." },
+    { "id": "phosphor", "name": "Фосфор", "latinName": "Phosphor", "symbol": "P", "atomicNumber": 15, "kind": "Специализированное", "description": "Люминофорная индикация осциллографов и измерительных стендов." },
+    { "id": "graphite", "name": "Графит", "latinName": "Graphite", "symbol": "C", "atomicNumber": 6, "kind": "Специализированное", "description": "Технический карандаш и чертёжная бумага для систем текстовой и табличной документации." }
+  ]
+}

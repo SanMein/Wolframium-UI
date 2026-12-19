@@ -1,0 +1,47 @@
+/* Семантические псевдонимы и производные токены (эталонный слой, раздел 4) */
+:root {
+  --bg: var(--bg-canvas);
+  --panel: var(--bg-surface);
+  --panel-2: var(--bg-elevated);
+  --panel-3: color-mix(in srgb, var(--bg-elevated) 66%, var(--bg-hover));
+  --line: var(--border-subtle);
+  --line-strong: var(--border-strong);
+  --text: var(--text-primary);
+  --soft: var(--text-secondary);
+  --muted: var(--text-secondary);
+  --disabled: var(--text-disabled);
+  --accent: var(--accent-primary);
+  --accent-2: var(--accent-secondary);
+  --success: var(--status-success);
+  --warning: var(--status-warning);
+  --danger: var(--status-danger);
+  --focus: var(--text-primary);
+  --radius: var(--radius-lg);
+  --radius-card: var(--radius-md);
+  --radius-control: var(--radius-sm);
+  --radius-chip: var(--radius-xs);
+  --specular-inset: inset 0 1px 0 var(--specular-top);
+}
+
+:root[data-theme="light"] {
+  --on-accent: #FFFFFF;
+  --accent-fill: color-mix(in srgb, var(--accent) 65%, var(--text-primary));
+  --accent-fill-hover: color-mix(in srgb, var(--accent-fill) 84%, var(--text-primary));
+  --accent-fill-pressed: color-mix(in srgb, var(--accent-fill) 72%, var(--text-primary));
+  --accent-text: color-mix(in srgb, var(--accent) 88%, var(--text-primary));
+  --accent-text-hover: color-mix(in srgb, var(--accent) 74%, var(--text-primary));
+  --shadow: 0 4px 12px color-mix(in srgb, var(--text-primary) 10%, transparent), 0 0 0 1px var(--border-subtle);
+  --scrim: color-mix(in srgb, var(--text-primary) 38%, transparent);
+}
+
+:root,
+:root[data-theme="dark"] {
+  --on-accent: var(--bg-canvas);
+  --accent-fill: color-mix(in srgb, var(--accent) 92%, var(--text-primary));
+  --accent-fill-hover: color-mix(in srgb, var(--accent) 100%, var(--text-primary));
+  --accent-fill-pressed: color-mix(in srgb, var(--accent) 82%, var(--bg-canvas));
+  --accent-text: var(--accent);
+  --accent-text-hover: color-mix(in srgb, var(--accent) 82%, var(--text-primary));
+  --shadow: 0 8px 24px color-mix(in srgb, var(--bg-canvas) 62%, transparent), 0 0 0 1px var(--border-subtle);
+  --scrim: color-mix(in srgb, var(--bg-canvas) 72%, transparent);
+}
