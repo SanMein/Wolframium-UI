@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Генератор слоя визуальной спецификации.
 // Источник истины: tokens/core.json, tokens/families/*.json, tokens/partials/*.css, tokens/planned.json.
-// Результат: assets/css/theme.css, assets/data/families.json, theme-<семейство>-<режим>.webmanifest.
+// Результат: assets/css/theme.css, dist/wolframium-ui.css, реестр семейств и манифесты PWA.
 //
 // Использование:
 //   node scripts/build-tokens.mjs --write   записать файлы
@@ -114,7 +114,7 @@ function buildRegistry() {
       id: fam.id, index: fam.index, name: fam.name, latinName: fam.latinName, symbol: fam.symbol,
       atomicNumber: fam.atomicNumber, status: fam.status, since: fam.since, category: fam.category,
       reference: fam.reference, description: fam.description, feature: fam.feature,
-      radiusLg: fam.radiusLg, accentPrimaryToken: fam.accentPrimaryToken,
+      radiusLg: fam.radiusLg, material: fam.material, accentPrimaryToken: fam.accentPrimaryToken,
       accentSecondaryToken: fam.accentSecondaryToken, modes
     };
   });
@@ -124,7 +124,7 @@ function buildRegistry() {
 function buildManifest(fam, mode) {
   const t = fam.modes[mode].tokens;
   return {
-    name: `Wolframium UI — ${fam.name}, ${mode === 'dark' ? 'тёмная тема' : 'светлая тема'}`,
+    name: `Wolframium UI — ${fam.latinName} (${mode})`,
     short_name: 'Wolframium UI',
     description: 'Универсальная дизайн-система визуального оформления',
     lang: 'ru',
@@ -142,7 +142,9 @@ function buildManifest(fam, mode) {
 }
 
 const files = new Map();
-files.set(rel('assets', 'css', 'theme.css'), buildCss());
+const builtCss = buildCss();
+files.set(rel('assets', 'css', 'theme.css'), builtCss);
+files.set(rel('dist', 'wolframium-ui.css'), `/* Wolframium UI ${core.version} — distributable stylesheet. */\n${builtCss}`);
 files.set(rel('assets', 'data', 'families.json'), JSON.stringify(buildRegistry(), null, 2) + '\n');
 const baseFam = families[0];
 files.set(rel('manifest.webmanifest'), JSON.stringify({ ...buildManifest(baseFam, 'dark'), name: 'Wolframium UI — дизайн-система' }, null, 2) + '\n');
@@ -166,7 +168,7 @@ for (const [file, content] of files) {
 }
 
 if (write) {
-  console.log(`Записано файлов: ${files.size} (theme.css, families.json, ${1 + families.length * MODES.length} манифестов PWA).`);
+  console.log(`Записано файлов: ${files.size} (theme.css, distributable CSS, registry and PWA manifests).`);
 } else if (drift) {
   console.error(`Расхождений: ${drift}. Выполните: node scripts/build-tokens.mjs --write`);
   process.exit(1);
