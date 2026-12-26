@@ -1,4 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect x="2" y="2" width="28" height="28" rx="4" fill="#1A1D22" stroke="#454D5B" stroke-width="2"/>
-  <path d="M7 9L11.5 23L16 13.5L20.5 23L25 9" stroke="#F08A3C" stroke-width="2.5" stroke-linecap="square"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Абстрактная буква W">
+  <defs>
+    <linearGradient id="hot" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#F59B56"/>
+      <stop offset="0.55" stop-color="#F08A3C"/>
+      <stop offset="1" stop-color="#DC7628"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#DC7628"/>
+      <stop offset="1" stop-color="#5A3620"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#454D5B"/>
+      <stop offset="0.5" stop-color="#2B3038"/>
+      <stop offset="1" stop-color="#6EA0CC"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#F08A3C" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#F08A3C" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#313742" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="fadeGrad">
+      <stop offset="0.3" stop-color="#fff"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="fade">
+      <rect width="800" height="800" fill="url(#fadeGrad)"/>
+    </mask>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="24" stdDeviation="22" flood-color="#000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <!-- Фон -->
+  <rect width="800" height="800" fill="#121417"/>
+  <rect x="40" y="40" width="720" height="720" rx="32" fill="#1A1D22" stroke="#313742"/>
+  <rect x="40" y="40" width="720" height="720" rx="32" fill="url(#grid)" mask="url(#fade)"/>
+  <path d="M72 41H728" stroke="#fff" stroke-opacity="0.06"/>
+  <circle cx="400" cy="420" r="320" fill="url(#glow)"/>
+
+  <!-- Орбиты -->
+  <g fill="none" stroke-width="1.5">
+    <circle cx="400" cy="405" r="290" stroke="#313742"/>
+    <circle cx="400" cy="405" r="250" stroke="#454D5B" stroke-dasharray="2 12"/>
+    <ellipse cx="400" cy="405" rx="320" ry="110" stroke="#6EA0CC" stroke-opacity="0.45" transform="rotate(-24 400 405)"/>
+    <ellipse cx="400" cy="405" rx="320" ry="110" stroke="#F08A3C" stroke-opacity="0.3" transform="rotate(24 400 405)"/>
+  </g>
+
+  <!-- Контурное эхо -->
+  <path d="M150 230L250 580H340L400 420L460 580H550L650 230" fill="none" stroke="#6EA0CC" stroke-width="2" stroke-opacity="0.6" transform="translate(22 -22)"/>
+
+  <!-- Буква W -->
+  <g filter="url(#shadow)" stroke-linejoin="round">
+    <polygon points="150,230 240,230 340,580 250,580" fill="url(#hot)"/>
+    <polygon points="250,580 340,580 445,300 355,300" fill="url(#shade)"/>
+    <polygon points="355,300 445,300 550,580 460,580" fill="url(#hot)"/>
+    <polygon points="460,580 550,580 650,230 560,230" fill="url(#steel)"/>
+  </g>
+
+  <!-- Блики на гранях -->
+  <g fill="none" stroke="#E7EBF0" stroke-width="2" stroke-linecap="round">
+    <path d="M150 230H240L340 580" stroke-opacity="0.4"/>
+    <path d="M250 580L355 300H445L550 580" stroke-opacity="0.55"/>
+    <path d="M460 580L560 230H650" stroke-opacity="0.35"/>
+  </g>
+
+  <!-- Частицы -->
+  <g fill="#F59B56">
+    <circle cx="692" cy="286" r="8"/>
+    <circle cx="173" cy="601" r="4"/>
+    <circle cx="400" cy="195" r="5"/>
+  </g>
+  <g fill="#6EA0CC">
+    <circle cx="112" cy="523" r="7"/>
+    <circle cx="610" cy="640" r="5"/>
+    <circle cx="245" cy="164" r="3"/>
+  </g>
+
+  <!-- Подпись: вольфрам, элемент 74 -->
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" fill="#939CA8" font-size="16" letter-spacing="4">
+    <text x="80" y="96">74</text>
+    <text x="720" y="720" text-anchor="end">WOLFRAMIUM</text>
+  </g>
 </svg>
