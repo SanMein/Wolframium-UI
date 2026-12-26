@@ -127,3 +127,17 @@
 @media (max-width: 1050px) { .wui-grid-three { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wui-data-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wui-data-controls > button { grid-column: 1 / -1; justify-self: start; } }
 @media (max-width: 720px) { .wui-grid, .wui-grid-three { grid-template-columns: minmax(0, 1fr); } .wui-card-wide { grid-column: auto; } .wui-index { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wui-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wui-snap-layout[data-layout="columns"] { grid-template-columns: minmax(0, 1fr); } .wui-data-controls { grid-template-columns: minmax(0, 1fr); } .wui-data-controls > button { grid-column: auto; justify-self: stretch; } }
 @media (max-width: 480px) { .wui-main { padding-top: 18px; } .wui-page-head h1 { font-size: 24px; } .wui-sidebar-demo { grid-template-columns: minmax(0, 1fr); } .wui-sidebar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .wui-properties > div { grid-template-columns: minmax(0, 1fr); gap: 4px; } .wui-table-foot { align-items: flex-start; flex-direction: column; } .wui-index { grid-template-columns: minmax(0, 1fr); } .wui-implementation { align-items: stretch; } .wui-implementation .primary-button { justify-content: center; } }
+
+
+/* Справочник обязательных состояний для 0.4.0 */
+.wui-state-reference { margin-top: 30px; }
+.wui-state-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.wui-state-grid .wui-card { min-width: 0; justify-content: flex-start; }
+.wui-state-grid .wui-card p { line-height: 1.5; }
+.wui-state-skeleton { display: grid; gap: 7px; padding: 8px 0; }
+.wui-state-skeleton i { display: block; height: 8px; background: var(--bg-hover); border: 1px solid var(--border-subtle); }
+.wui-state-skeleton i:nth-child(2) { width: 76%; }
+.wui-state-skeleton i:nth-child(3) { width: 54%; }
+.wui-implementation-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+@media (max-width: 1050px) { .wui-state-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .wui-state-grid { grid-template-columns: minmax(0, 1fr); } .wui-implementation-actions { align-items: stretch; flex-direction: column; } .wui-implementation-actions > a { justify-content: center; } }

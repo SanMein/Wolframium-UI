@@ -1,0 +1,69 @@
+{
+  "id": "graphite",
+  "index": "07",
+  "name": "Графит",
+  "latinName": "Graphite",
+  "symbol": "C",
+  "atomicNumber": 6,
+  "status": "stable",
+  "since": "0.4.0",
+  "category": "Чертёжная документация",
+  "reference": "Чертёжная бумага, графитовый стержень и регистрационная разметка.",
+  "description": "Сдержанная графитовая система для документации, таблиц и текстоёмких рабочих областей; фон напоминает техническую бумагу с едва заметной сеткой.",
+  "feature": "Чертёжная сетка 14px, регистрационные метки и спокойный оливково-графитовый акцент.",
+  "accentPrimaryToken": "--accent-graphite",
+  "accentSecondaryToken": "--accent-mineral",
+  "radiusLg": "6px",
+  "modes": {
+    "dark": {
+      "colorScheme": "dark",
+      "tokens": {
+        "--bg-canvas": "#161716",
+        "--bg-surface": "#1D1F1D",
+        "--bg-elevated": "#282A27",
+        "--bg-hover": "#32352F",
+        "--bg-active": "#3C4038",
+        "--border-subtle": "#383B35",
+        "--border-strong": "#55594F",
+        "--specular-top": "rgba(210, 205, 178, 0.07)",
+        "--text-primary": "#ECECE5",
+        "--text-secondary": "#AAA99A",
+        "--text-disabled": "#66665B",
+        "--status-success": "#4CC38A",
+        "--status-warning": "#E5B54F",
+        "--status-danger": "#F26D6D",
+        "--accent-graphite": "#D0C08C",
+        "--accent-graphite-hover": "#DCCFA1",
+        "--accent-graphite-active": "#BBAA75",
+        "--accent-mineral": "#9DAA9A",
+        "--material-texture": "repeating-linear-gradient(0deg, transparent 0 13px, rgba(205, 195, 161, 0.045) 13px 14px), repeating-linear-gradient(90deg, transparent 0 13px, rgba(205, 195, 161, 0.045) 13px 14px)",
+        "--material-detail": "#9DAA9A"
+      }
+    },
+    "light": {
+      "colorScheme": "light",
+      "tokens": {
+        "--bg-canvas": "#F1F0EA",
+        "--bg-surface": "#FAF9F4",
+        "--bg-elevated": "#EAE8DE",
+        "--bg-hover": "#E1DFD3",
+        "--bg-active": "#D7D5C9",
+        "--border-subtle": "#D8D5C8",
+        "--border-strong": "#B8B4A6",
+        "--specular-top": "rgba(255, 255, 255, 0.85)",
+        "--text-primary": "#25251F",
+        "--text-secondary": "#626257",
+        "--text-disabled": "#96958A",
+        "--status-success": "#2E7D4F",
+        "--status-warning": "#8F5F0C",
+        "--status-danger": "#BA3434",
+        "--accent-graphite": "#5C4F31",
+        "--accent-graphite-hover": "#4E432A",
+        "--accent-graphite-active": "#413820",
+        "--accent-mineral": "#65766C",
+        "--material-texture": "repeating-linear-gradient(0deg, transparent 0 13px, rgba(80, 73, 55, 0.055) 13px 14px), repeating-linear-gradient(90deg, transparent 0 13px, rgba(80, 73, 55, 0.055) 13px 14px)",
+        "--material-detail": "#65766C"
+      }
+    }
+  }
+}

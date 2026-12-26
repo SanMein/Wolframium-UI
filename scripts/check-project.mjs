@@ -23,7 +23,7 @@ const errors = [];
 const notes = [];
 const fail = (file, msg) => errors.push(`${file}: ${msg}`);
 
-const FAMILIES = ['wolframium', 'uranium', 'aurum', 'argentum', 'cuprum'];
+const FAMILIES = ['wolframium', 'uranium', 'aurum', 'argentum', 'cuprum', 'titanium', 'graphite'];
 const MODES = ['dark', 'light'];
 const PAGES = ['index.html', 'components.html', '404.html', 'about.html', 'sources.html', 'privacy.html', 'accessibility.html', 'terms.html'];
 
@@ -34,8 +34,9 @@ const REQUIRED = [
   'assets/css/theme.css', 'assets/css/style.css', 'assets/css/components.css', 'assets/js/theme.js', 'assets/js/app.js', 'assets/js/components.js', 'assets/data/families.json',
   'assets/icons/favicon.svg', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png',
   'tokens/core.json', 'tokens/planned.json', 'tokens/exceptions.json',
-  'docs/SPECIFICATION.md', 'docs/ROADMAP.md', 'docs/GOVERNANCE.md', 'docs/DESIGN-DIRECTION-0.3.4.md',
-  'scripts/build-tokens.mjs', 'scripts/lint-tokens.mjs', 'scripts/check-project.mjs', 'scripts/visual-qa.mjs',
+  'docs/SPECIFICATION.md', 'docs/COMPONENT-API.md', 'docs/ROADMAP.md', 'docs/GOVERNANCE.md', 'docs/DESIGN-DIRECTION-0.3.4.md',
+  'components/contract.json',
+  'scripts/build-tokens.mjs', 'scripts/lint-tokens.mjs', 'scripts/check-component-contract.mjs', 'scripts/check-project.mjs', 'scripts/visual-qa.mjs',
   ...FAMILIES.map((f) => `tokens/families/${f}.json`),
   ...FAMILIES.flatMap((f) => MODES.map((m) => `theme-${f}-${m}.webmanifest`))
 ];
@@ -193,7 +194,7 @@ if (index) {
   const cards = [...index.matchAll(/<article class="panel module-card[^"]*" id="card-(\w+)" data-family="(\w+)"[\s\S]*?<\/article>/g)];
   if (cards.length !== FAMILIES.length) fail('index.html', `карточек семейств ${cards.length}, ожидалось ${FAMILIES.length}`);
   for (const [block, , fam] of cards) {
-    if ((block.match(/<img /g) || []).length !== 2) fail('index.html', `карточка ${fam}: нужны два скриншота (светлый и тёмный)`);
+    if ((block.match(/<img /g) || []).length !== 2 && !block.includes('class="material-preview')) fail('index.html', `карточка ${fam}: нужны два скриншота или материальный образец`);
     for (const need of ['<h3', '<p class="is-secondary">', 'class="badge-row"', `data-open-passport="${fam}"`, 'class="card-index mono"', 'class="card-category label"']) {
       if (!block.includes(need)) fail('index.html', `карточка ${fam}: нет элемента ${need}`);
     }
@@ -208,6 +209,7 @@ if (index) {
   if (!/class="community panel"/.test(index) || !/\/issues"/.test(index)) fail('index.html', 'нет блока призыва к участию со ссылкой на обсуждения');
   if (!index.includes('href="#components"')) fail('index.html', 'нет перехода к библиотеке компонентов на главной странице');
   if (!index.includes('assets/css/components.css') || !index.includes('assets/js/components.js')) fail('index.html', 'не подключены стили или интерактивность компонентов');
+  for (const state of ['loading', 'empty', 'error', 'disabled']) if (!index.includes(`data-component-state="${state}"`)) fail('index.html', `нет примера состояния ${state}`);
   if (index.includes('desktop-shell') || index.includes('window-controls') || index.includes('Wolframium Desktop') || index.includes('Windows')) fail('index.html', 'в главной странице остались элементы экспериментальной оболочки');
 
   const footerCols = (index.match(/<nav class="footer-col"/g) || []).length;

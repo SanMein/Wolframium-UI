@@ -19,7 +19,7 @@ const warnings = [];
 const fail = (msg) => errors.push(msg);
 const warn = (msg) => warnings.push(msg);
 
-const FAMILIES = ['wolframium', 'uranium', 'aurum', 'argentum', 'cuprum'];
+const FAMILIES = ['wolframium', 'uranium', 'aurum', 'argentum', 'cuprum', 'titanium', 'graphite'];
 const MODES = ['dark', 'light'];
 const REQUIRED = [
   '--bg-canvas', '--bg-surface', '--bg-elevated', '--bg-hover', '--bg-active',
@@ -66,6 +66,25 @@ for (const id of FAMILIES) {
     }
     if (t['--status-warning'].toUpperCase() !== ref.warning.toUpperCase()) fail(`${id}/${mode}: --status-warning должен совпадать с эталоном ${ref.warning}`);
   }
+}
+
+/* ---------- 1.1. Семантические роли диаграмм ---------- */
+if (!core.chartSeries?.light || !core.chartSeries?.dark || !Array.isArray(core.chartLineStyles) || !Array.isArray(core.chartMarkers)) {
+  fail('tokens/core.json: не задана палитра и графические различители диаграмм');
+} else {
+  for (const mode of MODES) {
+    const colors = core.chartSeries[mode];
+    if (colors.length !== 8 || new Set(colors.map((v) => v.toUpperCase())).size !== 8) fail(`tokens/core.json: палитра диаграмм ${mode} должна содержать 8 различных цветов`);
+    for (const color of colors) {
+      if (!HEX.test(color)) { fail(`tokens/core.json: цвет диаграммы ${color} не является HEX`); continue; }
+      for (const id of FAMILIES) {
+        const surface = json('tokens', 'families', `${id}.json`).modes[mode].tokens['--bg-surface'];
+        const ratio = contrastPairs({ '--text-primary': color, '--bg-surface': surface }, { '--on-accent': color, '--accent-fill': surface }).textPrimary;
+        if (ratio < 3) fail(`tokens/core.json: цвет диаграммы ${color} имеет контраст ${ratio}:1 на ${id}/${mode}, требуется 3:1`);
+      }
+    }
+  }
+  if (core.chartLineStyles.length !== 8 || core.chartMarkers.length !== 8) fail('tokens/core.json: у 8 серий должны быть отдельные стили линий и маркеры');
 }
 
 /* ---------- 2. Контраст ---------- */
@@ -146,7 +165,10 @@ for (const [needle, label] of [
   ['::selection', 'правило ::selection'],
   ['tabular-nums', 'табличные цифры'],
   ['cubic-bezier(0.2, 0, 0, 1)', 'кривая плавности cubic-bezier(0.2, 0, 0, 1)'],
-  ['--radius-lg: 6px', 'радиус 6px для четырёх семейств']
+  ['--radius-lg: 6px', 'радиус 6px для семейств с компактной геометрией'],
+  ['--space-8: 48px', 'генерируемая шкала отступов'],
+  ['--control-height-lg: 36px', 'шкала высоты контролов'],
+  ['--font-size-display: 22px', 'типографическая шкала']
 ]) if (!themeCss.includes(needle)) fail(`assets/css/theme.css: нет «${label}»`);
 
 if (/(?:^|\n)\s*--(?:bg|text|border|accent|status)-[\w-]+\s*:/.test(stripComments(text('assets/css/style.css')))) {

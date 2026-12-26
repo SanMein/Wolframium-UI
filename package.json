@@ -1,7 +1,7 @@
 {
   "name": "wolframium-ui",
-  "version": "0.3.4",
-  "description": "Универсальная дизайн-система визуального оформления с пятью материальными семействами, десятью цветовыми профилями и библиотекой компонентов",
+  "version": "0.4.0",
+  "description": "Универсальная дизайн-система визуального оформления с семью материальными семействами, четырнадцатью цветовыми профилями и формальным API компонентов",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -11,7 +11,7 @@
   "scripts": {
     "build": "node scripts/build-tokens.mjs --write",
     "lint": "node scripts/lint-tokens.mjs",
-    "check": "node --check assets/js/theme.js && node --check assets/js/app.js && node --check assets/js/components.js && node scripts/check-project.mjs",
+    "check": "node --check assets/js/theme.js && node --check assets/js/app.js && node --check assets/js/components.js && node scripts/check-component-contract.mjs && node scripts/check-project.mjs",
     "qa": "node scripts/visual-qa.mjs",
     "test": "node scripts/build-tokens.mjs --check && node scripts/lint-tokens.mjs && npm run check"
   }

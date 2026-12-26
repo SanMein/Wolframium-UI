@@ -17,7 +17,7 @@ const rel = (...p) => path.join(ROOT, ...p);
 const read = (p) => fs.readFileSync(p, 'utf8');
 const json = (p) => JSON.parse(read(p));
 
-const FAMILY_ORDER = ['wolframium', 'uranium', 'aurum', 'argentum', 'cuprum'];
+const FAMILY_ORDER = ['wolframium', 'uranium', 'aurum', 'argentum', 'cuprum', 'titanium', 'graphite'];
 const MODES = ['dark', 'light'];
 
 const core = json(rel('tokens', 'core.json'));
@@ -43,7 +43,20 @@ function buildCss() {
   out.push(`  --font-ui: ${core.typography.fontUi};`);
   out.push(`  --font-data: ${core.typography.fontData};`);
   out.push(`  --font-display: ${core.typography.fontDisplay};`);
+  for (const [i, value] of core.spacingScale.entries()) out.push(`  --space-${i + 1}: ${value};`);
+  for (const [key, value] of Object.entries(core.controlHeights)) out.push(`  --control-height-${key}: ${value};`);
+  for (const [key, value] of Object.entries(core.density)) out.push(`  --density-${key}: ${value};`);
+  for (const [key, value] of Object.entries(core.typography.scale)) out.push(`  --font-size-${key}: ${value};`);
+  for (let i = 0; i < core.chartLineStyles.length; i++) {
+    out.push(`  --chart-dash-${i + 1}: ${core.chartLineStyles[i]};`);
+    out.push(`  --chart-marker-${i + 1}: ${core.chartMarkers[i]};`);
+  }
   out.push('}');
+  for (const mode of MODES) {
+    out.push(`:root[data-theme="${mode}"] {`);
+    for (const [i, value] of core.chartSeries[mode].entries()) out.push(`  --chart-series-${i + 1}: ${value};`);
+    out.push('}');
+  }
   out.push('');
 
   for (const fam of families) {
@@ -153,7 +166,7 @@ for (const [file, content] of files) {
 }
 
 if (write) {
-  console.log(`Записано файлов: ${files.size} (theme.css, families.json, 11 манифестов PWA).`);
+  console.log(`Записано файлов: ${files.size} (theme.css, families.json, ${1 + families.length * MODES.length} манифестов PWA).`);
 } else if (drift) {
   console.error(`Расхождений: ${drift}. Выполните: node scripts/build-tokens.mjs --write`);
   process.exit(1);

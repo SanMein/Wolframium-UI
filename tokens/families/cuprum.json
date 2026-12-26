@@ -32,9 +32,9 @@
         "--status-success": "#4CC38A",
         "--status-warning": "#E5B54F",
         "--status-danger": "#F26D6D",
-        "--accent-cuprum": "#E07A4F",
-        "--accent-cuprum-hover": "#EB8D65",
-        "--accent-cuprum-active": "#C9663C",
+        "--accent-cuprum": "#E48A64",
+        "--accent-cuprum-hover": "#EB9A78",
+        "--accent-cuprum-active": "#CE754F",
         "--accent-patina": "#45B5A2"
       }
     },

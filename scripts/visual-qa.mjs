@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Визуальный контроль страницы без внешних зависимостей (Node.js 22+, Chrome или Chromium).
-// Для каждой комбинации «семейство × режим» на ширинах 1440px и 390px проверяет:
+// Для каждой комбинации «семейство × режим» проверяет настольную ширину 1440px, узкую рабочую область 720px (приближённый сценарий увеличения интерфейса до 200%), мобильную ширину 390px и узкий экран 320px:
 //   - отсутствие горизонтальной прокрутки;
 //   - отсутствие ошибок консоли, исключений и неудачных сетевых запросов;
 //   - загрузку всех изображений;
@@ -23,9 +23,9 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const FAMILIES = ['wolframium', 'uranium', 'aurum', 'argentum', 'cuprum'];
+const FAMILIES = ['wolframium', 'uranium', 'aurum', 'argentum', 'cuprum', 'titanium', 'graphite'];
 const MODES = ['dark', 'light'];
-const VIEWPORTS = [{ name: 'desktop', width: 1440, height: 900, mobile: false }, { name: 'mobile', width: 390, height: 844, mobile: true }];
+const VIEWPORTS = [{ name: 'desktop', width: 1440, height: 900, mobile: false }, { name: 'scale-200', width: 720, height: 900, mobile: false }, { name: 'mobile', width: 390, height: 844, mobile: true }, { name: 'narrow', width: 320, height: 740, mobile: true }];
 const args = new Set(process.argv.slice(2));
 const QUICK = args.has('--quick');
 const SHOTS = !args.has('--no-shots');
@@ -231,6 +231,10 @@ async function main() {
       if (r.scrollWidth > r.innerWidth) failures.push(`${label}: горизонтальная прокрутка (${r.scrollWidth} > ${r.innerWidth})`);
       if (r.themeColor !== r.surface) failures.push(`${label}: theme-color ${r.themeColor} не совпадает с --bg-surface ${r.surface}`);
       if (r.manifest !== `theme-${family}-${mode}.webmanifest`) failures.push(`${label}: манифест ${r.manifest}`);
+      if (family === 'titanium' || family === 'graphite') {
+        const texture = await evaluate(`getComputedStyle(document.querySelector('#card-${family} .material-preview')).backgroundImage`);
+        if (!texture.includes('repeating-linear-gradient')) failures.push(`${label}: текстура материала не применена к образцу`);
+      }
       if (r.brokenImages.length) failures.push(`${label}: не загружены изображения: ${r.brokenImages.join(', ')}`);
       if (issues.length) failures.push(`${label}: ${[...new Set(issues)].join('; ')}`);
 
@@ -259,11 +263,16 @@ async function main() {
     count: document.querySelectorAll('#components [data-component]').length,
     overflow: document.documentElement.scrollWidth > innerWidth,
     hasStyles: [...document.styleSheets].some((sheet) => sheet.href?.endsWith('/assets/css/components.css')),
-    hasScript: [...document.scripts].some((script) => script.src.endsWith('/assets/js/components.js'))
+    hasScript: [...document.scripts].some((script) => script.src.endsWith('/assets/js/components.js')),
+    states: ['loading', 'empty', 'error', 'disabled'].every((name) => document.querySelector(`[data-component-state="${name}"]`)),
+    loadingBusy: document.querySelector('[data-component-state="loading"]')?.getAttribute('aria-busy') === 'true',
+    disabledNative: document.querySelector('[data-component-state="disabled"] button')?.disabled === true,
+    errorAnnounced: !!document.querySelector('[data-component-state="error"] [role="alert"]')
   })`);
   if (homepageCatalog.count !== 31) failures.push(`главная страница: компонентных паттернов ${homepageCatalog.count}, ожидалось 31`);
   if (homepageCatalog.overflow) failures.push('главная страница: горизонтальная прокрутка на ширине 1440px');
   if (!homepageCatalog.hasStyles || !homepageCatalog.hasScript) failures.push('главная страница: не загружены стили или интерактивность компонентов');
+  if (!homepageCatalog.states || !homepageCatalog.loadingBusy || !homepageCatalog.disabledNative || !homepageCatalog.errorAnnounced) failures.push('главная страница: не соблюдена семантика состояний loading / empty / error / disabled');
   await evaluate(`document.querySelector('#components #wui-tab-details').click()`);
   if (!(await evaluate(`document.getElementById('wui-panel-details').hidden === false`))) failures.push('главная страница: вкладки компонентов не переключают панели');
   await evaluate(`document.getElementById('sample-toggle').click()`);
@@ -287,11 +296,13 @@ async function main() {
     family: document.documentElement.getAttribute('data-theme-family'),
     mode: document.documentElement.getAttribute('data-theme'),
     overflow: document.documentElement.scrollWidth > innerWidth,
+    states: ['loading', 'empty', 'error', 'disabled'].every((name) => document.querySelector(`[data-component-state="${name}"]`)),
     missingStyles: ![...document.styleSheets].some((sheet) => sheet.href?.endsWith('/assets/css/components.css')),
     missingScript: ![...document.scripts].some((script) => script.src.endsWith('/assets/js/components.js'))
   })`);
   if (catalogDesktop.family !== 'aurum' || catalogDesktop.mode !== 'light') failures.push('каталог компонентов: профиль темы не применён');
   if (catalogDesktop.overflow) failures.push('каталог компонентов: горизонтальная прокрутка на ширине 1440px');
+  if (!catalogDesktop.states) failures.push('каталог компонентов: отсутствуют примеры обязательных состояний');
   if (catalogDesktop.missingStyles || catalogDesktop.missingScript) failures.push('каталог компонентов: не загружены компонентные CSS или JavaScript');
   await evaluate(`document.getElementById('wui-tab-details').click()`);
   if (!(await evaluate(`document.getElementById('wui-panel-details').hidden === false`))) failures.push('каталог компонентов: вкладка не переключает панель');

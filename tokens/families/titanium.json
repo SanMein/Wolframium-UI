@@ -1,0 +1,69 @@
+{
+  "id": "titanium",
+  "index": "06",
+  "name": "Титан",
+  "latinName": "Titanium",
+  "symbol": "Ti",
+  "atomicNumber": 22,
+  "status": "stable",
+  "since": "0.4.0",
+  "category": "Авиационная обработка",
+  "reference": "Матовый авиационный титан, направленная шлифовка и точные фрезерованные фаски.",
+  "description": "Холодная титановая поверхность с направленной шлифовкой, малоконтрастным металлическим бликом и обработанными кромками.",
+  "feature": "Направленная линейная текстура, короткая фаска 45° и холодный сине-стальной акцент.",
+  "accentPrimaryToken": "--accent-titanium",
+  "accentSecondaryToken": "--accent-alloy-titanium",
+  "radiusLg": "6px",
+  "modes": {
+    "dark": {
+      "colorScheme": "dark",
+      "tokens": {
+        "--bg-canvas": "#11171B",
+        "--bg-surface": "#182127",
+        "--bg-elevated": "#202B33",
+        "--bg-hover": "#283741",
+        "--bg-active": "#30424C",
+        "--border-subtle": "#31414A",
+        "--border-strong": "#4A606B",
+        "--specular-top": "rgba(150, 195, 210, 0.10)",
+        "--text-primary": "#E8EEF1",
+        "--text-secondary": "#A0B1BA",
+        "--text-disabled": "#5D707A",
+        "--status-success": "#4CC38A",
+        "--status-warning": "#E5B54F",
+        "--status-danger": "#F26D6D",
+        "--accent-titanium": "#82B4C7",
+        "--accent-titanium-hover": "#9AC8D7",
+        "--accent-titanium-active": "#699AAC",
+        "--accent-alloy-titanium": "#6F97A8",
+        "--material-texture": "repeating-linear-gradient(118deg, transparent 0 7px, rgba(154, 193, 209, 0.045) 7px 8px)",
+        "--material-detail": "#6F97A8"
+      }
+    },
+    "light": {
+      "colorScheme": "light",
+      "tokens": {
+        "--bg-canvas": "#EDF1F3",
+        "--bg-surface": "#F7F9FA",
+        "--bg-elevated": "#E5EBEE",
+        "--bg-hover": "#DCE5E9",
+        "--bg-active": "#D2DEE3",
+        "--border-subtle": "#CCD8DE",
+        "--border-strong": "#AEBFC7",
+        "--specular-top": "rgba(255, 255, 255, 0.78)",
+        "--text-primary": "#172026",
+        "--text-secondary": "#52636C",
+        "--text-disabled": "#8D9AA0",
+        "--status-success": "#2E7D4F",
+        "--status-warning": "#8F5F0C",
+        "--status-danger": "#BA3434",
+        "--accent-titanium": "#24556B",
+        "--accent-titanium-hover": "#1D495C",
+        "--accent-titanium-active": "#183C4B",
+        "--accent-alloy-titanium": "#496F80",
+        "--material-texture": "repeating-linear-gradient(118deg, transparent 0 7px, rgba(55, 95, 115, 0.045) 7px 8px)",
+        "--material-detail": "#496F80"
+      }
+    }
+  }
+}

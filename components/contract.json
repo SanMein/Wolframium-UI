@@ -1,0 +1,962 @@
+{
+  "version": "0.4.0",
+  "contractVersion": "1.0",
+  "description": "Машинно-читаемый контракт базовых компонентов и композиционных паттернов Wolframium UI.",
+  "common": {
+    "required": "Все интерактивные элементы имеют доступное имя, видимый фокус и нативную клавиатурную семантику.",
+    "props": [
+      "id?: string — стабильный идентификатор",
+      "class?: string — дополнительный класс оформления",
+      "aria-label?: string — доступное имя при отсутствии видимой подписи",
+      "aria-describedby?: string — ссылка на пояснение или ошибку",
+      "disabled?: boolean — недоступность интерактивного элемента",
+      "data-state?: string — семантическое состояние для стилизации"
+    ],
+    "sizes": {
+      "sm": "Компактный плотный интерфейс",
+      "md": "Стандартный размер",
+      "lg": "Увеличенный размер для важных или сенсорных действий"
+    },
+    "stateRules": {
+      "loading": "Обозначать aria-busy=true на области, которая обновляется; не блокировать весь интерфейс без необходимости.",
+      "empty": "Объяснять, почему данных нет, и что пользователь может сделать дальше.",
+      "error": "Показывать причину и доступное действие восстановления, если оно предусмотрено.",
+      "disabled": "Использовать нативный disabled или aria-disabled с предотвращением активации; не полагаться только на снижение контраста.",
+      "focus": "Контур 2px с отступом 2px; он не перекрывается соседними слоями."
+    }
+  },
+  "categories": [
+    {
+      "id": "components",
+      "title": "Базовые компоненты",
+      "entries": [
+        {
+          "id": "breadcrumbs",
+          "name": "Breadcrumbs",
+          "purpose": "Путь к текущему разделу в иерархии.",
+          "variants": [
+            "default",
+            "compact"
+          ],
+          "sizes": [
+            "sm",
+            "md"
+          ],
+          "states": [
+            "default",
+            "focus-visible",
+            "current"
+          ],
+          "api": [
+            "items: массив элементов {label, href?}",
+            "current: индекс или идентификатор текущего элемента"
+          ],
+          "keyboard": [
+            "Tab — переход по ссылкам",
+            "Enter — открыть выбранный уровень"
+          ]
+        },
+        {
+          "id": "tabs",
+          "name": "Tabs",
+          "purpose": "Переключение между связанными панелями одного контекста.",
+          "variants": [
+            "line",
+            "segmented"
+          ],
+          "sizes": [
+            "sm",
+            "md"
+          ],
+          "states": [
+            "default",
+            "selected",
+            "hover",
+            "focus-visible",
+            "disabled"
+          ],
+          "api": [
+            "tabs: список вкладок с идентификаторами и подписями",
+            "selected: идентификатор активной вкладки",
+            "orientation: horizontal | vertical"
+          ],
+          "keyboard": [
+            "Стрелки — перемещение между вкладками",
+            "Home / End — первая или последняя вкладка",
+            "Tab — переход в активную панель"
+          ]
+        },
+        {
+          "id": "button",
+          "name": "Button",
+          "purpose": "Запуск действия или подтверждение операции.",
+          "variants": [
+            "primary",
+            "secondary",
+            "tertiary",
+            "danger"
+          ],
+          "sizes": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "states": [
+            "default",
+            "hover",
+            "focus-visible",
+            "active",
+            "disabled",
+            "loading"
+          ],
+          "api": [
+            "variant: один из четырёх вариантов",
+            "size: sm | md | lg",
+            "disabled: логический признак недоступности",
+            "loading: логический признак выполняемой операции",
+            "type: button | submit | reset"
+          ],
+          "keyboard": [
+            "Tab — фокус",
+            "Enter или Space — выполнить действие",
+            "В состоянии disabled действие не выполняется"
+          ]
+        },
+        {
+          "id": "toggle",
+          "name": "Toggle",
+          "purpose": "Изменение булевого параметра.",
+          "variants": [
+            "switch",
+            "checkbox"
+          ],
+          "sizes": [
+            "sm",
+            "md"
+          ],
+          "states": [
+            "off",
+            "on",
+            "hover",
+            "focus-visible",
+            "disabled"
+          ],
+          "api": [
+            "checked: текущее булево значение",
+            "disabled: запрет изменения",
+            "label: видимая подпись или доступное имя"
+          ],
+          "keyboard": [
+            "Space — изменить состояние",
+            "Tab — перейти к следующему контролу"
+          ]
+        },
+        {
+          "id": "slider",
+          "name": "Slider",
+          "purpose": "Выбор числового значения в заданном диапазоне.",
+          "variants": [
+            "single",
+            "range"
+          ],
+          "sizes": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "states": [
+            "default",
+            "hover",
+            "focus-visible",
+            "active",
+            "disabled"
+          ],
+          "api": [
+            "min / max: границы диапазона",
+            "step: шаг изменения",
+            "value: текущее значение",
+            "orientation: horizontal | vertical"
+          ],
+          "keyboard": [
+            "Стрелки — изменить значение",
+            "Page Up / Page Down — крупный шаг",
+            "Home / End — минимальное или максимальное значение"
+          ]
+        },
+        {
+          "id": "select",
+          "name": "Select",
+          "purpose": "Выбор одного значения из конечного набора.",
+          "variants": [
+            "native",
+            "custom"
+          ],
+          "sizes": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "states": [
+            "default",
+            "open",
+            "focus-visible",
+            "disabled",
+            "error"
+          ],
+          "api": [
+            "options: набор {value, label}",
+            "value: выбранное значение",
+            "placeholder: текст до выбора",
+            "disabled: запрет изменения"
+          ],
+          "keyboard": [
+            "Стрелки — сменить вариант",
+            "Home / End — первый или последний вариант",
+            "Enter — подтвердить выбор",
+            "Escape — закрыть список"
+          ]
+        },
+        {
+          "id": "progress",
+          "name": "Progress",
+          "purpose": "Отображение измеримого хода выполнения.",
+          "variants": [
+            "determinate",
+            "indeterminate"
+          ],
+          "sizes": [
+            "sm",
+            "md"
+          ],
+          "states": [
+            "idle",
+            "loading",
+            "complete",
+            "error"
+          ],
+          "api": [
+            "value: завершённое количество",
+            "max: верхняя граница",
+            "label: доступная подпись",
+            "aria-valuetext: пояснение значения"
+          ],
+          "keyboard": [
+            "Не получает фокус, если не содержит отдельного действия"
+          ]
+        },
+        {
+          "id": "status",
+          "name": "Status",
+          "purpose": "Краткая маркировка состояния объекта или процесса.",
+          "variants": [
+            "success",
+            "warning",
+            "danger",
+            "info",
+            "neutral"
+          ],
+          "sizes": [
+            "sm",
+            "md"
+          ],
+          "states": [
+            "success",
+            "warning",
+            "danger",
+            "info",
+            "neutral",
+            "disabled"
+          ],
+          "api": [
+            "status: семантический тип",
+            "label: обязательный текстовый статус",
+            "description: необязательное пояснение"
+          ],
+          "keyboard": [
+            "Статус не должен быть единственным способом передачи смысла"
+          ]
+        },
+        {
+          "id": "notification",
+          "name": "Notification",
+          "purpose": "Сообщение о результате или событии.",
+          "variants": [
+            "info",
+            "success",
+            "warning",
+            "error"
+          ],
+          "sizes": [
+            "sm",
+            "md"
+          ],
+          "states": [
+            "visible",
+            "dismissed",
+            "loading"
+          ],
+          "api": [
+            "title: заголовок сообщения",
+            "message: текст сообщения",
+            "role: status | alert",
+            "dismissible: возможность закрытия"
+          ],
+          "keyboard": [
+            "Tab — переход к кнопке закрытия",
+            "Escape — закрытие только если это предусмотрено контекстом"
+          ]
+        },
+        {
+          "id": "context-menu",
+          "name": "Context Menu",
+          "purpose": "Команды для выбранного объекта или области.",
+          "variants": [
+            "standard",
+            "destructive"
+          ],
+          "sizes": [
+            "md"
+          ],
+          "states": [
+            "closed",
+            "open",
+            "focus-visible",
+            "disabled"
+          ],
+          "api": [
+            "items: команды с label, action и disabled",
+            "placement: preferred anchor position",
+            "expanded: состояние открытия"
+          ],
+          "keyboard": [
+            "Стрелки вверх и вниз — навигация",
+            "Home / End — начало и конец списка",
+            "Enter — выполнить команду",
+            "Escape — закрыть и вернуть фокус"
+          ]
+        },
+        {
+          "id": "tooltip",
+          "name": "Tooltip",
+          "purpose": "Краткое пояснение к элементу интерфейса.",
+          "variants": [
+            "plain",
+            "rich"
+          ],
+          "sizes": [
+            "sm",
+            "md"
+          ],
+          "states": [
+            "hidden",
+            "visible"
+          ],
+          "api": [
+            "content: текст пояснения",
+            "placement: top | right | bottom | left",
+            "describedby: связь с поясняемым элементом"
+          ],
+          "keyboard": [
+            "Показывается при фокусе клавиатуры и наведении",
+            "Не содержит интерактивных элементов"
+          ]
+        },
+        {
+          "id": "dialog",
+          "name": "Dialog",
+          "purpose": "Модальный или немодальный запрос к пользователю.",
+          "variants": [
+            "modal",
+            "non-modal"
+          ],
+          "sizes": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "states": [
+            "closed",
+            "open",
+            "busy",
+            "error"
+          ],
+          "api": [
+            "open: текущее состояние",
+            "title: обязательный заголовок",
+            "modal: блокировка фонового контекста",
+            "returnFocus: элемент возврата фокуса"
+          ],
+          "keyboard": [
+            "Escape — закрыть модальное окно, если действие безопасно",
+            "Tab и Shift+Tab — удерживать фокус внутри модального окна",
+            "После закрытия вернуть фокус инициатору"
+          ]
+        },
+        {
+          "id": "search",
+          "name": "Search",
+          "purpose": "Поиск по текущему набору данных или разделов.",
+          "variants": [
+            "inline",
+            "global"
+          ],
+          "sizes": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "states": [
+            "idle",
+            "typing",
+            "loading",
+            "empty",
+            "error",
+            "disabled"
+          ],
+          "api": [
+            "value: поисковый запрос",
+            "placeholder: подсказка",
+            "label: доступное имя",
+            "busy: признак выполнения поиска"
+          ],
+          "keyboard": [
+            "Ctrl / Cmd + K — открыть глобальный поиск, если предусмотрен",
+            "Escape — очистить или закрыть слой в соответствии с контекстом"
+          ]
+        },
+        {
+          "id": "filter",
+          "name": "Filter",
+          "purpose": "Ограничение набора данных по одному или нескольким признакам.",
+          "variants": [
+            "single",
+            "multi",
+            "range"
+          ],
+          "sizes": [
+            "sm",
+            "md"
+          ],
+          "states": [
+            "default",
+            "selected",
+            "empty",
+            "disabled"
+          ],
+          "api": [
+            "field: поле данных",
+            "operator: оператор фильтрации",
+            "value: значение или набор значений",
+            "clearable: возможность сброса"
+          ],
+          "keyboard": [
+            "Tab — переход между фильтрами",
+            "Space — открыть/изменить выбор",
+            "Escape — закрыть список"
+          ]
+        },
+        {
+          "id": "sort",
+          "name": "Sort",
+          "purpose": "Изменение порядка записей по выбранному полю.",
+          "variants": [
+            "ascending",
+            "descending",
+            "none"
+          ],
+          "sizes": [
+            "sm",
+            "md"
+          ],
+          "states": [
+            "default",
+            "active",
+            "disabled"
+          ],
+          "api": [
+            "field: поле сортировки",
+            "direction: asc | desc | none",
+            "priority: порядок в многоколоночной сортировке"
+          ],
+          "keyboard": [
+            "Enter или Space — сменить направление",
+            "aria-sort — объявить направление сортировки"
+          ]
+        },
+        {
+          "id": "pagination",
+          "name": "Pagination",
+          "purpose": "Переход между страницами набора данных.",
+          "variants": [
+            "compact",
+            "numbered"
+          ],
+          "sizes": [
+            "sm",
+            "md"
+          ],
+          "states": [
+            "default",
+            "current",
+            "disabled",
+            "loading"
+          ],
+          "api": [
+            "page: текущая страница с 1",
+            "pageSize: размер страницы",
+            "total: общее количество записей"
+          ],
+          "keyboard": [
+            "Tab — навигация по элементам",
+            "Enter или Space — перейти на выбранную страницу"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patterns",
+      "title": "Композиционные паттерны",
+      "entries": [
+        {
+          "id": "sidebar",
+          "name": "Sidebar",
+          "purpose": "Навигационная колонка для разделов и вложенных пунктов.",
+          "variants": [
+            "fixed",
+            "collapsible"
+          ],
+          "sizes": [
+            "compact",
+            "standard"
+          ],
+          "states": [
+            "expanded",
+            "collapsed",
+            "active",
+            "disabled"
+          ],
+          "api": [
+            "items: дерево навигационных элементов",
+            "active: текущий маршрут",
+            "collapsed: состояние сворачивания"
+          ],
+          "keyboard": [
+            "Tab — переход между ссылками",
+            "Стрелки — только для древовидной навигации"
+          ]
+        },
+        {
+          "id": "toolbar",
+          "name": "Toolbar",
+          "purpose": "Группа часто используемых команд в общей рабочей области.",
+          "variants": [
+            "horizontal",
+            "vertical"
+          ],
+          "sizes": [
+            "sm",
+            "md"
+          ],
+          "states": [
+            "default",
+            "focus-visible",
+            "disabled"
+          ],
+          "api": [
+            "items: команды и разделители",
+            "orientation: horizontal | vertical",
+            "label: доступное имя группы"
+          ],
+          "keyboard": [
+            "Стрелки — перемещение между командами",
+            "Home / End — первая или последняя команда"
+          ]
+        },
+        {
+          "id": "window",
+          "name": "Window",
+          "purpose": "Ограниченная рабочая область с заголовком и содержимым.",
+          "variants": [
+            "standard",
+            "inspector"
+          ],
+          "sizes": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "states": [
+            "default",
+            "active",
+            "busy",
+            "disabled"
+          ],
+          "api": [
+            "title: заголовок области",
+            "content: основное содержимое",
+            "resizable: возможность изменения размера"
+          ],
+          "keyboard": [
+            "Tab — навигация по содержимому",
+            "Заголовок не является отдельным интерактивным контролом без команды"
+          ]
+        },
+        {
+          "id": "titlebar",
+          "name": "Titlebar",
+          "purpose": "Идентификация текущей области и размещение её команд.",
+          "variants": [
+            "plain",
+            "with-actions"
+          ],
+          "sizes": [
+            "sm",
+            "md"
+          ],
+          "states": [
+            "default",
+            "active",
+            "disabled"
+          ],
+          "api": [
+            "title: имя области",
+            "subtitle: вторичная строка",
+            "actions: связанные команды"
+          ],
+          "keyboard": [
+            "Tab — переход по кнопкам команд"
+          ]
+        },
+        {
+          "id": "taskbar",
+          "name": "Taskbar",
+          "purpose": "Переключение между открытыми задачами или рабочими представлениями.",
+          "variants": [
+            "horizontal",
+            "vertical"
+          ],
+          "sizes": [
+            "sm",
+            "md"
+          ],
+          "states": [
+            "default",
+            "selected",
+            "attention",
+            "disabled"
+          ],
+          "api": [
+            "items: открытые представления",
+            "active: активный элемент",
+            "orientation: horizontal | vertical"
+          ],
+          "keyboard": [
+            "Стрелки — перемещение между задачами",
+            "Enter — активировать выбранную задачу"
+          ]
+        },
+        {
+          "id": "snap-layout",
+          "name": "Snap Layout",
+          "purpose": "Предустановленные варианты разделения рабочей области.",
+          "variants": [
+            "columns",
+            "rows",
+            "primary-secondary"
+          ],
+          "sizes": [
+            "md",
+            "lg"
+          ],
+          "states": [
+            "default",
+            "selected",
+            "disabled"
+          ],
+          "api": [
+            "layout: идентификатор компоновки",
+            "areas: число и порядок областей",
+            "gap: интервал между областями"
+          ],
+          "keyboard": [
+            "Стрелки — выбор варианта",
+            "Enter или Space — применить компоновку"
+          ]
+        },
+        {
+          "id": "data-grid",
+          "name": "Data Grid",
+          "purpose": "Табличное представление структурированных записей.",
+          "variants": [
+            "read-only",
+            "editable"
+          ],
+          "sizes": [
+            "compact",
+            "standard"
+          ],
+          "states": [
+            "loading",
+            "empty",
+            "error",
+            "selected",
+            "disabled"
+          ],
+          "api": [
+            "columns: схема столбцов",
+            "rows: набор записей",
+            "sort / filter: активные правила",
+            "selection: выбранные записи"
+          ],
+          "keyboard": [
+            "Стрелки — перемещение по ячейкам при roving tabindex",
+            "Home / End — начало или конец строки",
+            "Ctrl / Cmd + A — выделить строки, если поддерживается"
+          ]
+        },
+        {
+          "id": "tree-view",
+          "name": "Tree View",
+          "purpose": "Иерархическое отображение объектов и групп.",
+          "variants": [
+            "single-select",
+            "multi-select"
+          ],
+          "sizes": [
+            "compact",
+            "standard"
+          ],
+          "states": [
+            "expanded",
+            "collapsed",
+            "selected",
+            "empty",
+            "disabled"
+          ],
+          "api": [
+            "nodes: дерево элементов",
+            "expanded: раскрытые узлы",
+            "selected: выбранные узлы"
+          ],
+          "keyboard": [
+            "Стрелки влево и вправо — свернуть или раскрыть узел",
+            "Стрелки вверх и вниз — соседний узел",
+            "Home / End — первый или последний узел"
+          ]
+        },
+        {
+          "id": "property-inspector",
+          "name": "Property Inspector",
+          "purpose": "Просмотр и изменение свойств выбранного объекта.",
+          "variants": [
+            "read-only",
+            "editable"
+          ],
+          "sizes": [
+            "compact",
+            "standard"
+          ],
+          "states": [
+            "default",
+            "loading",
+            "empty",
+            "error",
+            "disabled"
+          ],
+          "api": [
+            "object: выбранный объект",
+            "schema: описание полей",
+            "readonly: режим только для чтения"
+          ],
+          "keyboard": [
+            "Tab — перемещение между полями",
+            "Enter — подтвердить редактирование, если оно однострочное"
+          ]
+        },
+        {
+          "id": "parameter-panel",
+          "name": "Parameter Panel",
+          "purpose": "Набор параметров для настройки вычисления или представления.",
+          "variants": [
+            "basic",
+            "advanced"
+          ],
+          "sizes": [
+            "compact",
+            "standard"
+          ],
+          "states": [
+            "default",
+            "loading",
+            "error",
+            "disabled"
+          ],
+          "api": [
+            "parameters: схема параметров",
+            "values: текущие значения",
+            "validation: ошибки и предупреждения"
+          ],
+          "keyboard": [
+            "Tab — последовательный переход по полям",
+            "Стрелки — управление диапазонными значениями",
+            "Enter — применить параметры"
+          ]
+        },
+        {
+          "id": "chart",
+          "name": "Chart",
+          "purpose": "Графическое представление числовых рядов.",
+          "variants": [
+            "line",
+            "bar",
+            "area",
+            "scatter"
+          ],
+          "sizes": [
+            "md",
+            "lg"
+          ],
+          "states": [
+            "loading",
+            "empty",
+            "error",
+            "disabled"
+          ],
+          "api": [
+            "series: набор рядов",
+            "xScale / yScale: настройки осей",
+            "legend: видимость и подписи",
+            "description: текстовая альтернатива"
+          ],
+          "keyboard": [
+            "Данные должны иметь текстовую таблицу или эквивалентное описание",
+            "Tab — доступ к легенде и интерактивным сериям"
+          ]
+        },
+        {
+          "id": "measurement-scale",
+          "name": "Measurement Scale",
+          "purpose": "Шкала измерения с делениями, диапазонами и единицами.",
+          "variants": [
+            "linear",
+            "segmented"
+          ],
+          "sizes": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "states": [
+            "default",
+            "loading",
+            "error",
+            "disabled"
+          ],
+          "api": [
+            "min / max: границы шкалы",
+            "value: измеренное значение",
+            "unit: единица измерения",
+            "precision: число отображаемых знаков"
+          ],
+          "keyboard": [
+            "Стрелки — изменение значения, если шкала интерактивна",
+            "Home / End — границы диапазона"
+          ]
+        },
+        {
+          "id": "technical-indicator",
+          "name": "Technical Indicator",
+          "purpose": "Компактный числовой индикатор с порогами и статусом.",
+          "variants": [
+            "numeric",
+            "gauge",
+            "threshold"
+          ],
+          "sizes": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "states": [
+            "normal",
+            "warning",
+            "critical",
+            "loading",
+            "error",
+            "disabled"
+          ],
+          "api": [
+            "value: измеренное значение",
+            "unit: единица измерения",
+            "thresholds: пороги",
+            "status: семантическая оценка"
+          ],
+          "keyboard": [
+            "Не полагаться только на цвет; статус дополнительно обозначать текстом или символом"
+          ]
+        },
+        {
+          "id": "schematic",
+          "name": "Schematic",
+          "purpose": "Условное графическое представление связей и узлов.",
+          "variants": [
+            "block",
+            "flow",
+            "network"
+          ],
+          "sizes": [
+            "md",
+            "lg"
+          ],
+          "states": [
+            "default",
+            "loading",
+            "empty",
+            "error",
+            "disabled"
+          ],
+          "api": [
+            "nodes: узлы схемы",
+            "edges: связи",
+            "direction: направленность",
+            "description: текстовая альтернатива"
+          ],
+          "keyboard": [
+            "Интерактивные узлы доступны через Tab",
+            "Связи должны иметь текстовое описание"
+          ]
+        },
+        {
+          "id": "monitoring-dashboard",
+          "name": "Monitoring Dashboard",
+          "purpose": "Сводная рабочая панель метрик, состояний и сигналов.",
+          "variants": [
+            "overview",
+            "operations"
+          ],
+          "sizes": [
+            "md",
+            "lg"
+          ],
+          "states": [
+            "loading",
+            "empty",
+            "error",
+            "partial",
+            "disabled"
+          ],
+          "api": [
+            "widgets: набор панелей",
+            "refresh: период обновления или ручной режим",
+            "timeRange: интервал данных",
+            "status: состояние источника"
+          ],
+          "keyboard": [
+            "Tab — последовательный переход по виджетам и действиям",
+            "Обновление не должно захватывать клавиатурный фокус"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -5,9 +5,9 @@
 (() => {
   'use strict';
 
-  const FAMILIES = ['wolframium', 'uranium', 'aurum', 'argentum', 'cuprum'];
+  const FAMILIES = ['wolframium', 'uranium', 'aurum', 'argentum', 'cuprum', 'titanium', 'graphite'];
   const MODES = ['light', 'dark'];
-  const FAMILY_NAMES = { wolframium: 'Вольфрам', uranium: 'Уран', aurum: 'Золото', argentum: 'Серебро', cuprum: 'Медь' };
+  const FAMILY_NAMES = { wolframium: 'Вольфрам', uranium: 'Уран', aurum: 'Золото', argentum: 'Серебро', cuprum: 'Медь', titanium: 'Титан', graphite: 'Графит' };
   const MODE_NAMES = { light: 'светлая тема', dark: 'тёмная тема' };
   const KEY_FAMILY = 'theme-family';
   const KEY_MODE = 'theme-mode';
@@ -91,6 +91,16 @@
   })();
 
   document.addEventListener('DOMContentLoaded', () => {
+    const select = document.getElementById('family-select');
+    if (select) {
+      for (const id of FAMILIES) {
+        if (select.querySelector(`option[value="${id}"]`)) continue;
+        const option = document.createElement('option');
+        option.value = id;
+        option.textContent = FAMILY_NAMES[id];
+        select.append(option);
+      }
+    }
     const { family, mode } = get();
     syncMeta(family, mode);
     syncControls(family, mode);
