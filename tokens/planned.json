@@ -4,7 +4,7 @@
   "families": [
     {
       "id": "ferrum",
-      "name": "Железо",
+      "name": "Ferrum",
       "latinName": "Ferrum",
       "symbol": "Fe",
       "atomicNumber": 26,
@@ -13,7 +13,7 @@
     },
     {
       "id": "plumbum",
-      "name": "Свинец",
+      "name": "Plumbum",
       "latinName": "Plumbum",
       "symbol": "Pb",
       "atomicNumber": 82,
@@ -22,7 +22,7 @@
     },
     {
       "id": "hydrargyrum",
-      "name": "Ртуть",
+      "name": "Hydrargyrum",
       "latinName": "Hydrargyrum",
       "symbol": "Hg",
       "atomicNumber": 80,
@@ -31,7 +31,7 @@
     },
     {
       "id": "phosphor",
-      "name": "Фосфор",
+      "name": "Phosphor",
       "latinName": "Phosphor",
       "symbol": "P",
       "atomicNumber": 15,
