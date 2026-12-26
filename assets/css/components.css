@@ -1,0 +1,129 @@
+/* Wolframium UI 0.3.4 — изолированные стили каталога компонентов. */
+.wui-main { padding-top: 28px; padding-bottom: 48px; }
+.wui-page-head { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 8px 0 24px; }
+.wui-page-head h1 { font-size: clamp(24px, 3vw, 32px); }
+.wui-lead { max-width: 88ch; color: var(--text-secondary); font-size: 14px; line-height: 1.6; }
+.wui-page-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.wui-index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-bottom: 28px; overflow: hidden; }
+.wui-index a { display: block; padding: 10px 12px; color: var(--text-secondary); border-right: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); text-decoration: none; }
+.wui-index a:hover { color: var(--text-primary); background: var(--bg-hover); }
+.wui-section { padding: 28px 0 36px; border-top: 1px solid var(--border-subtle); scroll-margin-top: 76px; }
+.wui-section-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+.wui-section-head h2 { font-size: 18px; }
+.wui-section-head .section-desc { max-width: 92ch; }
+.wui-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+.wui-grid-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.wui-card { min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 14px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); }
+.wui-card-wide { grid-column: 1 / -1; }
+.wui-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 9px; border-bottom: 1px solid var(--border-subtle); }
+.wui-card-head h3 { font-size: 13px; }
+.wui-note { color: var(--text-secondary); font-size: 12px; line-height: 1.5; }
+.wui-sidebar-demo { display: grid; grid-template-columns: minmax(120px, .7fr) minmax(0, 1.3fr); gap: 12px; min-height: 150px; }
+.wui-sidebar { display: flex; flex-direction: column; gap: 3px; padding: 6px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-control); }
+.wui-sidebar button { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 8px; border: 1px solid transparent; border-radius: var(--radius-control); background: transparent; color: var(--text-secondary); text-align: left; cursor: pointer; font: inherit; }
+.wui-sidebar button:hover { background: var(--bg-hover); color: var(--text-primary); }
+.wui-sidebar button[aria-current="page"] { color: var(--text-primary); background: var(--bg-surface); border-color: var(--border-subtle); }
+.wui-sidebar button i, .wui-taskbar i { width: 7px; height: 7px; flex: 0 0 7px; border: 1px solid var(--border-strong); border-radius: 1px; }
+.wui-sidebar button[aria-current="page"] i, .wui-taskbar button[aria-pressed="true"] i { background: var(--accent-primary); border-color: var(--accent-primary); }
+.wui-sidebar-content { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); }
+.wui-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.wui-toolbar-divider { width: 1px; height: 24px; margin: 0 4px; background: var(--border-strong); }
+.wui-breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 10px 0; list-style: none; }
+.wui-breadcrumbs li { display: inline-flex; align-items: center; gap: 8px; color: var(--text-secondary); }
+.wui-breadcrumbs li + li::before { content: "/"; color: var(--text-disabled); }
+.wui-breadcrumbs [aria-current="page"] { color: var(--text-primary); font-weight: 600; }
+.wui-tab-panel { min-height: 72px; padding: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-top: 0; }
+.wui-tab-panel p { margin-top: 6px; }
+.wui-window { overflow: hidden; border: 1px solid var(--border-strong); border-radius: var(--radius-card); background: var(--bg-canvas); }
+.wui-titlebar { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 42px; padding: 6px 10px; background: var(--bg-elevated); border-bottom: 1px solid var(--border-subtle); }
+.wui-titlebar > div:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.wui-window-indicator { width: 8px; height: 8px; background: var(--accent-primary); border-radius: 1px; }
+.wui-title-actions { display: flex; gap: 4px; }
+.wui-window-body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 120px; padding: 14px; }
+.wui-taskbar { display: flex; flex-wrap: wrap; gap: 6px; }
+.wui-taskbar button { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 6px 10px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-control); color: var(--text-secondary); font: inherit; cursor: pointer; }
+.wui-taskbar button[aria-pressed="true"] { color: var(--text-primary); border-color: var(--accent-primary); }
+.wui-snap-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 8px; }
+.wui-snap-layout > div { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-height: 92px; padding: 10px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-control); }
+.wui-snap-layout[data-layout="balanced"] .wui-snap-primary { grid-row: span 2; }
+.wui-snap-layout[data-layout="balanced"] .wui-snap-tertiary { display: none; }
+.wui-snap-layout[data-layout="focus"] { grid-template-columns: minmax(0, 1fr); }
+.wui-snap-layout[data-layout="focus"] .wui-snap-secondary, .wui-snap-layout[data-layout="focus"] .wui-snap-tertiary { display: none; }
+.wui-snap-layout[data-layout="columns"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.wui-control-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.wui-toggle { width: 42px; height: 24px; padding: 2px; border: 1px solid var(--border-strong); border-radius: 4px; background: var(--bg-elevated); cursor: pointer; }
+.wui-toggle span { display: block; width: 18px; height: 18px; border-radius: 2px; background: var(--text-secondary); transition: transform var(--duration-fast) var(--ease-mechanical), background-color var(--duration-fast) var(--ease-mechanical); }
+.wui-toggle[aria-checked="true"] { border-color: var(--accent-primary); background: var(--bg-hover); }
+.wui-toggle[aria-checked="true"] span { background: var(--accent-primary); transform: translateX(18px); }
+.wui-toggle-row { display: flex; align-items: center; gap: 12px; }
+.wui-field-label { display: flex; justify-content: space-between; gap: 8px; color: var(--text-secondary); font-size: 12px; }
+.wui-range { width: 100%; accent-color: var(--accent-primary); }
+.wui-select { width: 100%; }
+.wui-progress-head { display: flex; justify-content: space-between; gap: 8px; }
+.wui-progress { display: block; width: 100%; height: 12px; accent-color: var(--accent-primary); }
+.wui-status-list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.wui-status-list li { display: flex; align-items: center; gap: 10px; }
+.wui-tree { padding: 10px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-control); }
+.wui-tree details { padding-left: 8px; }
+.wui-tree summary { padding: 5px 4px; color: var(--text-primary); cursor: pointer; }
+.wui-tree-branch { display: flex; flex-direction: column; gap: 2px; padding-left: 14px; border-left: 1px solid var(--border-strong); }
+.wui-tree-leaf { padding: 5px 8px; color: var(--text-secondary); }
+.wui-tree-leaf[aria-current="true"] { color: var(--text-primary); background: var(--bg-hover); border-left: 2px solid var(--accent-primary); }
+.wui-properties { margin: 0; display: flex; flex-direction: column; }
+.wui-properties > div { display: grid; grid-template-columns: minmax(110px, .8fr) minmax(0, 1.2fr); gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border-subtle); }
+.wui-properties > div:last-child { border-bottom: 0; }
+.wui-properties dt { color: var(--text-secondary); }
+.wui-properties dd { min-width: 0; margin: 0; }
+.wui-inline-input { width: 100%; max-width: 120px; }
+.wui-parameter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.wui-parameter-grid label { display: flex; flex-direction: column; gap: 5px; color: var(--text-secondary); font-size: 12px; }
+.wui-parameter-grid input, .wui-parameter-grid select { min-width: 0; width: 100%; }
+.wui-context-anchor, .wui-tooltip-wrap { position: relative; align-self: flex-start; }
+.wui-context-menu { position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; min-width: 180px; padding: 4px; background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: var(--radius-control); box-shadow: var(--shadow); }
+.wui-context-menu button { display: block; width: 100%; padding: 8px 10px; text-align: left; color: var(--text-primary); background: transparent; border: 0; border-radius: var(--radius-xs); cursor: pointer; font: inherit; }
+.wui-context-menu button:hover { background: var(--bg-hover); }
+.wui-tooltip { position: absolute; z-index: 20; left: 0; bottom: calc(100% + 6px); width: max-content; max-width: 220px; padding: 6px 8px; color: var(--text-primary); background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: var(--radius-control); box-shadow: var(--shadow); font-size: 11px; opacity: 0; visibility: hidden; pointer-events: none; }
+.wui-tooltip-wrap:hover .wui-tooltip, .wui-tooltip-wrap:focus-within .wui-tooltip { opacity: 1; visibility: visible; }
+.wui-dialog { max-width: 640px; }
+.wui-data-controls { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(160px, .7fr) auto; gap: 8px; align-items: end; }
+.wui-data-field { display: flex; flex-direction: column; gap: 5px; color: var(--text-secondary); font-size: 12px; }
+.wui-data-field input, .wui-data-field select { width: 100%; min-width: 0; }
+.wui-registry-table th[scope="row"] { padding: 4px 12px; color: var(--text-primary); font-size: 13px; letter-spacing: 0; text-transform: none; }
+.wui-registry-table tr[hidden] { display: none; }
+.wui-table-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.wui-pagination { display: flex; align-items: center; gap: 8px; }
+.wui-chart { display: block; width: 100%; min-height: 170px; }
+.wui-chart-grid { fill: none; stroke: var(--border-subtle); stroke-width: 1; stroke-dasharray: 2 4; }
+.wui-chart-axis { fill: none; stroke: var(--border-strong); stroke-width: 1; }
+.wui-chart-line { fill: none; stroke: var(--accent-primary); stroke-width: 3; stroke-linecap: square; stroke-linejoin: miter; }
+.wui-chart-points { fill: var(--bg-surface); stroke: var(--accent-primary); stroke-width: 2; }
+.wui-chart-labels { fill: var(--text-secondary); font: 10px var(--font-data); }
+.wui-scale { padding: 20px 4px 8px; }
+.wui-scale-track { position: relative; height: 12px; border: 1px solid var(--border-strong); border-radius: 2px; background: repeating-linear-gradient(90deg, var(--border-strong) 0 1px, transparent 1px 8px); }
+.wui-scale-marker { position: absolute; left: 64%; top: -6px; width: 2px; height: 22px; background: var(--accent-primary); }
+.wui-scale-labels { display: flex; justify-content: space-between; margin-top: 8px; color: var(--text-secondary); font: 11px var(--font-data); }
+.wui-indicator-row { display: flex; align-items: center; gap: 18px; }
+.wui-gauge { width: 92px; height: 92px; display: grid; place-items: center; border: 1px solid var(--border-strong); border-left: 8px solid var(--accent-primary); border-radius: var(--radius-control); background: var(--bg-elevated); }
+.wui-gauge span { font-family: var(--font-data); font-weight: 600; }
+.wui-metric { display: block; margin: 4px 0 8px; font-size: 23px; font-variant-numeric: tabular-nums; }
+.wui-schematic { width: 100%; min-height: 120px; }
+.wui-schematic rect { fill: var(--bg-elevated); stroke: var(--border-strong); stroke-width: 1.5; }
+.wui-schematic path { fill: none; stroke: var(--accent-primary); stroke-width: 2; }
+.wui-schematic text { fill: var(--text-primary); text-anchor: middle; font: 12px var(--font-ui); }
+.wui-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.wui-metrics > div { display: flex; flex-direction: column; gap: 6px; padding: 10px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-control); }
+.wui-metrics strong { font: 600 18px var(--font-data); font-variant-numeric: tabular-nums; }
+.wui-mini-bar { display: block; width: 100%; height: 6px; background: var(--bg-hover); border: 1px solid var(--border-subtle); }
+.wui-mini-bar i { display: block; height: 100%; background: var(--accent-primary); }
+.wui-mini-bar .wui-value-42 { width: 42%; }
+.wui-mini-bar .wui-value-68 { width: 68%; }
+.wui-mini-bar .wui-value-31 { width: 31%; }
+.wui-mini-bar .wui-value-18 { width: 18%; }
+.wui-implementation { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; margin-top: 28px; padding: 18px; }
+.wui-implementation > div { max-width: 78ch; display: flex; flex-direction: column; gap: 8px; }
+.wui-implementation h2 { font-size: 16px; }
+.wui-implementation p { line-height: 1.55; }
+@media (max-width: 900px) { .header-inner { flex-wrap: wrap; } .doc-nav { order: 5; flex: 1 0 100%; min-width: 0; overflow-x: auto; padding-top: 4px; scrollbar-width: thin; } .doc-nav a { flex: 0 0 auto; white-space: nowrap; } .theme-controls { margin-left: auto; } }
+@media (max-width: 1050px) { .wui-grid-three { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wui-data-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wui-data-controls > button { grid-column: 1 / -1; justify-self: start; } }
+@media (max-width: 720px) { .wui-grid, .wui-grid-three { grid-template-columns: minmax(0, 1fr); } .wui-card-wide { grid-column: auto; } .wui-index { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wui-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wui-snap-layout[data-layout="columns"] { grid-template-columns: minmax(0, 1fr); } .wui-data-controls { grid-template-columns: minmax(0, 1fr); } .wui-data-controls > button { grid-column: auto; justify-self: stretch; } }
+@media (max-width: 480px) { .wui-main { padding-top: 18px; } .wui-page-head h1 { font-size: 24px; } .wui-sidebar-demo { grid-template-columns: minmax(0, 1fr); } .wui-sidebar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .wui-properties > div { grid-template-columns: minmax(0, 1fr); gap: 4px; } .wui-table-foot { align-items: flex-start; flex-direction: column; } .wui-index { grid-template-columns: minmax(0, 1fr); } .wui-implementation { align-items: stretch; } .wui-implementation .primary-button { justify-content: center; } }

@@ -250,6 +250,43 @@ async function main() {
     }
   }
 
+  /* --- Каталог компонентов --- */
+  await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+  issues = [];
+  await loaded(`${base}/components.html?theme-family=aurum&theme=light`);
+  await sleep(250);
+  const catalogDesktop = await evaluate(`({
+    family: document.documentElement.getAttribute('data-theme-family'),
+    mode: document.documentElement.getAttribute('data-theme'),
+    overflow: document.documentElement.scrollWidth > innerWidth,
+    missingStyles: ![...document.styleSheets].some((sheet) => sheet.href?.endsWith('/assets/css/components.css')),
+    missingScript: ![...document.scripts].some((script) => script.src.endsWith('/assets/js/components.js'))
+  })`);
+  if (catalogDesktop.family !== 'aurum' || catalogDesktop.mode !== 'light') failures.push('каталог компонентов: профиль темы не применён');
+  if (catalogDesktop.overflow) failures.push('каталог компонентов: горизонтальная прокрутка на ширине 1440px');
+  if (catalogDesktop.missingStyles || catalogDesktop.missingScript) failures.push('каталог компонентов: не загружены компонентные CSS или JavaScript');
+  await evaluate(`document.getElementById('wui-tab-details').click()`);
+  if (!(await evaluate(`document.getElementById('wui-panel-details').hidden === false`))) failures.push('каталог компонентов: вкладка не переключает панель');
+  await evaluate(`document.getElementById('sample-toggle').click()`);
+  if (await evaluate(`document.getElementById('sample-toggle').getAttribute('aria-checked') !== 'false'`)) failures.push('каталог компонентов: переключатель не меняет состояние');
+  await evaluate(`document.getElementById('dataset-search').value = 'Tree'; document.getElementById('dataset-search').dispatchEvent(new Event('input', { bubbles: true }));`);
+  if (await evaluate(`!document.getElementById('dataset-table').querySelector('tbody tr:not([hidden])')?.textContent.includes('Tree View')`)) failures.push('каталог компонентов: поиск не фильтрует строки');
+  await evaluate(`document.getElementById('dataset-search').value = ''; document.getElementById('dataset-search').dispatchEvent(new Event('input', { bubbles: true })); document.getElementById('dataset-next').click()`);
+  if (await evaluate(`document.getElementById('dataset-page').textContent !== '2 / 3'`)) failures.push('каталог компонентов: пагинация не переключает страницу');
+  await evaluate(`document.getElementById('context-trigger').click()`);
+  if (!(await evaluate(`document.getElementById('context-trigger').getAttribute('aria-expanded') === 'true'`))) failures.push('каталог компонентов: контекстное меню не открывается');
+  await evaluate(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`);
+  if (!(await evaluate(`document.getElementById('context-menu').hidden`))) failures.push('каталог компонентов: Escape не закрывает контекстное меню');
+  if (issues.length) failures.push(`каталог компонентов: ${[...new Set(issues)].join('; ')}`);
+
+  await call('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+  issues = [];
+  await loaded(`${base}/components.html?theme-family=cuprum&theme=dark`);
+  await sleep(250);
+  const catalogMobile = await evaluate(`({ overflow: document.documentElement.scrollWidth > innerWidth, width: innerWidth, scroll: document.documentElement.scrollWidth })`);
+  if (catalogMobile.overflow) failures.push(`каталог компонентов: горизонтальная прокрутка на ширине 390px (${catalogMobile.scroll} > ${catalogMobile.width})`);
+  if (issues.length) failures.push(`каталог компонентов на мобильной ширине: ${[...new Set(issues)].join('; ')}`);
+
   /* --- Клавиатурный сценарий --- */
   await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
   issues = [];

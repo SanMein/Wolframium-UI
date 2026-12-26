@@ -1,7 +1,7 @@
 {
   "name": "Wolframium UI — Золото, тёмная тема",
   "short_name": "Wolframium UI",
-  "description": "Дизайн-система для инженерных и аналитических интерфейсов",
+  "description": "Универсальная дизайн-система визуального оформления",
   "lang": "ru",
   "start_url": "./index.html",
   "scope": "./",

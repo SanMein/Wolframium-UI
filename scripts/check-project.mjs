@@ -25,16 +25,16 @@ const fail = (file, msg) => errors.push(`${file}: ${msg}`);
 
 const FAMILIES = ['wolframium', 'uranium', 'aurum', 'argentum', 'cuprum'];
 const MODES = ['dark', 'light'];
-const PAGES = ['index.html', '404.html', 'about.html', 'sources.html', 'privacy.html', 'accessibility.html', 'terms.html'];
+const PAGES = ['index.html', 'components.html', '404.html', 'about.html', 'sources.html', 'privacy.html', 'accessibility.html', 'terms.html'];
 
 /* ---------- 1. Обязательные файлы ---------- */
 const REQUIRED = [
   ...PAGES, 'manifest.webmanifest', 'service-worker.js', '_headers', 'robots.txt', 'LICENSE', 'README.md', 'CHANGELOG.md',
   'package.json',
-  'assets/css/theme.css', 'assets/css/style.css', 'assets/js/theme.js', 'assets/js/app.js', 'assets/data/families.json',
+  'assets/css/theme.css', 'assets/css/style.css', 'assets/css/components.css', 'assets/js/theme.js', 'assets/js/app.js', 'assets/js/components.js', 'assets/data/families.json',
   'assets/icons/favicon.svg', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png',
   'tokens/core.json', 'tokens/planned.json', 'tokens/exceptions.json',
-  'docs/SPECIFICATION.md', 'docs/ROADMAP.md', 'docs/GOVERNANCE.md',
+  'docs/SPECIFICATION.md', 'docs/ROADMAP.md', 'docs/GOVERNANCE.md', 'docs/DESIGN-DIRECTION-0.3.4.md',
   'scripts/build-tokens.mjs', 'scripts/lint-tokens.mjs', 'scripts/check-project.mjs', 'scripts/visual-qa.mjs',
   ...FAMILIES.map((f) => `tokens/families/${f}.json`),
   ...FAMILIES.flatMap((f) => MODES.map((m) => `theme-${f}-${m}.webmanifest`))
@@ -48,6 +48,24 @@ for (const file of REQUIRED.filter((f) => /\.(json|webmanifest)$/.test(f) && exi
 /* ---------- 2. Синхронность с токенами ---------- */
 const build = spawnSync(process.execPath, [abs('scripts/build-tokens.mjs'), '--check'], { encoding: 'utf8' });
 if (build.status !== 0) fail('tokens', `theme.css, families.json или манифесты PWA не совпадают с токенами:\n${build.stderr.trim()}`);
+
+
+/* ---------- 2.1. Синхронность версии ---------- */
+try {
+  const packageVersion = JSON.parse(read('package.json')).version;
+  const coreVersion = JSON.parse(read('tokens/core.json')).version;
+  const registryVersion = JSON.parse(read('assets/data/families.json')).version;
+  const cssVersion = read('assets/css/theme.css').match(/^\/\* Wolframium UI ([^ ]+)/)?.[1];
+  const cacheVersion = read('service-worker.js').match(/CACHE_NAME = 'wolframium-ui-([^']+)'/)?.[1];
+  for (const [file, version] of [
+    ['tokens/core.json', coreVersion],
+    ['assets/data/families.json', registryVersion],
+    ['assets/css/theme.css', cssVersion],
+    ['service-worker.js', cacheVersion]
+  ]) if (version !== packageVersion) fail(file, 'версия ' + String(version) + ' не совпадает с package.json (' + packageVersion + ')');
+} catch (error) {
+  fail('version', 'не удалось сверить номера версий: ' + error.message);
+}
 
 /* ---------- 3. Разметка ---------- */
 function walk(dir) {
@@ -183,13 +201,39 @@ if (index) {
   if (!/role="tablist"/.test(companion)) fail('index.html', 'в разделе «Экосистема» нет вкладок');
   if ((companion.match(/class="(primary|secondary)-button"/g) || []).length < 2) fail('index.html', 'в разделе «Экосистема» должны быть две кнопки');
   if (!/class="community panel"/.test(index) || !/\/issues"/.test(index)) fail('index.html', 'нет блока призыва к участию со ссылкой на обсуждения');
+  if (!index.includes('href="components.html"')) fail('index.html', 'нет ссылки на каталог компонентов');
+  if (index.includes('desktop-shell') || index.includes('window-controls') || index.includes('Wolframium Desktop') || index.includes('Windows')) fail('index.html', 'в главной странице остались элементы экспериментальной оболочки');
 
   const footerCols = (index.match(/<nav class="footer-col"/g) || []).length;
   if (footerCols !== 4) fail('index.html', `в подвале ${footerCols} колонок навигации, требуется 4`);
   if (!/©\s*2026/.test(index) || !/MIT/.test(index.match(/<footer[\s\S]*<\/footer>/)?.[0] ?? '')) fail('index.html', 'в подвале нет копирайта и сведений о лицензии');
 }
 
-/* ---------- 5. Офлайн-список, размеры изображений, заголовки ---------- */
+
+/* ---------- 5. Каталог компонентов ---------- */
+const componentPage = htmlInfo['components.html']?.html ?? '';
+if (componentPage) {
+  const sections = ['navigation', 'workspace', 'controls', 'data', 'feedback', 'overlays', 'tools', 'engineering'];
+  for (const id of sections) if (!componentPage.includes('id="components-' + id + '"')) fail('components.html', 'нет раздела компонентов ' + id);
+  const components = ['sidebar', 'toolbar', 'breadcrumbs', 'tabs', 'window', 'titlebar', 'taskbar', 'snap-layout', 'button', 'toggle', 'slider', 'select', 'data-grid', 'tree-view', 'property-inspector', 'parameter-panel', 'progress', 'status', 'notification', 'context-menu', 'tooltip', 'dialog', 'search', 'filter', 'sort', 'pagination', 'chart', 'measurement-scale', 'technical-indicator', 'schematic', 'monitoring-dashboard'];
+  for (const name of components) if (!componentPage.includes('data-component="' + name + '"')) fail('components.html', 'нет демонстрации компонента ' + name);
+  for (const selector of ['assets/css/components.css', 'assets/js/components.js']) if (!componentPage.includes(selector)) fail('components.html', 'не подключён ресурс ' + selector);
+  if (!componentPage.includes('id="dataset-search"') || !componentPage.includes('id="dataset-filter"') || !componentPage.includes('id="dataset-sort"') || !componentPage.includes('id="dataset-next"')) fail('components.html', 'неполный блок поиска, фильтрации, сортировки и пагинации');
+  if (componentPage.includes('style="') || componentPage.includes('onclick=')) fail('components.html', 'в компонентном каталоге обнаружен встроенный стиль или обработчик события');
+}
+if (exists('assets/css/components.css')) {
+  const componentCss = read('assets/css/components.css');
+  if (/backdrop-filter\s*:/.test(componentCss)) fail('assets/css/components.css', 'размытие фона запрещено нормативной спецификацией');
+  const radii = [...componentCss.matchAll(/border-radius\s*:\s*([^;]+);/g)].flatMap((m) => [...m[1].matchAll(/([\d.]+)px/g)].map((v) => Number(v[1])));
+  if (radii.some((value) => value > 8)) fail('assets/css/components.css', 'радиус компонента превышает 8px');
+}
+if (exists('assets/js/components.js')) {
+  const syntax = spawnSync(process.execPath, ['--check', abs('assets/js/components.js')], { encoding: 'utf8' });
+  if (syntax.status !== 0) fail('assets/js/components.js', 'ошибка синтаксиса: ' + syntax.stderr.trim());
+}
+
+/* ---------- 6. Офлайн-список, размеры изображений, заголовки ---------- */
+
 if (exists('service-worker.js')) {
   const sw = read('service-worker.js');
   const listed = new Set([...sw.matchAll(/'\.\/([^']*)'/g)].map((m) => m[1]).filter(Boolean));
@@ -344,7 +388,7 @@ function lintLanguage(file, content, { markdown }) {
 
 const LANG_FILES = [
   ...PAGES.map((p) => [p, false]),
-  ['README.md', true], ['CHANGELOG.md', true], ['docs/ROADMAP.md', true], ['docs/GOVERNANCE.md', true], ['docs/SPECIFICATION.md', true]
+  ['README.md', true], ['CHANGELOG.md', true], ['docs/DESIGN-DIRECTION-0.3.4.md', true], ['docs/ROADMAP.md', true], ['docs/GOVERNANCE.md', true], ['docs/SPECIFICATION.md', true]
 ];
 for (const [file, markdown] of LANG_FILES) {
   if (!exists(file)) continue;

@@ -113,7 +113,7 @@ function buildManifest(fam, mode) {
   return {
     name: `Wolframium UI — ${fam.name}, ${mode === 'dark' ? 'тёмная тема' : 'светлая тема'}`,
     short_name: 'Wolframium UI',
-    description: 'Дизайн-система для инженерных и аналитических интерфейсов',
+    description: 'Универсальная дизайн-система визуального оформления',
     lang: 'ru',
     start_url: './index.html',
     scope: './',
