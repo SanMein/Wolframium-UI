@@ -53,8 +53,8 @@ for (const id of FAMILIES) {
     const need = [...REQUIRED, fam.accentPrimaryToken, `${fam.accentPrimaryToken}-hover`, `${fam.accentPrimaryToken}-active`, fam.accentSecondaryToken, '--material-texture', '--material-detail', '--material-radius', '--material-border-style', '--material-detail-style'];
     for (const key of need) {
       if (!(key in t)) { fail(`${id}/${mode}: нет токена ${key}`); continue; }
-      if (key === '--material-texture') { if (!/(?:repeating-linear|repeating-radial)-gradient\\(/.test(t[key])) fail(`${id}/${mode}: некорректная материальная текстура`); }
-      else if (key === '--material-radius') { if (!/^\\d+(?:\\.\\d+)?px$/.test(t[key]) || Number.parseFloat(t[key]) > 8) fail(`${id}/${mode}: радиус материального слоя должен быть от 0 до 8px`); }
+      if (key === '--material-texture') { if (!/(?:repeating-linear|repeating-radial)-gradient\(/.test(t[key])) fail(`${id}/${mode}: некорректная материальная текстура`); }
+      else if (key === '--material-radius') { if (!/^\d+(?:\.\d+)?px$/.test(t[key]) || Number.parseFloat(t[key]) > 8) fail(`${id}/${mode}: радиус материального слоя должен быть от 0 до 8px`); }
       else if (key === '--material-border-style' || key === '--material-detail-style') { if (!['solid', 'double', 'dashed', 'dotted'].includes(t[key])) fail(`${id}/${mode}: недопустимый стиль кромки ${t[key]}`); }
       else if (!HEX.test(t[key]) && !RGBA.test(t[key])) fail(`${id}/${mode}: значение ${key}=${t[key]} не является цветом #RRGGBB или rgba()`);
     }
