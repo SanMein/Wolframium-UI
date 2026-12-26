@@ -3,19 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wolframium UI — дизайн-система для инженерных интерфейсов</title>
-  <meta name="description" content="Открытая дизайн-система: пять материальных семейств, десять цветовых профилей, сетка 4px, CSS-токены и JSON-манифесты. Работает на нативном веб-стеке без зависимостей и подписки.">
+  <title>Wolframium UI — настольная система интерфейсов</title>
+  <meta name="description" content="Настольная система интерфейсов в духе Windows с материальной палитрой Wolframium: пять семейств, десять цветовых профилей и нативный веб-стек.">
   <meta name="theme-color" content="#1A1D22">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Wolframium UI — дизайн-система для инженерных интерфейсов">
-  <meta property="og:description" content="Пять материальных семейств, десять цветовых профилей, CSS-токены и JSON-манифесты. Открытый исходный код, лицензия MIT.">
+  <meta property="og:title" content="Wolframium UI — настольная система интерфейсов">
+  <meta property="og:description" content="Системная логика Windows и пять материальных семейств Wolframium для инженерных и аналитических приложений.">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="manifest" id="app-manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/css/theme.css">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/desktop-shell.css">
   <script src="assets/js/theme.js"></script>
 </head>
-<body>
+<body class="desktop-shell">
   <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
 
   <header class="site-header" id="site-header">
@@ -25,7 +26,7 @@
           <rect class="logo-frame" x="1" y="1" width="22" height="22" rx="4"/>
           <path class="logo-mark" d="M5 7.5L8.5 17L12 10.5L15.5 17L19 7.5"/>
         </svg>
-        <span>Wolframium UI</span>
+        <span>Wolframium UI <small class="brand-version">0.3.3</small></span>
       </a>
 
       <div class="header-menu" id="header-menu">
@@ -55,6 +56,7 @@
       </div>
 
       <button class="secondary-button mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="header-menu" aria-label="Открыть меню"><span class="btn-long">Открыть меню</span><span class="btn-short" aria-hidden="true">Меню</span></button>
+      <div class="window-controls" aria-hidden="true"><span class="window-control minimize"></span><span class="window-control maximize"></span><span class="window-control close"></span></div>
     </div>
   </header>
 
@@ -63,12 +65,12 @@
     <section class="hero" id="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="hero-tag mono"><span class="status-dot" aria-hidden="true"></span>Версия 0.3.2 · Открытый исходный код</p>
-          <h1 id="hero-title">Дизайн-система для инженерных интерфейсов</h1>
-          <p class="hero-lead">Набор CSS-токенов, правил компоновки и пяти материальных семейств оформления для аналитических терминалов, настольных утилит и САПР. Работает на нативном веб-стеке без внешних зависимостей, сборщиков и подписки.</p>
+          <p class="hero-tag mono"><span class="status-dot" aria-hidden="true"></span>Wolframium Desktop · Версия 0.3.3</p>
+          <h1 id="hero-title">Настольная система интерфейсов для инженерных приложений</h1>
+          <p class="hero-lead">Сочетание системной логики Windows и материальной палитры Wolframium. Предсказуемая навигация, компактные панели, ясные состояния и пять цветовых семейств для инженерных и аналитических приложений.</p>
           <div class="hero-actions">
-            <a class="primary-button is-lg" href="assets/css/theme.css" download>Скачать theme.css</a>
-            <a class="secondary-button is-lg" href="#lineup">Изучить модули</a>
+            <a class="primary-button is-lg" href="assets/css/theme.css" download>Скачать тему</a>
+            <a class="secondary-button is-lg" href="#lineup">Открыть семейства</a>
           </div>
           <p class="hero-alt"><a href="https://github.com/SanMein/Wolframium-UI/tree/main/tokens" rel="noopener">Манифесты токенов в формате JSON</a> и скрипты сборки в репозитории</p>
           <ul class="badge-row" aria-label="Лицензия и технологии">
@@ -83,7 +85,7 @@
 
         <aside class="panel specimen" aria-labelledby="specimen-title">
           <div class="specimen-head">
-            <h2 class="label" id="specimen-title">Образец интерфейса</h2>
+            <h2 class="label" id="specimen-title">Рабочая область</h2>
             <span class="mono is-secondary" data-profile-label>Вольфрам · тёмная тема</span>
           </div>
 
@@ -205,7 +207,7 @@
     <section class="section" id="lineup" aria-labelledby="lineup-title">
       <div class="container">
         <header class="section-header">
-          <p class="section-index mono"><span>02/ Каталог</span><span class="is-secondary">5 семейств в версии 0.3.2 · 6 запланировано</span></p>
+          <p class="section-index mono"><span>02/ Каталог</span><span class="is-secondary">5 действующих семейств · 6 запланировано</span></p>
           <h2 class="section-title" id="lineup-title">Материальные семейства оформления</h2>
           <p class="section-desc">Выберите модуль для изучения. На скриншотах один и тот же экран справочника Elenetaria в разных семействах, поэтому различия палитры, границ и акцента видны напрямую. Переключатель темы в шапке меняет сразу и страницу, и снимки.</p>
         </header>
@@ -642,7 +644,7 @@
     </div>
     <div class="container">
       <div class="footer-bottom">
-        <span>© 2026 Wolframium UI · Версия 0.3.2</span>
+        <span>© 2026 Wolframium UI · Версия 0.3.3</span>
         <span>Свободное ПО с открытым исходным кодом (MIT)</span>
       </div>
     </div>
