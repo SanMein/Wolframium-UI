@@ -1,6 +1,6 @@
 /* Офлайн-режим: все статические ресурсы кэшируются при первом открытии страницы.
    Список ресурсов проверяет scripts/check-project.mjs. */
-const CACHE_NAME = 'wolframium-ui-0.4.0-r1';
+const CACHE_NAME = 'wolframium-ui-0.4.1-r1';
 
 const ASSETS = [
   './',
@@ -28,6 +28,7 @@ const ASSETS = [
   './theme-graphite-dark.webmanifest',
   './theme-graphite-light.webmanifest',
   './assets/css/theme.css',
+  './dist/wolframium-ui.css',
   './assets/css/style.css',
   './assets/css/components.css',
   './assets/js/theme.js',
@@ -36,6 +37,8 @@ const ASSETS = [
   './assets/data/families.json',
   './components/contract.json',
   './docs/COMPONENT-API.md',
+  './docs/INTEGRATION.md',
+  './docs/ARCHITECTURE.md',
   './assets/icons/favicon.svg',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
