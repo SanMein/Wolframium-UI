@@ -1,7 +1,7 @@
 {
   "id": "uranium",
   "index": "02",
-  "name": "Уран",
+  "name": "Uranium",
   "latinName": "Uranium",
   "symbol": "U",
   "atomicNumber": 92,
@@ -13,7 +13,7 @@
   "feature": "Приборная градуировка: штрихи 1px с шагом 4px или 8px.",
   "accentPrimaryToken": "--accent-uranium",
   "accentSecondaryToken": "--accent-isotope",
-  "radiusLg": "6px",
+  "radiusLg": "8px",
   "modes": {
     "dark": {
       "colorScheme": "dark",
@@ -35,7 +35,12 @@
         "--accent-uranium": "#6CE058",
         "--accent-uranium-hover": "#85EB73",
         "--accent-uranium-active": "#54C441",
-        "--accent-isotope": "#4DB8A8"
+        "--accent-isotope": "#4DB8A8",
+        "--material-texture": "repeating-radial-gradient(circle at 50% 50%, transparent 0 9px, rgba(108, 224, 88, 0.045) 9px 10px)",
+        "--material-detail": "#4DB8A8",
+        "--material-radius": "8px",
+        "--material-border-style": "solid",
+        "--material-detail-style": "solid"
       }
     },
     "light": {
@@ -58,8 +63,19 @@
         "--accent-uranium": "#2F7A3E",
         "--accent-uranium-hover": "#256331",
         "--accent-uranium-active": "#1C4D26",
-        "--accent-isotope": "#3B6E68"
+        "--accent-isotope": "#3B6E68",
+        "--material-texture": "repeating-radial-gradient(circle at 50% 50%, transparent 0 9px, rgba(47, 122, 62, 0.045) 9px 10px)",
+        "--material-detail": "#3B6E68",
+        "--material-radius": "8px",
+        "--material-border-style": "solid",
+        "--material-detail-style": "solid"
       }
     }
+  },
+  "material": {
+    "surface": "Instrument slate",
+    "texture": "Low-contrast concentric phosphor rings",
+    "edge": "Soft rounded corners",
+    "corner": "Rounded"
   }
 }

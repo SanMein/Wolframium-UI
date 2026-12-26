@@ -1,7 +1,7 @@
 {
   "id": "cuprum",
   "index": "05",
-  "name": "Медь",
+  "name": "Cuprum",
   "latinName": "Cuprum",
   "symbol": "Cu",
   "atomicNumber": 29,
@@ -35,7 +35,12 @@
         "--accent-cuprum": "#E48A64",
         "--accent-cuprum-hover": "#EB9A78",
         "--accent-cuprum-active": "#CE754F",
-        "--accent-patina": "#45B5A2"
+        "--accent-patina": "#45B5A2",
+        "--material-texture": "repeating-linear-gradient(45deg, transparent 0 9px, rgba(228, 138, 100, 0.045) 9px 10px), repeating-linear-gradient(-45deg, transparent 0 13px, rgba(69, 181, 162, 0.04) 13px 14px)",
+        "--material-detail": "#45B5A2",
+        "--material-radius": "6px",
+        "--material-border-style": "solid",
+        "--material-detail-style": "dashed"
       }
     },
     "light": {
@@ -58,8 +63,19 @@
         "--accent-cuprum": "#B5542D",
         "--accent-cuprum-hover": "#9C4522",
         "--accent-cuprum-active": "#82371A",
-        "--accent-patina": "#267368"
+        "--accent-patina": "#267368",
+        "--material-texture": "repeating-linear-gradient(45deg, transparent 0 9px, rgba(181, 84, 45, 0.045) 9px 10px), repeating-linear-gradient(-45deg, transparent 0 13px, rgba(38, 115, 104, 0.035) 13px 14px)",
+        "--material-detail": "#267368",
+        "--material-radius": "6px",
+        "--material-border-style": "solid",
+        "--material-detail-style": "dashed"
       }
     }
+  },
+  "material": {
+    "surface": "Brushed copper with patina",
+    "texture": "Cross-brushed grain with subtle patina lines",
+    "edge": "Patinated dashed detail",
+    "corner": "Rounded"
   }
 }

@@ -388,13 +388,20 @@ dialog.modal::backdrop { background: var(--scrim); }
 }
 
 
-/* Материальные слои новых семейств. Текстура всегда остаётся вторичной по отношению к содержимому. */
+/* Материальные слои. Геометрия и текстура задаются токенами выбранного семейства. */
+.panel,
+.panel-raised {
+  background-image: var(--material-texture, none);
+  border-radius: var(--material-radius, var(--radius-card));
+  border-style: var(--material-border-style, solid);
+}
 .material-preview {
   min-height: 84px;
   position: relative;
   overflow: hidden;
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-control);
+  border-radius: var(--material-radius, var(--radius-control));
+  border-style: var(--material-border-style, solid);
   background-color: var(--bg-elevated);
   background-image: var(--material-texture, none);
 }
@@ -402,35 +409,10 @@ dialog.modal::backdrop { background: var(--scrim); }
   content: "";
   position: absolute;
   inset: 8px;
-  border: 1px solid color-mix(in srgb, var(--material-detail, var(--border-strong)) 42%, transparent);
+  border: 1px var(--material-detail-style, solid) color-mix(in srgb, var(--material-detail, var(--border-strong)) 42%, transparent);
   pointer-events: none;
 }
-:root[data-theme-family="titanium"] .panel:not(dialog.modal),
-:root[data-theme-family="titanium"] .wui-card,
-:root[data-theme-family="titanium"] .material-preview {
-  background-image: var(--material-texture);
-}
-:root[data-theme-family="titanium"] .module-card {
-  border-top-color: var(--material-detail);
-}
-:root[data-theme-family="titanium"] .material-preview::after {
-  inset: 8px;
-  border-width: 1px 0 0 1px;
-  border-color: var(--material-detail);
-}
-:root[data-theme-family="graphite"] .panel:not(dialog.modal),
-:root[data-theme-family="graphite"] .wui-card,
-:root[data-theme-family="graphite"] .material-preview {
-  background-image: var(--material-texture);
-}
-:root[data-theme-family="graphite"] .material-preview::after {
-  inset: 9px;
-  border: 1px dashed var(--material-detail);
-  outline: 1px solid color-mix(in srgb, var(--material-detail) 28%, transparent);
-  outline-offset: -4px;
-  opacity: .8;
-}
-:root[data-theme-family="graphite"] .module-card {
-  border-bottom-style: dashed;
-  border-bottom-color: var(--material-detail);
+.module-card {
+  border-top-color: var(--material-detail, var(--border-strong));
+  border-top-style: var(--material-detail-style, solid);
 }

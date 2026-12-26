@@ -1,4 +1,4 @@
-/* Wolframium UI 0.3.4 — интерактивность каталога компонентов. */
+/* Wolframium UI 0.4.1 — component catalogue interactions. */
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 

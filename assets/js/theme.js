@@ -1,18 +1,17 @@
-/* Контроллер профилей Wolframium UI.
-   Подключается обычным скриптом в <head>, чтобы атрибуты data-theme-family и data-theme
-   были заданы до первой отрисовки. Отвечает за выбор профиля, сохранение выбора в localStorage
-   и синхронизацию метаданных PWA (theme-color и манифест текущего профиля). */
+/* Wolframium UI theme controller. Supports shareable URLs and external application integration. */
 (() => {
   'use strict';
 
   const FAMILIES = ['wolframium', 'uranium', 'aurum', 'argentum', 'cuprum', 'titanium', 'graphite'];
   const MODES = ['light', 'dark'];
-  const FAMILY_NAMES = { wolframium: 'Вольфрам', uranium: 'Уран', aurum: 'Золото', argentum: 'Серебро', cuprum: 'Медь', titanium: 'Титан', graphite: 'Графит' };
+  const FAMILY_NAMES = { wolframium: 'Wolframium', uranium: 'Uranium', aurum: 'Aurum', argentum: 'Argentum', cuprum: 'Cuprum', titanium: 'Titanium', graphite: 'Graphite' };
   const MODE_NAMES = { light: 'светлая тема', dark: 'тёмная тема' };
   const KEY_FAMILY = 'theme-family';
   const KEY_MODE = 'theme-mode';
   const DEFAULT = { family: 'wolframium', mode: 'dark' };
   const root = document.documentElement;
+  const scriptUrl = document.currentScript?.src || new URL('assets/js/theme.js', location.href).href;
+  const assetBase = new URL('../../', scriptUrl);
 
   const safeFamily = (value) => (FAMILIES.includes(value) ? value : DEFAULT.family);
   const safeMode = (value) => (MODES.includes(value) ? value : DEFAULT.mode);
@@ -45,6 +44,17 @@
     return `${FAMILY_NAMES[family]} · ${MODE_NAMES[mode]}`;
   }
 
+  function getShareUrl(family = get().family, mode = get().mode, base = location.href) {
+    const url = new URL(base);
+    url.searchParams.set('theme-family', safeFamily(family));
+    url.searchParams.set('theme', safeMode(mode));
+    return url.href;
+  }
+
+  function getStylesheetUrl() {
+    return new URL('dist/wolframium-ui.css', assetBase).href;
+  }
+
   /* Метаданные PWA: цвет интерфейса браузера и манифест выбранного профиля. */
   function syncMeta(family, mode) {
     const meta = document.querySelector('meta[name="theme-color"]');
@@ -53,7 +63,10 @@
       if (value) meta.setAttribute('content', value);
     }
     const manifest = document.getElementById('app-manifest');
-    if (manifest) manifest.setAttribute('href', `theme-${family}-${mode}.webmanifest`);
+    if (manifest?.hasAttribute('data-wolframium-manifest')) {
+      const manifestUrl = new URL(`theme-${family}-${mode}.webmanifest`, assetBase);
+      manifest.setAttribute('href', manifestUrl.origin === location.origin ? `theme-${family}-${mode}.webmanifest` : manifestUrl.href);
+    }
   }
 
   function syncControls(family, mode) {
@@ -94,11 +107,13 @@
     const select = document.getElementById('family-select');
     if (select) {
       for (const id of FAMILIES) {
-        if (select.querySelector(`option[value="${id}"]`)) continue;
-        const option = document.createElement('option');
-        option.value = id;
+        let option = select.querySelector(`option[value="${id}"]`);
+        if (!option) {
+          option = document.createElement('option');
+          option.value = id;
+          select.append(option);
+        }
         option.textContent = FAMILY_NAMES[id];
-        select.append(option);
       }
     }
     const { family, mode } = get();
@@ -113,5 +128,5 @@
     });
   });
 
-  window.WolframiumTheme = { families: FAMILIES, modes: MODES, names: FAMILY_NAMES, get, apply, label };
+  window.WolframiumTheme = Object.freeze({ version: '0.4.1', families: FAMILIES, modes: MODES, names: FAMILY_NAMES, get, apply, label, getShareUrl, getStylesheetUrl });
 })();

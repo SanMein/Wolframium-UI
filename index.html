@@ -10,7 +10,7 @@
   <meta property="og:title" content="Wolframium UI — универсальная дизайн-система">
   <meta property="og:description" content="Семь материальных семейств Wolframium UI для веб-интерфейсов, десктопных программ и прикладных визуальных систем.">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-  <link rel="manifest" id="app-manifest" href="manifest.webmanifest">
+  <link rel="manifest" id="app-manifest" data-wolframium-manifest href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/css/theme.css">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/components.css">
@@ -26,7 +26,7 @@
           <rect class="logo-frame" x="1" y="1" width="22" height="22" rx="4"/>
           <path class="logo-mark" d="M5 7.5L8.5 17L12 10.5L15.5 17L19 7.5"/>
         </svg>
-        <span>Wolframium UI <small class="brand-version">0.4.0</small></span>
+        <span>Wolframium UI <small class="brand-version">0.4.1</small></span>
       </a>
 
       <div class="header-menu" id="header-menu">
@@ -46,13 +46,13 @@
 
       <div class="theme-controls">
         <select class="tool-select" id="family-select" aria-label="Материальное семейство оформления">
-          <option value="wolframium">Вольфрам</option>
-          <option value="uranium">Уран</option>
-          <option value="aurum">Золото</option>
-          <option value="argentum">Серебро</option>
-          <option value="cuprum">Медь</option>
-          <option value="titanium">Титан</option>
-          <option value="graphite">Графит</option>
+          <option value="wolframium">Wolframium</option>
+          <option value="uranium">Uranium</option>
+          <option value="aurum">Aurum</option>
+          <option value="argentum">Argentum</option>
+          <option value="cuprum">Cuprum</option>
+          <option value="titanium">Titanium</option>
+          <option value="graphite">Graphite</option>
         </select>
         <button class="secondary-button" id="mode-toggle" type="button" aria-pressed="true"><span class="btn-long">Тёмная тема</span><span class="btn-short" aria-hidden="true">Тёмная</span></button>
       </div>
@@ -66,7 +66,7 @@
     <section class="hero" id="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="hero-tag mono"><span class="status-dot" aria-hidden="true"></span>Wolframium UI · Версия 0.4.0</p>
+          <p class="hero-tag mono"><span class="status-dot" aria-hidden="true"></span>Wolframium UI · Версия 0.4.1</p>
           <h1 id="hero-title">Универсальная система визуального оформления</h1>
           <p class="hero-lead">Универсальная визуальная система для веб-, десктопных и прикладных продуктов. Семь материальных семейств, четырнадцать цветовых профилей, единая геометрия, типографика, состояния и библиотека компонентов.</p>
           <div class="hero-actions">
@@ -87,7 +87,7 @@
         <aside class="panel specimen" aria-labelledby="specimen-title">
           <div class="specimen-head">
             <h2 class="label" id="specimen-title">Рабочая область</h2>
-            <span class="mono is-secondary" data-profile-label>Вольфрам · тёмная тема</span>
+            <span class="mono is-secondary" data-profile-label>Wolframium · тёмная тема</span>
           </div>
 
           <div class="specimen-controls">
@@ -104,37 +104,37 @@
               </thead>
               <tbody>
               <tr data-row-family="wolframium">
-                <td><button class="row-link" type="button" data-apply-family="wolframium" aria-pressed="false"><span class="mono">W</span> Вольфрам</button></td>
+                <td><button class="row-link" type="button" data-apply-family="wolframium" aria-pressed="false"><span class="mono">W</span> Wolframium</button></td>
                 <td class="is-num tabular">74</td>
                 <td class="is-num tabular">183,84</td>
               </tr>
               <tr data-row-family="uranium">
-                <td><button class="row-link" type="button" data-apply-family="uranium" aria-pressed="false"><span class="mono">U</span> Уран</button></td>
+                <td><button class="row-link" type="button" data-apply-family="uranium" aria-pressed="false"><span class="mono">U</span> Uranium</button></td>
                 <td class="is-num tabular">92</td>
                 <td class="is-num tabular">238,03</td>
               </tr>
               <tr data-row-family="aurum">
-                <td><button class="row-link" type="button" data-apply-family="aurum" aria-pressed="false"><span class="mono">Au</span> Золото</button></td>
+                <td><button class="row-link" type="button" data-apply-family="aurum" aria-pressed="false"><span class="mono">Au</span> Aurum</button></td>
                 <td class="is-num tabular">79</td>
                 <td class="is-num tabular">196,97</td>
               </tr>
               <tr data-row-family="argentum">
-                <td><button class="row-link" type="button" data-apply-family="argentum" aria-pressed="false"><span class="mono">Ag</span> Серебро</button></td>
+                <td><button class="row-link" type="button" data-apply-family="argentum" aria-pressed="false"><span class="mono">Ag</span> Argentum</button></td>
                 <td class="is-num tabular">47</td>
                 <td class="is-num tabular">107,87</td>
               </tr>
               <tr data-row-family="cuprum">
-                <td><button class="row-link" type="button" data-apply-family="cuprum" aria-pressed="false"><span class="mono">Cu</span> Медь</button></td>
+                <td><button class="row-link" type="button" data-apply-family="cuprum" aria-pressed="false"><span class="mono">Cu</span> Cuprum</button></td>
                 <td class="is-num tabular">29</td>
                 <td class="is-num tabular">63,55</td>
               </tr>
               <tr data-row-family="titanium">
-                <td><button class="row-link" type="button" data-apply-family="titanium" aria-pressed="false"><span class="mono">Ti</span> Титан</button></td>
+                <td><button class="row-link" type="button" data-apply-family="titanium" aria-pressed="false"><span class="mono">Ti</span> Titanium</button></td>
                 <td class="is-num tabular">22</td>
                 <td class="is-num tabular">47,867</td>
               </tr>
               <tr data-row-family="graphite">
-                <td><button class="row-link" type="button" data-apply-family="graphite" aria-pressed="false"><span class="mono">C</span> Графит</button></td>
+                <td><button class="row-link" type="button" data-apply-family="graphite" aria-pressed="false"><span class="mono">C</span> Graphite</button></td>
                 <td class="is-num tabular">6</td>
                 <td class="is-num tabular">12,011</td>
               </tr>
@@ -196,13 +196,13 @@
             <div>
               <h3 class="side-title">Быстрый переход к семействам</h3>
               <ul class="dock" aria-label="Переход к карточкам семейств">
-          <li><a class="dock-tile" href="#card-wolframium" data-dock="wolframium"><span class="element-tile tile-32 mono" aria-hidden="true">W</span><span>Вольфрам</span></a></li>
-          <li><a class="dock-tile" href="#card-uranium" data-dock="uranium"><span class="element-tile tile-32 mono" aria-hidden="true">U</span><span>Уран</span></a></li>
-          <li><a class="dock-tile" href="#card-aurum" data-dock="aurum"><span class="element-tile tile-32 mono" aria-hidden="true">Au</span><span>Золото</span></a></li>
-          <li><a class="dock-tile" href="#card-argentum" data-dock="argentum"><span class="element-tile tile-32 mono" aria-hidden="true">Ag</span><span>Серебро</span></a></li>
-          <li><a class="dock-tile" href="#card-cuprum" data-dock="cuprum"><span class="element-tile tile-32 mono" aria-hidden="true">Cu</span><span>Медь</span></a></li>
-          <li><a class="dock-tile" href="#card-titanium" data-dock="titanium"><span class="element-tile tile-32 mono" aria-hidden="true">Ti</span><span>Титан</span></a></li>
-          <li><a class="dock-tile" href="#card-graphite" data-dock="graphite"><span class="element-tile tile-32 mono" aria-hidden="true">C</span><span>Графит</span></a></li>
+          <li><a class="dock-tile" href="#card-wolframium" data-dock="wolframium"><span class="element-tile tile-32 mono" aria-hidden="true">W</span><span>Wolframium</span></a></li>
+          <li><a class="dock-tile" href="#card-uranium" data-dock="uranium"><span class="element-tile tile-32 mono" aria-hidden="true">U</span><span>Uranium</span></a></li>
+          <li><a class="dock-tile" href="#card-aurum" data-dock="aurum"><span class="element-tile tile-32 mono" aria-hidden="true">Au</span><span>Aurum</span></a></li>
+          <li><a class="dock-tile" href="#card-argentum" data-dock="argentum"><span class="element-tile tile-32 mono" aria-hidden="true">Ag</span><span>Argentum</span></a></li>
+          <li><a class="dock-tile" href="#card-cuprum" data-dock="cuprum"><span class="element-tile tile-32 mono" aria-hidden="true">Cu</span><span>Cuprum</span></a></li>
+          <li><a class="dock-tile" href="#card-titanium" data-dock="titanium"><span class="element-tile tile-32 mono" aria-hidden="true">Ti</span><span>Titanium</span></a></li>
+          <li><a class="dock-tile" href="#card-graphite" data-dock="graphite"><span class="element-tile tile-32 mono" aria-hidden="true">C</span><span>Graphite</span></a></li>
               </ul>
             </div>
 
@@ -232,11 +232,11 @@
             <span class="card-index mono">01</span>
           </div>
           <figure class="shot">
-          <img class="shot-dark" src="assets/img/shots/lineup-wolframium-dark.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе «Вольфрам», тёмная тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент оранжевый.">
-          <img class="shot-light" src="assets/img/shots/lineup-wolframium-light.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе «Вольфрам», светлая тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент тёмно-оранжевый.">
+          <img class="shot-dark" src="assets/img/shots/lineup-wolframium-dark.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе Wolframium, тёмная тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент оранжевый.">
+          <img class="shot-light" src="assets/img/shots/lineup-wolframium-light.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе Wolframium, светлая тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент тёмно-оранжевый.">
           </figure>
           <div class="card-body">
-            <h3 id="card-wolframium-title"><span class="element-tile mono" aria-hidden="true">W</span>Вольфрам (Wolframium)</h3>
+            <h3 id="card-wolframium-title"><span class="element-tile mono" aria-hidden="true">W</span>Wolframium</h3>
             <p class="is-secondary">Графитовые непрозрачные поверхности и оранжевый маркер нити накала для плотных аналитических экранов.</p>
           </div>
           <ul class="badge-row" aria-label="Состояние и поставка">
@@ -244,7 +244,7 @@
             <li class="badge">Светлый и тёмный</li>
             <li class="badge">CSS, JSON</li>
           </ul>
-          <button class="secondary-button" type="button" data-open-passport="wolframium">Подробнее о семействе «Вольфрам»</button>
+          <button class="secondary-button" type="button" data-open-passport="wolframium">Подробнее о семействе Wolframium</button>
         </article>
         <article class="panel module-card" id="card-uranium" data-family="uranium" aria-labelledby="card-uranium-title">
           <div class="card-top">
@@ -252,11 +252,11 @@
             <span class="card-index mono">02</span>
           </div>
           <figure class="shot">
-          <img class="shot-dark" src="assets/img/shots/lineup-uranium-dark.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе «Уран», тёмная тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент зелёный.">
-          <img class="shot-light" src="assets/img/shots/lineup-uranium-light.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе «Уран», светлая тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент тёмно-зелёный.">
+          <img class="shot-dark" src="assets/img/shots/lineup-uranium-dark.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе Uranium, тёмная тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент зелёный.">
+          <img class="shot-light" src="assets/img/shots/lineup-uranium-light.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе Uranium, светлая тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент тёмно-зелёный.">
           </figure>
           <div class="card-body">
-            <h3 id="card-uranium-title"><span class="element-tile mono" aria-hidden="true">U</span>Уран (Uranium)</h3>
+            <h3 id="card-uranium-title"><span class="element-tile mono" aria-hidden="true">U</span>Uranium</h3>
             <p class="is-secondary">Сланцевый корпус прибора и зелёная люминофорная индикация со штриховой градуировкой шкал.</p>
             <div class="ticks" aria-hidden="true"></div>
           </div>
@@ -265,7 +265,7 @@
             <li class="badge">Светлый и тёмный</li>
             <li class="badge">CSS, JSON</li>
           </ul>
-          <button class="secondary-button" type="button" data-open-passport="uranium">Подробнее о семействе «Уран»</button>
+          <button class="secondary-button" type="button" data-open-passport="uranium">Подробнее о семействе Uranium</button>
         </article>
         <article class="panel module-card frame-double" id="card-aurum" data-family="aurum" aria-labelledby="card-aurum-title">
           <div class="card-top">
@@ -273,11 +273,11 @@
             <span class="card-index mono">03</span>
           </div>
           <figure class="shot">
-          <img class="shot-dark" src="assets/img/shots/lineup-aurum-dark.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе «Золото», тёмная тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент золотой.">
-          <img class="shot-light" src="assets/img/shots/lineup-aurum-light.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе «Золото», светлая тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент тёмно-золотой.">
+          <img class="shot-dark" src="assets/img/shots/lineup-aurum-dark.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе Aurum, тёмная тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент золотой.">
+          <img class="shot-light" src="assets/img/shots/lineup-aurum-light.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе Aurum, светлая тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент тёмно-золотой.">
           </figure>
           <div class="card-body">
-            <h3 id="card-aurum-title"><span class="element-tile mono" aria-hidden="true">Au</span>Золото (Aurum)</h3>
+            <h3 id="card-aurum-title"><span class="element-tile mono" aria-hidden="true">Au</span>Aurum</h3>
             <p class="is-secondary">Золотой акцент на матовом обсидиане и техническом фарфоре, двойные рамки и гексагональные маркеры.</p>
           </div>
           <ul class="badge-row" aria-label="Состояние и поставка">
@@ -285,7 +285,7 @@
             <li class="badge">Светлый и тёмный</li>
             <li class="badge">CSS, JSON</li>
           </ul>
-          <button class="secondary-button" type="button" data-open-passport="aurum">Подробнее о семействе «Золото»</button>
+          <button class="secondary-button" type="button" data-open-passport="aurum">Подробнее о семействе Aurum</button>
         </article>
         <article class="panel module-card" id="card-argentum" data-family="argentum" aria-labelledby="card-argentum-title">
           <div class="card-top">
@@ -293,11 +293,11 @@
             <span class="card-index mono">04</span>
           </div>
           <figure class="shot">
-          <img class="shot-dark" src="assets/img/shots/lineup-argentum-dark.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе «Серебро», тёмная тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент светло-серый.">
-          <img class="shot-light" src="assets/img/shots/lineup-argentum-light.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе «Серебро», светлая тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент графитовый.">
+          <img class="shot-dark" src="assets/img/shots/lineup-argentum-dark.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе Argentum, тёмная тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент светло-серый.">
+          <img class="shot-light" src="assets/img/shots/lineup-argentum-light.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе Argentum, светлая тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент графитовый.">
           </figure>
           <div class="card-body">
-            <h3 id="card-argentum-title"><span class="element-tile mono" aria-hidden="true">Ag</span>Серебро (Argentum)</h3>
+            <h3 id="card-argentum-title"><span class="element-tile mono" aria-hidden="true">Ag</span>Argentum</h3>
             <p class="is-secondary">Сатиновое серебро с монохромными первичными действиями и выраженным бликом кромки.</p>
           </div>
           <ul class="badge-row" aria-label="Состояние и поставка">
@@ -305,7 +305,7 @@
             <li class="badge">Светлый и тёмный</li>
             <li class="badge">CSS, JSON</li>
           </ul>
-          <button class="secondary-button" type="button" data-open-passport="argentum">Подробнее о семействе «Серебро»</button>
+          <button class="secondary-button" type="button" data-open-passport="argentum">Подробнее о семействе Argentum</button>
         </article>
         <article class="panel module-card chamfer-md" id="card-cuprum" data-family="cuprum" aria-labelledby="card-cuprum-title">
           <div class="card-top">
@@ -313,11 +313,11 @@
             <span class="card-index mono">05</span>
           </div>
           <figure class="shot">
-          <img class="shot-dark" src="assets/img/shots/lineup-cuprum-dark.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе «Медь», тёмная тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент медный.">
-          <img class="shot-light" src="assets/img/shots/lineup-cuprum-light.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе «Медь», светлая тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент тёмно-медный.">
+          <img class="shot-dark" src="assets/img/shots/lineup-cuprum-dark.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе Cuprum, тёмная тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент медный.">
+          <img class="shot-light" src="assets/img/shots/lineup-cuprum-light.webp" width="960" height="600" loading="lazy" decoding="async" alt="Elenetaria в семействе Cuprum, светлая тема: слева боковая панель разделов, сверху поиск и выбор темы, в центре фильтры и верхние периоды периодической системы; главный акцент тёмно-медный.">
           </figure>
           <div class="card-body">
-            <h3 id="card-cuprum-title"><span class="element-tile mono" aria-hidden="true">Cu</span>Медь (Cuprum)</h3>
+            <h3 id="card-cuprum-title"><span class="element-tile mono" aria-hidden="true">Cu</span>Cuprum</h3>
             <p class="is-secondary">Медные дорожки на текстолите и оксидная патина, фаски 45° и контактные узлы для схем и графов.</p>
           </div>
           <ul class="badge-row" aria-label="Состояние и поставка">
@@ -325,7 +325,7 @@
             <li class="badge">Светлый и тёмный</li>
             <li class="badge">CSS, JSON</li>
           </ul>
-          <button class="secondary-button" type="button" data-open-passport="cuprum">Подробнее о семействе «Медь»</button>
+          <button class="secondary-button" type="button" data-open-passport="cuprum">Подробнее о семействе Cuprum</button>
         </article>
         <article class="panel module-card material-card titanium-card" id="card-titanium" data-family="titanium" aria-labelledby="card-titanium-title">
           <div class="card-top">
@@ -334,13 +334,13 @@
           </div>
           <div class="material-preview titanium-preview" role="img" aria-label="Образец титана с направленной шлифовкой и обработанной кромкой"></div>
           <div class="card-body">
-            <h3 id="card-titanium-title"><span class="element-tile mono" aria-hidden="true">Ti</span>Титан (Titanium)</h3>
+            <h3 id="card-titanium-title"><span class="element-tile mono" aria-hidden="true">Ti</span>Titanium</h3>
             <p class="is-secondary">Холодная сине-стальная палитра, направленная шлифовка и короткие фрезерованные фаски для инженерных и САПР-интерфейсов.</p>
           </div>
           <ul class="badge-row" aria-label="Состояние и поставка">
             <li class="badge is-success">Стабильная версия</li><li class="badge">Светлый и тёмный</li><li class="badge">CSS, JSON</li>
           </ul>
-          <button class="secondary-button" type="button" data-open-passport="titanium">Подробнее о семействе «Титан»</button>
+          <button class="secondary-button" type="button" data-open-passport="titanium">Подробнее о семействе Titanium</button>
         </article>
         <article class="panel module-card material-card graphite-card" id="card-graphite" data-family="graphite" aria-labelledby="card-graphite-title">
           <div class="card-top">
@@ -349,13 +349,13 @@
           </div>
           <div class="material-preview graphite-preview" role="img" aria-label="Образец чертёжной бумаги с тонкой координатной сеткой"></div>
           <div class="card-body">
-            <h3 id="card-graphite-title"><span class="element-tile mono" aria-hidden="true">C</span>Графит (Graphite)</h3>
+            <h3 id="card-graphite-title"><span class="element-tile mono" aria-hidden="true">C</span>Graphite</h3>
             <p class="is-secondary">Техническая бумага, низкоконтрастная координатная сетка и регистрационные метки для документации, таблиц и текстовых рабочих областей.</p>
           </div>
           <ul class="badge-row" aria-label="Состояние и поставка">
             <li class="badge is-success">Стабильная версия</li><li class="badge">Светлый и тёмный</li><li class="badge">CSS, JSON</li>
           </ul>
-          <button class="secondary-button" type="button" data-open-passport="graphite">Подробнее о семействе «Графит»</button>
+          <button class="secondary-button" type="button" data-open-passport="graphite">Подробнее о семействе Graphite</button>
         </article>
           <article class="panel module-card planned-card" id="card-planned" aria-labelledby="card-planned-title">
             <div class="card-top">
@@ -401,7 +401,7 @@
             <tbody>
               <tr>
                 <td class="mono tabular">01</td>
-                <th scope="row">Вольфрам <span class="is-secondary">(Wolframium)</span></th>
+                <th scope="row">Wolframium</th>
                 <td><span class="badge is-success">Стабильная версия</span></td>
                 <td>Светлая, тёмная</td>
                 <td class="is-num tabular">8px</td>
@@ -409,7 +409,7 @@
               </tr>
               <tr>
                 <td class="mono tabular">02</td>
-                <th scope="row">Уран <span class="is-secondary">(Uranium)</span></th>
+                <th scope="row">Uranium</th>
                 <td><span class="badge is-success">Стабильная версия</span></td>
                 <td>Светлая, тёмная</td>
                 <td class="is-num tabular">6px</td>
@@ -417,7 +417,7 @@
               </tr>
               <tr>
                 <td class="mono tabular">03</td>
-                <th scope="row">Золото <span class="is-secondary">(Aurum)</span></th>
+                <th scope="row">Aurum</th>
                 <td><span class="badge is-success">Стабильная версия</span></td>
                 <td>Светлая, тёмная</td>
                 <td class="is-num tabular">6px</td>
@@ -425,7 +425,7 @@
               </tr>
               <tr>
                 <td class="mono tabular">04</td>
-                <th scope="row">Серебро <span class="is-secondary">(Argentum)</span></th>
+                <th scope="row">Argentum</th>
                 <td><span class="badge is-success">Стабильная версия</span></td>
                 <td>Светлая, тёмная</td>
                 <td class="is-num tabular">6px</td>
@@ -433,19 +433,19 @@
               </tr>
               <tr>
                 <td class="mono tabular">05</td>
-                <th scope="row">Медь <span class="is-secondary">(Cuprum)</span></th>
+                <th scope="row">Cuprum</th>
                 <td><span class="badge is-success">Стабильная версия</span></td>
                 <td>Светлая, тёмная</td>
                 <td class="is-num tabular">6px</td>
                 <td class="is-num" data-family="cuprum" data-mode="light" data-metric="textPrimary">16,19</td><td class="is-num" data-family="cuprum" data-mode="dark" data-metric="textPrimary">15,29</td><td class="is-num" data-family="cuprum" data-mode="light" data-metric="onAccent">7,95</td><td class="is-num" data-family="cuprum" data-mode="dark" data-metric="onAccent">7,84</td>
               </tr>
               <tr>
-                <td class="mono tabular">06</td><th scope="row">Титан <span class="is-secondary">(Titanium)</span></th>
+                <td class="mono tabular">06</td><th scope="row">Titanium</th>
                 <td><span class="badge is-success">Стабильная версия</span></td><td>Светлая, тёмная</td><td class="is-num tabular">6px</td>
                 <td class="is-num" data-family="titanium" data-mode="light" data-metric="textPrimary">15,65</td><td class="is-num" data-family="titanium" data-mode="dark" data-metric="textPrimary">13,95</td><td class="is-num" data-family="titanium" data-mode="light" data-metric="onAccent">10,70</td><td class="is-num" data-family="titanium" data-mode="dark" data-metric="onAccent">8,50</td>
               </tr>
               <tr>
-                <td class="mono tabular">07</td><th scope="row">Графит <span class="is-secondary">(Graphite)</span></th>
+                <td class="mono tabular">07</td><th scope="row">Graphite</th>
                 <td><span class="badge is-success">Стабильная версия</span></td><td>Светлая, тёмная</td><td class="is-num tabular">6px</td>
                 <td class="is-num" data-family="graphite" data-mode="light" data-metric="textPrimary">14,62</td><td class="is-num" data-family="graphite" data-mode="dark" data-metric="textPrimary">13,98</td><td class="is-num" data-family="graphite" data-mode="light" data-metric="onAccent">10,24</td><td class="is-num" data-family="graphite" data-mode="dark" data-metric="onAccent">10,32</td>
               </tr>
@@ -743,7 +743,7 @@
           <div class="community-copy">
             <p class="section-index mono"><span>Участие</span><span class="is-secondary">Тестирование · Замечания · Новые семейства</span></p>
             <h2 class="section-title" id="community-title">Присоединяйтесь к разработке</h2>
-            <p class="section-desc">Проекту нужны тестировщики профилей, авторы замечаний по контрасту и доступности, а также те, кто предложит новые семейства. Версия 0.4.0 закрывает компонентный контракт и два новых семейства. Следующий этап — инструменты проектирования и композиционные шаблоны 0.5.</p>
+            <p class="section-desc">Проекту нужны тестировщики профилей, авторы замечаний по контрасту и доступности, а также те, кто предложит новые семейства. Версия 0.4.1 добавляет индивидуальные материальные текстуры всем семействам и готовый слой для внешнего подключения. Следующий этап — инструменты проектирования и композиционные шаблоны 0.5.</p>
             <div class="community-actions">
               <a class="primary-button" href="https://github.com/SanMein/Wolframium-UI/issues" rel="noopener">Открыть обсуждения</a>
               <a class="secondary-button" href="https://github.com/SanMein/Wolframium-UI/blob/main/docs/ROADMAP.md" rel="noopener">Дорожная карта</a>
@@ -803,13 +803,13 @@
       <nav class="footer-col" aria-labelledby="f-modules">
         <h3 id="f-modules">Модули</h3>
         <ul>
-          <li><a href="#card-wolframium">Вольфрам (W)</a></li>
-          <li><a href="#card-uranium">Уран (U)</a></li>
-          <li><a href="#card-aurum">Золото (Au)</a></li>
-          <li><a href="#card-argentum">Серебро (Ag)</a></li>
-          <li><a href="#card-cuprum">Медь (Cu)</a></li>
-          <li><a href="#card-titanium">Титан (Ti)</a></li>
-          <li><a href="#card-graphite">Графит (C)</a></li>
+          <li><a href="#card-wolframium">Wolframium</a></li>
+          <li><a href="#card-uranium">Uranium</a></li>
+          <li><a href="#card-aurum">Aurum</a></li>
+          <li><a href="#card-argentum">Argentum</a></li>
+          <li><a href="#card-cuprum">Cuprum</a></li>
+          <li><a href="#card-titanium">Titanium</a></li>
+          <li><a href="#card-graphite">Graphite</a></li>
         </ul>
       </nav>
       <nav class="footer-col" aria-labelledby="f-resources">
@@ -837,7 +837,7 @@
     </div>
     <div class="container">
       <div class="footer-bottom">
-        <span>© 2026 Wolframium UI · Версия 0.4.0</span>
+        <span>© 2026 Wolframium UI · Версия 0.4.1</span>
         <span>Свободное ПО с открытым исходным кодом (MIT)</span>
       </div>
     </div>
@@ -907,7 +907,7 @@
       <button class="secondary-button is-sm" id="quickstart-close" type="button">Закрыть</button>
     </div>
     <div class="modal-body">
-      <p>Подключите <code>theme.css</code> первым и задайте оба атрибута на теге <code>html</code>. Без атрибутов применяется профиль «Вольфрам», тёмная тема.</p>
+      <p>Подключите <code>theme.css</code> первым и задайте оба атрибута на теге <code>html</code>. Без атрибутов применяется профиль Wolframium, тёмная тема.</p>
       <pre class="code-block" id="quickstart-code" tabindex="0">&lt;!doctype html&gt;
 &lt;html lang="ru" data-theme-family="wolframium" data-theme="dark"&gt;
 &lt;head&gt;

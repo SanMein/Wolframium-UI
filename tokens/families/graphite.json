@@ -1,7 +1,7 @@
 {
   "id": "graphite",
   "index": "07",
-  "name": "Графит",
+  "name": "Graphite",
   "latinName": "Graphite",
   "symbol": "C",
   "atomicNumber": 6,
@@ -37,7 +37,10 @@
         "--accent-graphite-active": "#BBAA75",
         "--accent-mineral": "#9DAA9A",
         "--material-texture": "repeating-linear-gradient(0deg, transparent 0 13px, rgba(205, 195, 161, 0.045) 13px 14px), repeating-linear-gradient(90deg, transparent 0 13px, rgba(205, 195, 161, 0.045) 13px 14px)",
-        "--material-detail": "#9DAA9A"
+        "--material-detail": "#9DAA9A",
+        "--material-radius": "2px",
+        "--material-border-style": "dashed",
+        "--material-detail-style": "dashed"
       }
     },
     "light": {
@@ -62,8 +65,17 @@
         "--accent-graphite-active": "#413820",
         "--accent-mineral": "#65766C",
         "--material-texture": "repeating-linear-gradient(0deg, transparent 0 13px, rgba(80, 73, 55, 0.055) 13px 14px), repeating-linear-gradient(90deg, transparent 0 13px, rgba(80, 73, 55, 0.055) 13px 14px)",
-        "--material-detail": "#65766C"
+        "--material-detail": "#65766C",
+        "--material-radius": "2px",
+        "--material-border-style": "dashed",
+        "--material-detail-style": "dashed"
       }
     }
+  },
+  "material": {
+    "surface": "Technical graphite paper",
+    "texture": "Drafting grid with registration marks",
+    "edge": "Dashed drafting boundary",
+    "corner": "Registration-cut"
   }
 }

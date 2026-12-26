@@ -1,7 +1,7 @@
 {
   "id": "wolframium",
   "index": "01",
-  "name": "Вольфрам",
+  "name": "Wolframium",
   "latinName": "Wolframium",
   "symbol": "W",
   "atomicNumber": 74,
@@ -35,7 +35,12 @@
         "--accent-wolframium": "#F08A3C",
         "--accent-wolframium-hover": "#F59B56",
         "--accent-wolframium-active": "#DC7628",
-        "--accent-alloy": "#6EA0CC"
+        "--accent-alloy": "#6EA0CC",
+        "--material-texture": "repeating-linear-gradient(0deg, transparent 0 7px, rgba(240, 138, 60, 0.045) 7px 8px), repeating-linear-gradient(90deg, transparent 0 7px, rgba(110, 160, 204, 0.035) 7px 8px)",
+        "--material-detail": "#6EA0CC",
+        "--material-radius": "0px",
+        "--material-border-style": "solid",
+        "--material-detail-style": "solid"
       }
     },
     "light": {
@@ -58,8 +63,19 @@
         "--accent-wolframium": "#C85A17",
         "--accent-wolframium-hover": "#B04D12",
         "--accent-wolframium-active": "#99410E",
-        "--accent-alloy": "#3B668C"
+        "--accent-alloy": "#3B668C",
+        "--material-texture": "repeating-linear-gradient(0deg, transparent 0 7px, rgba(160, 83, 31, 0.045) 7px 8px), repeating-linear-gradient(90deg, transparent 0 7px, rgba(59, 102, 140, 0.035) 7px 8px)",
+        "--material-detail": "#3B668C",
+        "--material-radius": "0px",
+        "--material-border-style": "solid",
+        "--material-detail-style": "solid"
       }
     }
+  },
+  "material": {
+    "surface": "Matte tungsten alloy",
+    "texture": "Fine orthogonal filament grid",
+    "edge": "Unsmoothed machined corners",
+    "corner": "Square"
   }
 }
