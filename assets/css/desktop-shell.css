@@ -1,0 +1,453 @@
+/* Wolframium UI 0.3.3 — Windows + Wolframium.
+   Оболочка главной страницы. Палитры и базовые CSS-токены остаются в theme.css. */
+
+body.desktop-shell {
+  min-height: 100vh;
+  color: var(--text-primary);
+  background: radial-gradient(900px 520px at 8% -10%, color-mix(in srgb, var(--accent-primary) 9%, transparent), transparent 72%), var(--bg-canvas);
+  isolation: isolate;
+}
+body.desktop-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .2;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--border-subtle) 34%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border-subtle) 34%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse at 50% 18%, #000 0%, transparent 76%);
+}
+body.desktop-shell a { text-underline-offset: 3px; }
+body.desktop-shell a:focus-visible,
+body.desktop-shell button:focus-visible,
+body.desktop-shell select:focus-visible,
+body.desktop-shell input:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+
+/* Системная верхняя панель */
+body.desktop-shell .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: 0 5px 22px color-mix(in srgb, var(--text-primary) 5%, transparent);
+  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+}
+body.desktop-shell .site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  opacity: .9;
+  background: linear-gradient(90deg, var(--accent-secondary), var(--accent-primary) 48%, transparent);
+}
+body.desktop-shell .header-inner {
+  width: min(100%, 1680px);
+  max-width: none;
+  min-height: 58px;
+  padding: 8px 26px;
+  gap: 18px;
+}
+body.desktop-shell .brand-mark {
+  flex: 0 0 auto;
+  gap: 10px;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -.02em;
+}
+body.desktop-shell .brand-mark .logo {
+  width: 30px;
+  height: 30px;
+  padding: 3px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+}
+body.desktop-shell .logo-frame { stroke: var(--border-strong); }
+body.desktop-shell .logo-mark { stroke: var(--accent-primary); }
+body.desktop-shell .brand-version {
+  margin-left: 5px;
+  color: var(--text-secondary);
+  font-family: var(--font-data);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0;
+  vertical-align: 1px;
+}
+body.desktop-shell .header-menu {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+}
+body.desktop-shell .main-nav {
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 3px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+body.desktop-shell .main-nav::-webkit-scrollbar { display: none; }
+body.desktop-shell .nav-link {
+  position: relative;
+  height: 34px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 7px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+body.desktop-shell .nav-link:hover { background: var(--bg-hover); color: var(--text-primary); }
+body.desktop-shell .nav-link[aria-current="true"] {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+}
+body.desktop-shell .nav-link[aria-current="true"]::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent-primary);
+}
+body.desktop-shell .header-actions { display: none; }
+body.desktop-shell .theme-controls { order: 2; flex: 0 0 auto; gap: 6px; }
+body.desktop-shell .theme-controls .tool-select { min-width: 122px; max-width: 156px; }
+body.desktop-shell .theme-controls .secondary-button { min-width: 94px; }
+body.desktop-shell .window-controls {
+  order: 5;
+  flex: 0 0 94px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  padding-right: 3px;
+  margin-left: 1px;
+}
+body.desktop-shell .window-control {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  opacity: .72;
+}
+body.desktop-shell .window-control.minimize {
+  width: 11px;
+  height: 1px;
+  border: 0;
+  border-radius: 0;
+  background: var(--text-secondary);
+}
+body.desktop-shell .window-control.maximize { background: transparent; }
+body.desktop-shell .window-control.close {
+  width: 9px;
+  height: 9px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--status-danger);
+  opacity: .9;
+}
+
+/* Рабочая область и живая демонстрация */
+body.desktop-shell main { width: min(100%, 1600px); margin: 0 auto; }
+body.desktop-shell .container { max-width: 1480px; padding-left: 28px; padding-right: 28px; }
+body.desktop-shell .hero { padding: 34px 0 42px; }
+body.desktop-shell .hero-grid {
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  align-items: stretch;
+  gap: 24px;
+}
+body.desktop-shell .hero-copy { justify-content: center; gap: 17px; padding: 12px 8px 12px 0; }
+body.desktop-shell .hero-tag {
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+  font-size: 11px;
+  letter-spacing: .02em;
+}
+body.desktop-shell .hero-copy h1 {
+  max-width: 16ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.2vw, 46px);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+body.desktop-shell .hero-lead { max-width: 58ch; color: var(--text-secondary); font-size: 15px; line-height: 1.65; }
+body.desktop-shell .hero-actions { gap: 8px; }
+body.desktop-shell .hero-alt { font-size: 12px; }
+body.desktop-shell .proof-strip {
+  max-width: 62ch;
+  padding-top: 13px;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 11px;
+  line-height: 1.6;
+}
+body.desktop-shell .badge-row { gap: 6px; }
+body.desktop-shell .specimen {
+  position: relative;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--specular-top), transparent 34%), var(--bg-surface);
+  box-shadow: 0 16px 42px color-mix(in srgb, var(--text-primary) 10%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-primary) 3%, transparent);
+}
+body.desktop-shell .specimen::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent-primary), transparent 75%);
+  opacity: .75;
+}
+body.desktop-shell .specimen-head {
+  min-height: 28px;
+  align-items: center;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+body.desktop-shell .specimen-head h2 {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 650;
+}
+body.desktop-shell [data-profile-label] {
+  padding: 4px 7px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+  background: var(--bg-elevated);
+  font-size: 10px;
+}
+body.desktop-shell .specimen-controls { align-items: center; }
+body.desktop-shell .specimen-controls .tool-input { flex-basis: 180px; }
+body.desktop-shell .specimen-table th { font-size: 10px; }
+body.desktop-shell .specimen-table td { height: 36px; }
+body.desktop-shell .row-link { padding-left: 10px; }
+body.desktop-shell .particles { gap: 7px; }
+body.desktop-shell .particles > div {
+  padding: 9px 10px;
+  border-radius: 7px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+body.desktop-shell .particles dd { font-size: 17px; }
+body.desktop-shell .proportion { padding-top: 2px; }
+body.desktop-shell .proportion-bar { height: 9px; border-radius: 3px; }
+body.desktop-shell .proportion-legend { font-size: 10px; }
+
+/* Разделы, панели и элементы управления */
+body.desktop-shell .section { padding: 34px 0 46px; border-top-color: var(--border-subtle); }
+body.desktop-shell .section-header {
+  position: relative;
+  gap: 7px;
+  margin-bottom: 20px;
+  padding: 0 0 14px 14px;
+  border-bottom-color: var(--border-subtle);
+}
+body.desktop-shell .section-header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1px;
+  bottom: 15px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--accent-primary);
+}
+body.desktop-shell .section-index { color: var(--accent-primary); font-family: var(--font-data); font-size: 10px; letter-spacing: .07em; }
+body.desktop-shell .section-title {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+body.desktop-shell .section-desc { max-width: 86ch; color: var(--text-secondary); font-size: 13px; line-height: 1.65; }
+body.desktop-shell .panel,
+body.desktop-shell .panel-raised,
+body.desktop-shell .principle,
+body.desktop-shell .module-card {
+  border-radius: 10px;
+  border-color: var(--border-subtle);
+  background-color: var(--bg-surface);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 3%, transparent);
+}
+body.desktop-shell .module-card {
+  gap: 13px;
+  padding: 14px;
+  transition: border-color var(--duration-normal) var(--ease-mechanical), transform var(--duration-normal) var(--ease-mechanical), box-shadow var(--duration-normal) var(--ease-mechanical);
+}
+body.desktop-shell .module-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--text-primary) 8%, transparent);
+}
+body.desktop-shell .module-card.is-highlighted {
+  border-color: var(--accent-primary);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-primary) 18%, transparent);
+}
+body.desktop-shell .shot { border-radius: 7px; border-color: var(--border-strong); background: var(--bg-elevated); }
+body.desktop-shell .card-index { color: var(--text-secondary); font-family: var(--font-data); font-size: 17px; }
+body.desktop-shell .card-category { color: var(--accent-primary); letter-spacing: .06em; }
+body.desktop-shell .element-tile { border-radius: 5px; background: var(--bg-elevated); border-color: var(--border-strong); }
+body.desktop-shell .dock-tile {
+  min-height: 82px;
+  border-radius: 8px;
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+  box-shadow: none;
+}
+body.desktop-shell .dock-tile:hover,
+body.desktop-shell .dock-tile[aria-current="true"] { background: var(--bg-elevated); border-color: var(--accent-primary); }
+body.desktop-shell .callout,
+body.desktop-shell .companion,
+body.desktop-shell .community {
+  border-radius: 10px;
+  background: var(--bg-surface);
+  border-color: var(--border-strong);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 3%, transparent);
+}
+body.desktop-shell .companion,
+body.desktop-shell .community { padding: 22px; }
+body.desktop-shell .roadmap-stage { border-radius: 8px; }
+body.desktop-shell .table-wrap { border-radius: 8px; border-color: var(--border-subtle); }
+body.desktop-shell .data-table th { background: var(--bg-elevated); color: var(--text-secondary); letter-spacing: .035em; }
+body.desktop-shell .data-table td { border-bottom-color: var(--border-subtle); }
+body.desktop-shell .data-table tbody tr:hover { background: var(--bg-hover); }
+body.desktop-shell .primary-button,
+body.desktop-shell .secondary-button,
+body.desktop-shell .tool-input,
+body.desktop-shell .tool-select { min-height: 34px; border-radius: 6px; font-family: var(--font-ui); }
+body.desktop-shell .primary-button { box-shadow: 0 1px 0 color-mix(in srgb, var(--text-primary) 10%, transparent); }
+body.desktop-shell .secondary-button { border-color: var(--border-strong); background: var(--bg-elevated); }
+body.desktop-shell .secondary-button:hover { background: var(--bg-hover); }
+body.desktop-shell .badge { min-height: 21px; border-radius: 5px; font-weight: 600; }
+body.desktop-shell .tabs { border-bottom-color: var(--border-subtle); }
+body.desktop-shell .tab { min-height: 34px; border-radius: 6px 6px 0 0; }
+body.desktop-shell .tab[aria-selected="true"] { background: var(--bg-elevated); border-bottom-color: var(--accent-primary); }
+
+body.desktop-shell .site-footer {
+  margin-top: 8px;
+  background: color-mix(in srgb, var(--bg-surface) 94%, transparent);
+  border-top-color: var(--border-subtle);
+}
+body.desktop-shell .footer-grid { max-width: 1480px; padding-top: 28px; padding-bottom: 26px; }
+body.desktop-shell .footer-bottom {
+  min-height: 42px;
+  align-items: center;
+  border-top-color: var(--border-subtle);
+  font-family: var(--font-data);
+  font-size: 10px;
+}
+body.desktop-shell dialog.modal {
+  border-radius: 12px;
+  border-color: var(--border-strong);
+  box-shadow: 0 24px 80px color-mix(in srgb, #000 35%, transparent);
+}
+body.desktop-shell dialog.modal::backdrop {
+  background: color-mix(in srgb, var(--bg-canvas) 52%, #000 48%);
+  backdrop-filter: blur(5px);
+}
+body.desktop-shell .modal-head,
+body.desktop-shell .modal-foot { background: var(--bg-surface); }
+body.desktop-shell .toast {
+  right: 22px;
+  bottom: 22px;
+  border-radius: 8px;
+  background: var(--bg-surface);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--text-primary) 15%, transparent);
+}
+
+/* Адаптивная компоновка */
+@media (max-width: 1240px) {
+  body.desktop-shell .header-inner { gap: 12px; padding-left: 20px; padding-right: 20px; }
+  body.desktop-shell .window-controls { flex-basis: 70px; }
+  body.desktop-shell .nav-link { padding-left: 8px; padding-right: 8px; }
+  body.desktop-shell .container { padding-left: 22px; padding-right: 22px; }
+}
+@media (max-width: 1050px) {
+  body.desktop-shell .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  body.desktop-shell .hero-copy { padding: 10px 0 0; }
+  body.desktop-shell .hero-copy h1 { max-width: 24ch; }
+  body.desktop-shell .specimen { max-width: none; }
+}
+@media (max-width: 900px) {
+  body.desktop-shell .header-inner { min-height: 54px; }
+  body.desktop-shell .header-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px 20px 18px;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-strong);
+    box-shadow: 0 14px 30px color-mix(in srgb, var(--text-primary) 12%, transparent);
+  }
+  body.desktop-shell .header-menu.is-open { display: flex; }
+  body.desktop-shell .main-nav { flex-direction: column; align-items: stretch; gap: 4px; }
+  body.desktop-shell .nav-link { justify-content: flex-start; }
+  body.desktop-shell .nav-link[aria-current="true"]::after { left: 8px; right: auto; top: 8px; bottom: 8px; width: 2px; height: auto; }
+  body.desktop-shell .theme-controls { margin-left: auto; }
+  body.desktop-shell .window-controls { display: none; }
+}
+@media (max-width: 640px) {
+  body.desktop-shell .header-inner { padding-left: 14px; padding-right: 14px; gap: 8px; }
+  body.desktop-shell .header-inner .brand-mark span { display: inline; }
+  body.desktop-shell .brand-mark { gap: 7px; font-size: 12px; }
+  body.desktop-shell .brand-mark .logo { width: 27px; height: 27px; }
+  body.desktop-shell .brand-version { display: none; }
+  body.desktop-shell .container { padding-left: 15px; padding-right: 15px; }
+  body.desktop-shell .hero { padding-top: 24px; }
+  body.desktop-shell .hero-copy h1 { font-size: clamp(29px, 9vw, 38px); }
+  body.desktop-shell .hero-lead { font-size: 14px; }
+  body.desktop-shell .specimen { padding: 13px; }
+  body.desktop-shell .specimen-controls .tool-input { flex-basis: 100%; }
+  body.desktop-shell .particles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body.desktop-shell .section { padding-top: 28px; padding-bottom: 34px; }
+  body.desktop-shell .section-title { font-size: 20px; }
+  body.desktop-shell .companion,
+  body.desktop-shell .community { padding: 15px; }
+  body.desktop-shell .footer-grid { padding-top: 24px; padding-bottom: 22px; }
+}
+@media (max-width: 420px) {
+  body.desktop-shell .brand-mark span { max-width: 112px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body.desktop-shell .theme-controls .tool-select { min-width: 96px; max-width: 108px; }
+  body.desktop-shell .theme-controls .secondary-button { min-width: 68px; padding-left: 8px; padding-right: 8px; }
+  body.desktop-shell .particles { gap: 4px; }
+  body.desktop-shell .particles > div { padding: 8px 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.desktop-shell *,
+  body.desktop-shell *::before,
+  body.desktop-shell *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
