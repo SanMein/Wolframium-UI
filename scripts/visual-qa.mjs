@@ -153,6 +153,9 @@ const PAGE_CHECKS = `(() => {
     mode: root.getAttribute('data-theme'),
     themeColor: document.querySelector('meta[name="theme-color"]')?.content.toLowerCase(),
     surface: cs.getPropertyValue('--bg-surface').trim().toLowerCase(),
+    materialTexture: cs.getPropertyValue('--material-texture').trim(),
+    materialRadius: cs.getPropertyValue('--material-radius').trim(),
+    materialBorderStyle: cs.getPropertyValue('--material-border-style').trim(),
     manifest: document.getElementById('app-manifest')?.getAttribute('href'),
     scrollWidth: root.scrollWidth,
     innerWidth: innerWidth,
@@ -231,10 +234,12 @@ async function main() {
       if (r.scrollWidth > r.innerWidth) failures.push(`${label}: горизонтальная прокрутка (${r.scrollWidth} > ${r.innerWidth})`);
       if (r.themeColor !== r.surface) failures.push(`${label}: theme-color ${r.themeColor} не совпадает с --bg-surface ${r.surface}`);
       if (r.manifest !== `theme-${family}-${mode}.webmanifest`) failures.push(`${label}: манифест ${r.manifest}`);
-      if (family === 'titanium' || family === 'graphite') {
-        const texture = await evaluate(`getComputedStyle(document.querySelector('#card-${family} .material-preview')).backgroundImage`);
-        if (!texture.includes('repeating-linear-gradient')) failures.push(`${label}: текстура материала не применена к образцу`);
-      }
+      if (!r.materialTexture.includes('gradient')) failures.push(`${label}: материальная текстура не задана`);
+      const materialRadius = Number.parseFloat(r.materialRadius);
+      if (!Number.isFinite(materialRadius) || materialRadius < 0 || materialRadius > 8) failures.push(`${label}: некорректный радиус материального слоя ${r.materialRadius}`);
+      if (!['solid', 'double', 'dashed', 'dotted'].includes(r.materialBorderStyle)) failures.push(`${label}: некорректный стиль материальной кромки ${r.materialBorderStyle}`);
+      const cardTexture = await evaluate(`getComputedStyle(document.querySelector('#card-${family}')).backgroundImage`);
+      if (!cardTexture || cardTexture === 'none') failures.push(`${label}: текстура не применяется к карточке семейства`);
       if (r.brokenImages.length) failures.push(`${label}: не загружены изображения: ${r.brokenImages.join(', ')}`);
       if (issues.length) failures.push(`${label}: ${[...new Set(issues)].join('; ')}`);
 
