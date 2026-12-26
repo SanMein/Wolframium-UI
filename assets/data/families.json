@@ -1,11 +1,11 @@
 {
-  "version": "0.4.0",
+  "version": "0.4.1",
   "exceptions": [],
   "families": [
     {
       "id": "wolframium",
       "index": "01",
-      "name": "Вольфрам",
+      "name": "Wolframium",
       "latinName": "Wolframium",
       "symbol": "W",
       "atomicNumber": 74,
@@ -16,6 +16,12 @@
       "description": "Базовый эталон с высокой плотностью, непрозрачными поверхностями и оранжевым акцентом нити накала.",
       "feature": "Высокая визуальная плотность, непрозрачные поверхности, оранжевый акцент.",
       "radiusLg": "8px",
+      "material": {
+        "surface": "Matte tungsten alloy",
+        "texture": "Fine orthogonal filament grid",
+        "edge": "Unsmoothed machined corners",
+        "corner": "Square"
+      },
       "accentPrimaryToken": "--accent-wolframium",
       "accentSecondaryToken": "--accent-alloy",
       "modes": {
@@ -39,7 +45,12 @@
             "--accent-wolframium": "#F08A3C",
             "--accent-wolframium-hover": "#F59B56",
             "--accent-wolframium-active": "#DC7628",
-            "--accent-alloy": "#6EA0CC"
+            "--accent-alloy": "#6EA0CC",
+            "--material-texture": "repeating-linear-gradient(0deg, transparent 0 7px, rgba(240, 138, 60, 0.045) 7px 8px), repeating-linear-gradient(90deg, transparent 0 7px, rgba(110, 160, 204, 0.035) 7px 8px)",
+            "--material-detail": "#6EA0CC",
+            "--material-radius": "0px",
+            "--material-border-style": "solid",
+            "--material-detail-style": "solid"
           },
           "derived": {
             "--on-accent": "#121417",
@@ -79,7 +90,12 @@
             "--accent-wolframium": "#C85A17",
             "--accent-wolframium-hover": "#B04D12",
             "--accent-wolframium-active": "#99410E",
-            "--accent-alloy": "#3B668C"
+            "--accent-alloy": "#3B668C",
+            "--material-texture": "repeating-linear-gradient(0deg, transparent 0 7px, rgba(160, 83, 31, 0.045) 7px 8px), repeating-linear-gradient(90deg, transparent 0 7px, rgba(59, 102, 140, 0.035) 7px 8px)",
+            "--material-detail": "#3B668C",
+            "--material-radius": "0px",
+            "--material-border-style": "solid",
+            "--material-detail-style": "solid"
           },
           "derived": {
             "--on-accent": "#FFFFFF",
@@ -104,7 +120,7 @@
     {
       "id": "uranium",
       "index": "02",
-      "name": "Уран",
+      "name": "Uranium",
       "latinName": "Uranium",
       "symbol": "U",
       "atomicNumber": 92,
@@ -114,7 +130,13 @@
       "reference": "Урановое стекло, сланцевый корпус прибора, люминофорная индикация.",
       "description": "Сланцевый корпус прибора, урановое стекло и зелёная люминофорная индикация для измерительных интерфейсов.",
       "feature": "Приборная градуировка: штрихи 1px с шагом 4px или 8px.",
-      "radiusLg": "6px",
+      "radiusLg": "8px",
+      "material": {
+        "surface": "Instrument slate",
+        "texture": "Low-contrast concentric phosphor rings",
+        "edge": "Soft rounded corners",
+        "corner": "Rounded"
+      },
       "accentPrimaryToken": "--accent-uranium",
       "accentSecondaryToken": "--accent-isotope",
       "modes": {
@@ -138,7 +160,12 @@
             "--accent-uranium": "#6CE058",
             "--accent-uranium-hover": "#85EB73",
             "--accent-uranium-active": "#54C441",
-            "--accent-isotope": "#4DB8A8"
+            "--accent-isotope": "#4DB8A8",
+            "--material-texture": "repeating-radial-gradient(circle at 50% 50%, transparent 0 9px, rgba(108, 224, 88, 0.045) 9px 10px)",
+            "--material-detail": "#4DB8A8",
+            "--material-radius": "8px",
+            "--material-border-style": "solid",
+            "--material-detail-style": "solid"
           },
           "derived": {
             "--on-accent": "#0D110E",
@@ -178,7 +205,12 @@
             "--accent-uranium": "#2F7A3E",
             "--accent-uranium-hover": "#256331",
             "--accent-uranium-active": "#1C4D26",
-            "--accent-isotope": "#3B6E68"
+            "--accent-isotope": "#3B6E68",
+            "--material-texture": "repeating-radial-gradient(circle at 50% 50%, transparent 0 9px, rgba(47, 122, 62, 0.045) 9px 10px)",
+            "--material-detail": "#3B6E68",
+            "--material-radius": "8px",
+            "--material-border-style": "solid",
+            "--material-detail-style": "solid"
           },
           "derived": {
             "--on-accent": "#FFFFFF",
@@ -203,7 +235,7 @@
     {
       "id": "aurum",
       "index": "03",
-      "name": "Золото",
+      "name": "Aurum",
       "latinName": "Aurum",
       "symbol": "Au",
       "atomicNumber": 79,
@@ -214,6 +246,12 @@
       "description": "Золотое напыление на матовый обсидиан и технический фарфор с двойными прецизионными рамками.",
       "feature": "Двойные прецизионные рамки и гексагональные маркеры.",
       "radiusLg": "6px",
+      "material": {
+        "surface": "Matte obsidian with gold deposition",
+        "texture": "Fine diagonal gilding and secondary pinstripes",
+        "edge": "Double precision frame",
+        "corner": "Precision-cut"
+      },
       "accentPrimaryToken": "--accent-aurum",
       "accentSecondaryToken": "--accent-bronze",
       "modes": {
@@ -237,7 +275,12 @@
             "--accent-aurum": "#D4AF37",
             "--accent-aurum-hover": "#E0BE4B",
             "--accent-aurum-active": "#BD9A28",
-            "--accent-bronze": "#A69274"
+            "--accent-bronze": "#A69274",
+            "--material-texture": "repeating-linear-gradient(135deg, transparent 0 10px, rgba(212, 175, 55, 0.045) 10px 11px), repeating-linear-gradient(0deg, transparent 0 17px, rgba(166, 146, 116, 0.035) 17px 18px)",
+            "--material-detail": "#A69274",
+            "--material-radius": "4px",
+            "--material-border-style": "solid",
+            "--material-detail-style": "double"
           },
           "derived": {
             "--on-accent": "#11100E",
@@ -277,7 +320,12 @@
             "--accent-aurum": "#9A7424",
             "--accent-aurum-hover": "#82611C",
             "--accent-aurum-active": "#6B4F15",
-            "--accent-bronze": "#6E5D44"
+            "--accent-bronze": "#6E5D44",
+            "--material-texture": "repeating-linear-gradient(135deg, transparent 0 10px, rgba(154, 116, 36, 0.045) 10px 11px), repeating-linear-gradient(0deg, transparent 0 17px, rgba(110, 93, 68, 0.035) 17px 18px)",
+            "--material-detail": "#6E5D44",
+            "--material-radius": "4px",
+            "--material-border-style": "solid",
+            "--material-detail-style": "double"
           },
           "derived": {
             "--on-accent": "#FFFFFF",
@@ -302,7 +350,7 @@
     {
       "id": "argentum",
       "index": "04",
-      "name": "Серебро",
+      "name": "Argentum",
       "latinName": "Argentum",
       "symbol": "Ag",
       "atomicNumber": 47,
@@ -313,6 +361,12 @@
       "description": "Сатиновое серебро и тёмный зеркальный металл с монохромной логикой первичных действий.",
       "feature": "Монохромные первичные действия и выраженный блик кромки.",
       "radiusLg": "6px",
+      "material": {
+        "surface": "Satin silver",
+        "texture": "Fine horizontal satin brushing",
+        "edge": "Double polished border",
+        "corner": "Tight radius"
+      },
       "accentPrimaryToken": "--accent-argentum",
       "accentSecondaryToken": "--accent-ice",
       "modes": {
@@ -336,7 +390,12 @@
             "--accent-argentum": "#D8DEE6",
             "--accent-argentum-hover": "#EBF0F5",
             "--accent-argentum-active": "#BFC7D1",
-            "--accent-ice": "#7AA8CC"
+            "--accent-ice": "#7AA8CC",
+            "--material-texture": "repeating-linear-gradient(0deg, transparent 0 4px, rgba(216, 222, 230, 0.045) 4px 5px), repeating-linear-gradient(90deg, transparent 0 23px, rgba(122, 168, 204, 0.035) 23px 24px)",
+            "--material-detail": "#7AA8CC",
+            "--material-radius": "2px",
+            "--material-border-style": "double",
+            "--material-detail-style": "solid"
           },
           "derived": {
             "--on-accent": "#101113",
@@ -376,7 +435,12 @@
             "--accent-argentum": "#2B3038",
             "--accent-argentum-hover": "#1B1F24",
             "--accent-argentum-active": "#101216",
-            "--accent-ice": "#426A8C"
+            "--accent-ice": "#426A8C",
+            "--material-texture": "repeating-linear-gradient(0deg, transparent 0 4px, rgba(43, 48, 56, 0.04) 4px 5px), repeating-linear-gradient(90deg, transparent 0 23px, rgba(66, 106, 140, 0.03) 23px 24px)",
+            "--material-detail": "#426A8C",
+            "--material-radius": "2px",
+            "--material-border-style": "double",
+            "--material-detail-style": "solid"
           },
           "derived": {
             "--on-accent": "#FFFFFF",
@@ -401,7 +465,7 @@
     {
       "id": "cuprum",
       "index": "05",
-      "name": "Медь",
+      "name": "Cuprum",
       "latinName": "Cuprum",
       "symbol": "Cu",
       "atomicNumber": 29,
@@ -412,6 +476,12 @@
       "description": "Медные дорожки на текстолите и оксидная патина для схем, графиков и графов.",
       "feature": "Фаски 45° и контактные узлы (via-маркеры) в схемах и графиках.",
       "radiusLg": "6px",
+      "material": {
+        "surface": "Brushed copper with patina",
+        "texture": "Cross-brushed grain with subtle patina lines",
+        "edge": "Patinated dashed detail",
+        "corner": "Rounded"
+      },
       "accentPrimaryToken": "--accent-cuprum",
       "accentSecondaryToken": "--accent-patina",
       "modes": {
@@ -435,7 +505,12 @@
             "--accent-cuprum": "#E48A64",
             "--accent-cuprum-hover": "#EB9A78",
             "--accent-cuprum-active": "#CE754F",
-            "--accent-patina": "#45B5A2"
+            "--accent-patina": "#45B5A2",
+            "--material-texture": "repeating-linear-gradient(45deg, transparent 0 9px, rgba(228, 138, 100, 0.045) 9px 10px), repeating-linear-gradient(-45deg, transparent 0 13px, rgba(69, 181, 162, 0.04) 13px 14px)",
+            "--material-detail": "#45B5A2",
+            "--material-radius": "6px",
+            "--material-border-style": "solid",
+            "--material-detail-style": "dashed"
           },
           "derived": {
             "--on-accent": "#12100E",
@@ -475,7 +550,12 @@
             "--accent-cuprum": "#B5542D",
             "--accent-cuprum-hover": "#9C4522",
             "--accent-cuprum-active": "#82371A",
-            "--accent-patina": "#267368"
+            "--accent-patina": "#267368",
+            "--material-texture": "repeating-linear-gradient(45deg, transparent 0 9px, rgba(181, 84, 45, 0.045) 9px 10px), repeating-linear-gradient(-45deg, transparent 0 13px, rgba(38, 115, 104, 0.035) 13px 14px)",
+            "--material-detail": "#267368",
+            "--material-radius": "6px",
+            "--material-border-style": "solid",
+            "--material-detail-style": "dashed"
           },
           "derived": {
             "--on-accent": "#FFFFFF",
@@ -500,7 +580,7 @@
     {
       "id": "titanium",
       "index": "06",
-      "name": "Титан",
+      "name": "Titanium",
       "latinName": "Titanium",
       "symbol": "Ti",
       "atomicNumber": 22,
@@ -511,6 +591,12 @@
       "description": "Холодная титановая поверхность с направленной шлифовкой, малоконтрастным металлическим бликом и обработанными кромками.",
       "feature": "Направленная линейная текстура, короткая фаска 45° и холодный сине-стальной акцент.",
       "radiusLg": "6px",
+      "material": {
+        "surface": "Matte aviation titanium",
+        "texture": "Directional brushed grain",
+        "edge": "Machined 45-degree edge",
+        "corner": "Chamfered"
+      },
       "accentPrimaryToken": "--accent-titanium",
       "accentSecondaryToken": "--accent-alloy-titanium",
       "modes": {
@@ -536,7 +622,10 @@
             "--accent-titanium-active": "#699AAC",
             "--accent-alloy-titanium": "#6F97A8",
             "--material-texture": "repeating-linear-gradient(118deg, transparent 0 7px, rgba(154, 193, 209, 0.045) 7px 8px)",
-            "--material-detail": "#6F97A8"
+            "--material-detail": "#6F97A8",
+            "--material-radius": "6px",
+            "--material-border-style": "solid",
+            "--material-detail-style": "solid"
           },
           "derived": {
             "--on-accent": "#11171B",
@@ -578,7 +667,10 @@
             "--accent-titanium-active": "#183C4B",
             "--accent-alloy-titanium": "#496F80",
             "--material-texture": "repeating-linear-gradient(118deg, transparent 0 7px, rgba(55, 95, 115, 0.045) 7px 8px)",
-            "--material-detail": "#496F80"
+            "--material-detail": "#496F80",
+            "--material-radius": "6px",
+            "--material-border-style": "solid",
+            "--material-detail-style": "solid"
           },
           "derived": {
             "--on-accent": "#FFFFFF",
@@ -603,7 +695,7 @@
     {
       "id": "graphite",
       "index": "07",
-      "name": "Графит",
+      "name": "Graphite",
       "latinName": "Graphite",
       "symbol": "C",
       "atomicNumber": 6,
@@ -614,6 +706,12 @@
       "description": "Сдержанная графитовая система для документации, таблиц и текстоёмких рабочих областей; фон напоминает техническую бумагу с едва заметной сеткой.",
       "feature": "Чертёжная сетка 14px, регистрационные метки и спокойный оливково-графитовый акцент.",
       "radiusLg": "6px",
+      "material": {
+        "surface": "Technical graphite paper",
+        "texture": "Drafting grid with registration marks",
+        "edge": "Dashed drafting boundary",
+        "corner": "Registration-cut"
+      },
       "accentPrimaryToken": "--accent-graphite",
       "accentSecondaryToken": "--accent-mineral",
       "modes": {
@@ -639,7 +737,10 @@
             "--accent-graphite-active": "#BBAA75",
             "--accent-mineral": "#9DAA9A",
             "--material-texture": "repeating-linear-gradient(0deg, transparent 0 13px, rgba(205, 195, 161, 0.045) 13px 14px), repeating-linear-gradient(90deg, transparent 0 13px, rgba(205, 195, 161, 0.045) 13px 14px)",
-            "--material-detail": "#9DAA9A"
+            "--material-detail": "#9DAA9A",
+            "--material-radius": "2px",
+            "--material-border-style": "dashed",
+            "--material-detail-style": "dashed"
           },
           "derived": {
             "--on-accent": "#161716",
@@ -681,7 +782,10 @@
             "--accent-graphite-active": "#413820",
             "--accent-mineral": "#65766C",
             "--material-texture": "repeating-linear-gradient(0deg, transparent 0 13px, rgba(80, 73, 55, 0.055) 13px 14px), repeating-linear-gradient(90deg, transparent 0 13px, rgba(80, 73, 55, 0.055) 13px 14px)",
-            "--material-detail": "#65766C"
+            "--material-detail": "#65766C",
+            "--material-radius": "2px",
+            "--material-border-style": "dashed",
+            "--material-detail-style": "dashed"
           },
           "derived": {
             "--on-accent": "#FFFFFF",
@@ -707,7 +811,7 @@
   "planned": [
     {
       "id": "ferrum",
-      "name": "Железо",
+      "name": "Ferrum",
       "latinName": "Ferrum",
       "symbol": "Fe",
       "atomicNumber": 26,
@@ -719,7 +823,7 @@
     },
     {
       "id": "plumbum",
-      "name": "Свинец",
+      "name": "Plumbum",
       "latinName": "Plumbum",
       "symbol": "Pb",
       "atomicNumber": 82,
@@ -731,7 +835,7 @@
     },
     {
       "id": "hydrargyrum",
-      "name": "Ртуть",
+      "name": "Hydrargyrum",
       "latinName": "Hydrargyrum",
       "symbol": "Hg",
       "atomicNumber": 80,
@@ -743,7 +847,7 @@
     },
     {
       "id": "phosphor",
-      "name": "Фосфор",
+      "name": "Phosphor",
       "latinName": "Phosphor",
       "symbol": "P",
       "atomicNumber": 15,
