@@ -31,10 +31,10 @@ const PAGES = ['index.html', 'components.html', '404.html', 'about.html', 'sourc
 const REQUIRED = [
   ...PAGES, 'manifest.webmanifest', 'service-worker.js', '_headers', 'robots.txt', 'LICENSE', 'README.md', 'CHANGELOG.md',
   'package.json',
-  'assets/css/theme.css', 'assets/css/style.css', 'assets/css/components.css', 'assets/js/theme.js', 'assets/js/app.js', 'assets/js/components.js', 'assets/data/families.json',
+  'assets/css/theme.css', 'dist/wolframium-ui.css', 'assets/css/style.css', 'assets/css/components.css', 'assets/js/theme.js', 'assets/js/app.js', 'assets/js/components.js', 'assets/data/families.json',
   'assets/icons/favicon.svg', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png',
   'tokens/core.json', 'tokens/planned.json', 'tokens/exceptions.json',
-  'docs/SPECIFICATION.md', 'docs/COMPONENT-API.md', 'docs/ROADMAP.md', 'docs/GOVERNANCE.md', 'docs/DESIGN-DIRECTION-0.3.4.md',
+  'docs/SPECIFICATION.md', 'docs/COMPONENT-API.md', 'docs/ROADMAP.md', 'docs/GOVERNANCE.md', 'docs/INTEGRATION.md', 'docs/ARCHITECTURE.md',
   'components/contract.json',
   'scripts/build-tokens.mjs', 'scripts/lint-tokens.mjs', 'scripts/check-component-contract.mjs', 'scripts/check-project.mjs', 'scripts/visual-qa.mjs',
   ...FAMILIES.map((f) => `tokens/families/${f}.json`),
@@ -57,15 +57,37 @@ try {
   const coreVersion = JSON.parse(read('tokens/core.json')).version;
   const registryVersion = JSON.parse(read('assets/data/families.json')).version;
   const cssVersion = read('assets/css/theme.css').match(/^\/\* Wolframium UI ([^ ]+)/)?.[1];
+  const distVersion = read('dist/wolframium-ui.css').match(/^\/\* Wolframium UI ([^ ]+)/)?.[1];
   const cacheVersion = read('service-worker.js').match(/CACHE_NAME = 'wolframium-ui-([^']+)'/)?.[1];
   for (const [file, version] of [
     ['tokens/core.json', coreVersion],
     ['assets/data/families.json', registryVersion],
-    ['assets/css/theme.css', cssVersion]
+    ['assets/css/theme.css', cssVersion],
+    ['dist/wolframium-ui.css', distVersion]
   ]) if (version !== packageVersion) fail(file, 'версия ' + String(version) + ' не совпадает с package.json (' + packageVersion + ')');
   if (!cacheVersion || !cacheVersion.startsWith(packageVersion)) fail('service-worker.js', 'версия кэша не соответствует релизу ' + packageVersion);
+  if (!read('service-worker.js').includes("'./dist/wolframium-ui.css'")) fail('service-worker.js', 'дистрибутивный CSS отсутствует в офлайн-кэше');
 } catch (error) {
   fail('version', 'не удалось сверить номера версий: ' + error.message);
+}
+
+try {
+  const registry = JSON.parse(read('assets/data/families.json'));
+  for (const family of [...registry.families, ...registry.planned]) {
+    if (family.name !== family.latinName) fail('assets/data/families.json', 'название семейства должно совпадать с латинским именем: ' + family.id);
+  }
+  for (const family of registry.families) {
+    for (const mode of MODES) {
+      const tokens = family.modes[mode].tokens;
+      for (const key of ['--material-texture', '--material-detail', '--material-radius', '--material-border-style', '--material-detail-style']) {
+        if (!tokens[key]) fail('assets/data/families.json', family.id + '/' + mode + ': отсутствует ' + key);
+      }
+    }
+  }
+  const controller = read('assets/js/theme.js');
+  if (!controller.includes("wolframium: 'Wolframium'") || controller.includes("wolframium: 'Вольфрам'")) fail('assets/js/theme.js', 'названия семейств должны быть латинскими');
+} catch (error) {
+  fail('registry', 'не удалось проверить латинскую номенклатуру и материальные токены: ' + error.message);
 }
 
 /* ---------- 3. Разметка ---------- */
@@ -396,7 +418,7 @@ function lintLanguage(file, content, { markdown }) {
 
 const LANG_FILES = [
   ...PAGES.map((p) => [p, false]),
-  ['README.md', true], ['CHANGELOG.md', true], ['docs/DESIGN-DIRECTION-0.3.4.md', true], ['docs/ROADMAP.md', true], ['docs/GOVERNANCE.md', true], ['docs/SPECIFICATION.md', true]
+  ['README.md', true], ['CHANGELOG.md', true], ['docs/ROADMAP.md', true], ['docs/GOVERNANCE.md', true], ['docs/SPECIFICATION.md', true], ['docs/INTEGRATION.md', true], ['docs/ARCHITECTURE.md', true]
 ];
 for (const [file, markdown] of LANG_FILES) {
   if (!exists(file)) continue;
