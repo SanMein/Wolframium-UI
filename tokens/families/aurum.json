@@ -1,7 +1,7 @@
 {
   "id": "aurum",
   "index": "03",
-  "name": "Золото",
+  "name": "Aurum",
   "latinName": "Aurum",
   "symbol": "Au",
   "atomicNumber": 79,
@@ -35,7 +35,12 @@
         "--accent-aurum": "#D4AF37",
         "--accent-aurum-hover": "#E0BE4B",
         "--accent-aurum-active": "#BD9A28",
-        "--accent-bronze": "#A69274"
+        "--accent-bronze": "#A69274",
+        "--material-texture": "repeating-linear-gradient(135deg, transparent 0 10px, rgba(212, 175, 55, 0.045) 10px 11px), repeating-linear-gradient(0deg, transparent 0 17px, rgba(166, 146, 116, 0.035) 17px 18px)",
+        "--material-detail": "#A69274",
+        "--material-radius": "4px",
+        "--material-border-style": "solid",
+        "--material-detail-style": "double"
       }
     },
     "light": {
@@ -58,8 +63,19 @@
         "--accent-aurum": "#9A7424",
         "--accent-aurum-hover": "#82611C",
         "--accent-aurum-active": "#6B4F15",
-        "--accent-bronze": "#6E5D44"
+        "--accent-bronze": "#6E5D44",
+        "--material-texture": "repeating-linear-gradient(135deg, transparent 0 10px, rgba(154, 116, 36, 0.045) 10px 11px), repeating-linear-gradient(0deg, transparent 0 17px, rgba(110, 93, 68, 0.035) 17px 18px)",
+        "--material-detail": "#6E5D44",
+        "--material-radius": "4px",
+        "--material-border-style": "solid",
+        "--material-detail-style": "double"
       }
     }
+  },
+  "material": {
+    "surface": "Matte obsidian with gold deposition",
+    "texture": "Fine diagonal gilding and secondary pinstripes",
+    "edge": "Double precision frame",
+    "corner": "Precision-cut"
   }
 }
