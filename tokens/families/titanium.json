@@ -1,7 +1,7 @@
 {
   "id": "titanium",
   "index": "06",
-  "name": "Титан",
+  "name": "Titanium",
   "latinName": "Titanium",
   "symbol": "Ti",
   "atomicNumber": 22,
@@ -37,7 +37,10 @@
         "--accent-titanium-active": "#699AAC",
         "--accent-alloy-titanium": "#6F97A8",
         "--material-texture": "repeating-linear-gradient(118deg, transparent 0 7px, rgba(154, 193, 209, 0.045) 7px 8px)",
-        "--material-detail": "#6F97A8"
+        "--material-detail": "#6F97A8",
+        "--material-radius": "6px",
+        "--material-border-style": "solid",
+        "--material-detail-style": "solid"
       }
     },
     "light": {
@@ -62,8 +65,17 @@
         "--accent-titanium-active": "#183C4B",
         "--accent-alloy-titanium": "#496F80",
         "--material-texture": "repeating-linear-gradient(118deg, transparent 0 7px, rgba(55, 95, 115, 0.045) 7px 8px)",
-        "--material-detail": "#496F80"
+        "--material-detail": "#496F80",
+        "--material-radius": "6px",
+        "--material-border-style": "solid",
+        "--material-detail-style": "solid"
       }
     }
+  },
+  "material": {
+    "surface": "Matte aviation titanium",
+    "texture": "Directional brushed grain",
+    "edge": "Machined 45-degree edge",
+    "corner": "Chamfered"
   }
 }
