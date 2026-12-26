@@ -1,6 +1,6 @@
 /* Офлайн-режим: все статические ресурсы кэшируются при первом открытии страницы.
    Список ресурсов проверяет scripts/check-project.mjs. */
-const CACHE_NAME = 'wolframium-ui-0.3.4';
+const CACHE_NAME = 'wolframium-ui-0.3.4-r2';
 
 const ASSETS = [
   './',

@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wolframium UI — настольная система интерфейсов</title>
+  <title>Wolframium UI — универсальная дизайн-система</title>
   <meta name="description" content="Универсальная дизайн-система Wolframium UI: пять материальных семейств, десять цветовых профилей, единые визуальные правила и библиотека компонентов.">
   <meta name="theme-color" content="#1A1D22">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Wolframium UI — настольная система интерфейсов">
+  <meta property="og:title" content="Wolframium UI — универсальная дизайн-система">
   <meta property="og:description" content="Пять материальных семейств Wolframium UI для веб-интерфейсов, десктопных программ и прикладных визуальных систем.">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="manifest" id="app-manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/css/theme.css">
   <link rel="stylesheet" href="assets/css/style.css">
-  
+  <link rel="stylesheet" href="assets/css/components.css">
   <script src="assets/js/theme.js"></script>
 </head>
 <body>
@@ -35,8 +35,8 @@
           <a class="nav-link" href="#overview">Обзор</a>
           <a class="nav-link" href="#lineup">Семейства</a>
           <a class="nav-link" href="#principles">Принципы</a>
+          <a class="nav-link" href="#components">Компоненты</a>
           <a class="nav-link" href="#companion">Экосистема</a>
-          <a class="nav-link" href="components.html">Компоненты</a>
         </nav>
         <div class="header-actions">
           <a class="secondary-button" href="https://github.com/SanMein/Wolframium-UI/blob/main/docs/SPECIFICATION.md" rel="noopener">Документация</a>
@@ -495,12 +495,149 @@
       </div>
     </section>
 
+    <!-- 04 / Библиотека компонентов -->
+    <section class="section wui-catalog" id="components" aria-labelledby="components-title">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-index mono"><span>04/ Компоненты</span><span class="is-secondary">31 компонент и паттерн · 8 групп</span></p>
+          <h2 class="section-title" id="components-title">Библиотека компонентов Wolframium UI</h2>
+          <p class="section-desc">Полный набор визуальных и интерактивных паттернов системы: от навигации и контролов до инструментов работы с данными, графиков и инженерных панелей. Каждый элемент использует общие токены и может применяться независимо от типа приложения.</p>
+        </header>
+        <nav class="wui-index panel" aria-label="Содержание каталога компонентов">
+        <a href="#components-navigation">01 · Навигация</a><a href="#components-workspace">02 · Рабочая область</a><a href="#components-controls">03 · Управление</a><a href="#components-data">04 · Данные</a><a href="#components-feedback">05 · Состояния</a><a href="#components-overlays">06 · Перекрывающие элементы</a><a href="#components-tools">07 · Инструменты данных</a><a href="#components-engineering">08 · Инженерные визуализации</a>
+      </nav>
+
+      <section class="wui-section" id="components-navigation" aria-labelledby="navigation-title">
+        <header class="wui-section-head"><p class="section-index mono">01 / Навигация</p><h2 class="section-title" id="navigation-title">Навигация по разделам и контексту</h2><p class="section-desc">Элементы перемещения по структуре продукта. Каждый паттерн может использоваться независимо.</p></header>
+        <div class="wui-grid">
+          <article class="wui-card" data-component="sidebar">
+            <div class="wui-card-head"><h3>Боковая навигация</h3><span class="badge">Sidebar</span></div>
+            <div class="wui-sidebar-demo">
+              <nav class="wui-sidebar" aria-label="Пример боковой навигации">
+                <button type="button" data-sidebar-item aria-current="page"><i></i>Обзор</button><button type="button" data-sidebar-item><i></i>Документы</button><button type="button" data-sidebar-item><i></i>Аналитика</button><button type="button" data-sidebar-item><i></i>Настройки</button>
+              </nav>
+              <div class="wui-sidebar-content"><span class="label">Текущий раздел</span><strong id="sidebar-current">Обзор</strong><p class="is-secondary">Активный пункт обозначается маркером и подписью.</p></div>
+            </div>
+          </article>
+          <article class="wui-card" data-component="toolbar">
+            <div class="wui-card-head"><h3>Панель инструментов</h3><span class="badge">Toolbar</span></div>
+            <div class="wui-toolbar" role="toolbar" aria-label="Пример панели инструментов"><button class="secondary-button is-sm" type="button">Создать</button><button class="secondary-button is-sm" type="button">Сохранить</button><span class="wui-toolbar-divider" aria-hidden="true"></span><button class="secondary-button is-sm" type="button">Отменить</button><button class="secondary-button is-sm" type="button">Повторить</button></div>
+            <p class="wui-note">Связанные действия объединяются в группы и отделяются разделителями.</p>
+          </article>
+          <article class="wui-card" data-component="breadcrumbs">
+            <div class="wui-card-head"><h3>Навигационная цепочка</h3><span class="badge">Breadcrumbs</span></div>
+            <nav class="wui-breadcrumbs" aria-label="Путь к текущей странице"><ol><li><a href="#components-navigation">Рабочая область</a></li><li><a href="#components-data">Документы</a></li><li aria-current="page">Отчёт № 024</li></ol></nav>
+            <p class="wui-note">Показывает место текущего материала в иерархии.</p>
+          </article>
+          <article class="wui-card" data-component="tabs">
+            <div class="wui-card-head"><h3>Вкладки</h3><span class="badge">Tabs</span></div>
+            <div data-wui-tabs>
+              <div class="tabs" role="tablist" aria-label="Разделы образца">
+                <button class="tab" id="wui-tab-summary" type="button" role="tab" aria-selected="true" aria-controls="wui-panel-summary" tabindex="0">Сводка</button>
+                <button class="tab" id="wui-tab-details" type="button" role="tab" aria-selected="false" aria-controls="wui-panel-details" tabindex="-1">Параметры</button>
+                <button class="tab" id="wui-tab-history" type="button" role="tab" aria-selected="false" aria-controls="wui-panel-history" tabindex="-1">История</button>
+              </div>
+              <div class="wui-tab-panel" id="wui-panel-summary" role="tabpanel" aria-labelledby="wui-tab-summary"><strong>Сводные данные</strong><p class="is-secondary">Единый шаблон панели для связанных представлений.</p></div>
+              <div class="wui-tab-panel" id="wui-panel-details" role="tabpanel" aria-labelledby="wui-tab-details" hidden><strong>Параметры объекта</strong><p class="is-secondary">Поля, относящиеся к выбранному объекту.</p></div>
+              <div class="wui-tab-panel" id="wui-panel-history" role="tabpanel" aria-labelledby="wui-tab-history" hidden><strong>Журнал изменений</strong><p class="is-secondary">События в хронологическом порядке.</p></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="wui-section" id="components-workspace" aria-labelledby="workspace-title">
+        <header class="wui-section-head"><p class="section-index mono">02 / Рабочая область</p><h2 class="section-title" id="workspace-title">Поверхности и компоновка</h2><p class="section-desc">Окна и панели трактуются как локальные контейнеры содержимого, а не как системная среда.</p></header>
+        <div class="wui-grid">
+          <article class="wui-card" data-component="window">
+            <div class="wui-card-head"><h3>Окно содержимого</h3><span class="badge">Window</span></div>
+            <section class="wui-window" aria-label="Пример окна содержимого">
+              <header class="wui-titlebar" data-component="titlebar"><div><i class="wui-window-indicator"></i><strong>Отчёт об измерении</strong><span class="is-secondary mono">RPT-024</span></div><div class="wui-title-actions"><button class="secondary-button is-sm" type="button" aria-label="Свернуть область">–</button><button class="secondary-button is-sm" type="button" aria-label="Закрыть область">×</button></div></header>
+              <div class="wui-window-body"><span class="label">Рабочая поверхность</span><strong>Содержимое отделено от панели действий.</strong><p class="is-secondary">Контейнер можно встроить в страницу или диалог.</p></div>
+            </section>
+          </article>
+          <article class="wui-card" data-component="taskbar">
+            <div class="wui-card-head"><h3>Панель открытых модулей</h3><span class="badge">Taskbar pattern</span></div>
+            <div class="wui-taskbar" role="group" aria-label="Открытые модули"><button type="button" data-task-select aria-pressed="true"><i></i>Документы</button><button type="button" data-task-select aria-pressed="false"><i></i>Аналитика</button><button type="button" data-task-select aria-pressed="false"><i></i>Справочник</button></div>
+            <p class="wui-note">Паттерн переключения контекстов, а не обязательная системная панель.</p>
+          </article>
+          <article class="wui-card wui-card-wide" data-component="snap-layout">
+            <div class="wui-card-head"><h3>Предустановки компоновки</h3><span class="badge">Snap Layout</span></div>
+            <div class="wui-toolbar"><button class="secondary-button is-sm" type="button" data-snap="balanced" aria-pressed="true">Сбалансированная</button><button class="secondary-button is-sm" type="button" data-snap="focus" aria-pressed="false">Фокус</button><button class="secondary-button is-sm" type="button" data-snap="columns" aria-pressed="false">Три колонки</button></div>
+            <div class="wui-snap-layout" id="snap-layout" data-layout="balanced"><div class="wui-snap-primary"><span class="label">Основная область</span><strong>Рабочий документ</strong><p class="is-secondary">Приоритетное содержимое.</p></div><div class="wui-snap-secondary"><span class="label">Дополнительная область</span><strong>Параметры</strong><p class="is-secondary">Контекстные инструменты.</p></div><div class="wui-snap-tertiary"><span class="label">Справочная область</span><strong>История</strong><p class="is-secondary">Связанные события.</p></div></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="wui-section" id="components-controls" aria-labelledby="controls-title">
+        <header class="wui-section-head"><p class="section-index mono">03 / Управление</p><h2 class="section-title" id="controls-title">Элементы ввода и действия</h2><p class="section-desc">Состояния контрола обозначаются не только цветом и остаются доступными с клавиатуры.</p></header>
+        <div class="wui-grid wui-grid-three">
+          <article class="wui-card" data-component="button"><div class="wui-card-head"><h3>Кнопки</h3><span class="badge">Button</span></div><div class="wui-control-stack"><button class="primary-button" type="button">Основное действие</button><button class="secondary-button" type="button">Вторичное действие</button><button class="secondary-button" type="button" disabled>Недоступное действие</button></div></article>
+          <article class="wui-card" data-component="toggle"><div class="wui-card-head"><h3>Переключатель</h3><span class="badge">Toggle</span></div><div class="wui-toggle-row"><button class="wui-toggle" type="button" role="switch" aria-checked="true" id="sample-toggle"><span></span></button><div><strong id="toggle-state">Включено</strong><p class="is-secondary">Демонстрационное состояние</p></div></div></article>
+          <article class="wui-card" data-component="slider"><div class="wui-card-head"><h3>Ползунок</h3><span class="badge">Slider</span></div><label class="wui-field-label" for="sample-slider">Порог срабатывания <output id="slider-value" for="sample-slider">64%</output></label><input class="wui-range" id="sample-slider" type="range" min="0" max="100" step="1" value="64"><p class="wui-note">Текущее значение показывается числом.</p></article>
+          <article class="wui-card" data-component="select"><div class="wui-card-head"><h3>Список выбора</h3><span class="badge">Select</span></div><label class="wui-field-label" for="sample-select">Плотность данных</label><select class="tool-select wui-select" id="sample-select"><option>Стандартная</option><option>Компактная</option><option>Расширенная</option></select><p class="wui-note" id="select-state">Выбран режим «Стандартная».</p></article>
+        </div>
+      </section>
+
+      <section class="wui-section" id="components-data" aria-labelledby="data-title">
+        <header class="wui-section-head"><p class="section-index mono">04 / Данные</p><h2 class="section-title" id="data-title">Таблицы, дерево и инспектор</h2><p class="section-desc">Структурированные представления поддерживают числовые колонки, вложенность и контекстное выделение.</p></header>
+        <div class="wui-grid">
+          <article class="wui-card" data-component="data-grid"><div class="wui-card-head"><h3>Таблица данных</h3><span class="badge">Data Grid</span></div><div class="table-wrap"><table class="data-table"><caption class="visually-hidden">Пример таблицы значений измерений</caption><thead><tr><th scope="col">Канал</th><th scope="col" class="is-num">Значение</th><th scope="col">Состояние</th></tr></thead><tbody><tr><th scope="row">A-01</th><td class="is-num tabular">18,42</td><td><span class="badge is-success">Норма</span></td></tr><tr><th scope="row">A-02</th><td class="is-num tabular">18,56</td><td><span class="badge is-success">Норма</span></td></tr><tr><th scope="row">B-01</th><td class="is-num tabular">21,08</td><td><span class="badge is-warning">Проверить</span></td></tr></tbody></table></div></article>
+          <article class="wui-card" data-component="tree-view"><div class="wui-card-head"><h3>Дерево объектов</h3><span class="badge">Tree View</span></div><nav class="wui-tree" aria-label="Структура проекта"><details open><summary>Проект «Орбита»</summary><div class="wui-tree-branch"><details open><summary>Измерения</summary><a class="wui-tree-leaf" href="#components-tools" aria-current="page">Серия A</a><a class="wui-tree-leaf" href="#components-tools">Серия B</a></details><details><summary>Документация</summary><a class="wui-tree-leaf" href="#components-data">Технический отчёт</a></details></div></details></nav></article>
+          <article class="wui-card" data-component="property-inspector"><div class="wui-card-head"><h3>Инспектор свойств</h3><span class="badge">Property Inspector</span></div><dl class="wui-properties"><div><dt>Идентификатор</dt><dd class="mono">OBJ-024</dd></div><div><dt>Тип объекта</dt><dd>Датчик</dd></div><div><dt>Состояние</dt><dd><span class="badge is-success">Активен</span></dd></div><div><dt>Интервал, мс</dt><dd><input class="tool-input wui-inline-input" aria-label="Интервал измерений" type="number" value="250" min="10" max="10000"></dd></div></dl></article>
+          <article class="wui-card" data-component="parameter-panel"><div class="wui-card-head"><h3>Панель параметров</h3><span class="badge">Parameter Panel</span></div><div class="wui-parameter-grid"><label>Частота, Гц<input class="tool-input" type="number" value="50" min="1"></label><label>Усиление, дБ<input class="tool-input" type="number" value="12" min="0"></label><label>Режим<select class="tool-select"><option>Автоматический</option><option>Ручной</option></select></label><label>Сглаживание<select class="tool-select"><option>Среднее</option><option>Минимальное</option><option>Отключено</option></select></label></div></article>
+        </div>
+      </section>
+
+      <section class="wui-section" id="components-feedback" aria-labelledby="feedback-title">
+        <header class="wui-section-head"><p class="section-index mono">05 / Состояния</p><h2 class="section-title" id="feedback-title">Статус, прогресс и уведомления</h2><p class="section-desc">Состояния сообщают результат действия и уровень выполнения. Для критических состояний цвет сопровождается текстом.</p></header>
+        <div class="wui-grid wui-grid-three">
+          <article class="wui-card" data-component="progress"><div class="wui-card-head"><h3>Индикатор выполнения</h3><span class="badge">Progress</span></div><div class="wui-progress-head"><span>Обработка набора данных</span><strong class="mono" id="progress-value">68%</strong></div><progress class="wui-progress" id="sample-progress" max="100" value="68">68%</progress><label class="wui-field-label" for="progress-control">Демонстрация значения</label><input class="wui-range" id="progress-control" type="range" min="0" max="100" value="68"></article>
+          <article class="wui-card" data-component="status"><div class="wui-card-head"><h3>Метки состояния</h3><span class="badge">Status</span></div><ul class="wui-status-list"><li><span class="badge is-success">Норма</span><span class="is-secondary">Сервис доступен</span></li><li><span class="badge is-warning">Внимание</span><span class="is-secondary">Порог близок</span></li><li><span class="badge is-danger">Ошибка</span><span class="is-secondary">Нужна проверка</span></li></ul></article>
+          <article class="wui-card" data-component="notification"><div class="wui-card-head"><h3>Уведомление</h3><span class="badge">Notification</span></div><p class="is-secondary">Краткое сообщение в области уведомлений.</p><button class="secondary-button" id="show-notification" type="button">Показать уведомление</button></article>
+        </div>
+      </section>
+
+      <section class="wui-section" id="components-overlays" aria-labelledby="overlays-title">
+        <header class="wui-section-head"><p class="section-index mono">06 / Перекрывающие элементы</p><h2 class="section-title" id="overlays-title">Контекстные и модальные элементы</h2><p class="section-desc">Всплывающие поверхности располагаются поверх основного содержимого. Тень допускается только для таких слоёв.</p></header>
+        <div class="wui-grid wui-grid-three">
+          <article class="wui-card" data-component="context-menu"><div class="wui-card-head"><h3>Контекстное меню</h3><span class="badge">Context Menu</span></div><div class="wui-context-anchor"><button class="secondary-button" id="context-trigger" type="button" aria-expanded="false" aria-controls="context-menu">Открыть меню</button><div class="wui-context-menu" id="context-menu" role="menu" hidden><button type="button" role="menuitem">Открыть</button><button type="button" role="menuitem">Переименовать</button><button type="button" role="menuitem">Удалить</button></div></div><p class="wui-note">Действия над выбранным объектом.</p></article>
+          <article class="wui-card" data-component="tooltip"><div class="wui-card-head"><h3>Подсказка</h3><span class="badge">Tooltip</span></div><div class="wui-tooltip-wrap"><button class="secondary-button" type="button" aria-describedby="sample-tooltip">Наведите или установите фокус</button><span class="wui-tooltip" id="sample-tooltip" role="tooltip">Краткое пояснение к действию.</span></div><p class="wui-note">Не заменяет видимую подпись.</p></article>
+          <article class="wui-card" data-component="dialog"><div class="wui-card-head"><h3>Диалоговое окно</h3><span class="badge">Dialog</span></div><p class="is-secondary">Нативный диалог поддерживает фокус и закрытие клавишей Escape.</p><button class="primary-button" id="dialog-open" type="button">Открыть диалог</button></article>
+        </div>
+      </section>
+
+      <section class="wui-section" id="components-tools" aria-labelledby="tools-title">
+        <header class="wui-section-head"><p class="section-index mono">07 / Инструменты данных</p><h2 class="section-title" id="tools-title">Поиск, фильтрация, сортировка и страницы</h2><p class="section-desc">Интерактивная таблица демонстрирует совместную работу стандартных инструментов над единым набором записей.</p></header>
+        <article class="wui-card wui-card-wide">
+          <div class="wui-card-head"><h3>Реестр компонентов</h3><span class="badge">Data tools</span></div>
+          <div class="wui-data-controls"><label class="wui-data-field" data-component="search">Поиск<input class="tool-input" id="dataset-search" type="search" placeholder="Название компонента"></label><label class="wui-data-field" data-component="filter">Раздел<select class="tool-select" id="dataset-filter"><option value="all">Все разделы</option><option value="Навигация">Навигация</option><option value="Данные">Данные</option><option value="Контроль">Контроль</option><option value="Состояния">Состояния</option></select></label><button class="secondary-button" data-component="sort" id="dataset-sort" type="button" aria-pressed="false">Сортировать по названию</button></div>
+          <div class="table-wrap"><table class="data-table wui-registry-table" id="dataset-table"><caption class="visually-hidden">Демонстрационный реестр интерфейсных компонентов</caption><thead><tr><th scope="col">Компонент</th><th scope="col">Раздел</th><th scope="col">Состояние</th><th scope="col" class="is-num">Версия</th></tr></thead><tbody>
+            <tr data-category="Навигация"><th scope="row">Sidebar</th><td>Навигация</td><td>Стабильный</td><td class="is-num mono">0.3.4</td></tr><tr data-category="Навигация"><th scope="row">Breadcrumbs</th><td>Навигация</td><td>Стабильный</td><td class="is-num mono">0.3.4</td></tr><tr data-category="Данные"><th scope="row">Data Grid</th><td>Данные</td><td>Стабильный</td><td class="is-num mono">0.3.4</td></tr><tr data-category="Данные"><th scope="row">Tree View</th><td>Данные</td><td>Стабильный</td><td class="is-num mono">0.3.4</td></tr><tr data-category="Контроль"><th scope="row">Toggle</th><td>Контроль</td><td>Стабильный</td><td class="is-num mono">0.3.4</td></tr><tr data-category="Контроль"><th scope="row">Slider</th><td>Контроль</td><td>Стабильный</td><td class="is-num mono">0.3.4</td></tr><tr data-category="Состояния"><th scope="row">Notification</th><td>Состояния</td><td>Стабильный</td><td class="is-num mono">0.3.4</td></tr>
+          </tbody></table></div>
+          <div class="wui-table-foot"><span class="is-secondary" id="dataset-summary" aria-live="polite">Показано 1–3 из 7 записей</span><div class="wui-pagination" data-component="pagination" role="group" aria-label="Страницы таблицы"><button class="secondary-button is-sm" id="dataset-prev" type="button" disabled>Назад</button><span class="mono" id="dataset-page">1 / 3</span><button class="secondary-button is-sm" id="dataset-next" type="button">Далее</button></div></div>
+          <p class="wui-empty is-secondary" id="dataset-empty" hidden>По заданным условиям записи не найдены.</p>
+        </article>
+      </section>
+
+      <section class="wui-section" id="components-engineering" aria-labelledby="engineering-title">
+        <header class="wui-section-head"><p class="section-index mono">08 / Инженерные визуализации</p><h2 class="section-title" id="engineering-title">Графики, шкалы и мониторинг</h2><p class="section-desc">Паттерны для технической информации. Они задают структуру визуализации, но не заменяют предметные расчёты и проверку достоверности данных.</p></header>
+        <div class="wui-grid">
+          <article class="wui-card" data-component="chart"><div class="wui-card-head"><h3>График измерений</h3><span class="badge">Chart</span></div><svg class="wui-chart" viewBox="0 0 560 210" role="img" aria-labelledby="chart-title chart-desc"><title id="chart-title">Изменение измеряемого параметра</title><desc id="chart-desc">Линейный график с шестью точками, осью времени и единицами условного измерения.</desc><path class="wui-chart-grid" d="M44 24H540 M44 64H540 M44 104H540 M44 144H540 M44 184H540"/><path class="wui-chart-axis" d="M44 16V184H540"/><path class="wui-chart-line" d="M54 144L146 116L238 126L330 72L422 88L530 35"/><g class="wui-chart-points"><circle cx="54" cy="144" r="4"/><circle cx="146" cy="116" r="4"/><circle cx="238" cy="126" r="4"/><circle cx="330" cy="72" r="4"/><circle cx="422" cy="88" r="4"/><circle cx="530" cy="35" r="4"/></g><g class="wui-chart-labels"><text x="44" y="204">0</text><text x="238" y="204">30</text><text x="530" y="204">60 мин</text><text x="8" y="28">100</text><text x="14" y="188">0</text></g></svg><p class="wui-note">Оси, сетка, подписи и точки должны оставаться различимыми в обоих режимах.</p></article>
+          <article class="wui-card" data-component="measurement-scale"><div class="wui-card-head"><h3>Измерительная шкала</h3><span class="badge">Measurement Scale</span></div><div class="wui-scale" role="img" aria-label="Шкала от нуля до ста, текущее значение шестьдесят четыре"><div class="wui-scale-track"><span class="wui-scale-marker"></span></div><div class="wui-scale-labels"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div></div><p class="wui-note">Градуировка может быть линейной, логарифмической или категориальной.</p></article>
+          <article class="wui-card" data-component="technical-indicator"><div class="wui-card-head"><h3>Технический индикатор</h3><span class="badge">Indicator</span></div><div class="wui-indicator-row"><div class="wui-gauge" role="img" aria-label="Значение нагрузки шестьдесят четыре процента"><span>64%</span></div><div><span class="label">Нагрузка системы</span><strong class="wui-metric">64%</strong><span class="badge is-success">В рабочем диапазоне</span></div></div></article>
+          <article class="wui-card" data-component="schematic"><div class="wui-card-head"><h3>Структурная схема</h3><span class="badge">Schematic</span></div><svg class="wui-schematic" viewBox="0 0 560 150" role="img" aria-labelledby="schematic-title schematic-desc"><title id="schematic-title">Схема прохождения данных</title><desc id="schematic-desc">Три функциональных блока соединены линиями слева направо.</desc><rect x="8" y="34" width="144" height="78" rx="4"/><rect x="208" y="34" width="144" height="78" rx="4"/><rect x="408" y="34" width="144" height="78" rx="4"/><path d="M152 73H208 M352 73H408 M192 67L208 73L192 79 M392 67L408 73L392 79"/><g><text x="80" y="65">Источник</text><text x="80" y="85">Вход данных</text><text x="280" y="65">Обработка</text><text x="280" y="85">Процесс</text><text x="480" y="65">Результат</text><text x="480" y="85">Выход данных</text></g></svg></article>
+          <article class="wui-card wui-card-wide" data-component="monitoring-dashboard"><div class="wui-card-head"><h3>Панель мониторинга</h3><span class="badge">Monitoring Dashboard</span></div><div class="wui-metrics"><div><span class="label">Процессор</span><strong>42%</strong><span class="wui-mini-bar"><i class="wui-value-42"></i></span></div><div><span class="label">Память</span><strong>68%</strong><span class="wui-mini-bar"><i class="wui-value-68"></i></span></div><div><span class="label">Накопитель</span><strong>31%</strong><span class="wui-mini-bar"><i class="wui-value-31"></i></span></div><div><span class="label">Сеть</span><strong>18%</strong><span class="wui-mini-bar"><i class="wui-value-18"></i></span></div></div></article>
+        </div>
+      </section>
+      </div>
+    </section>
+
     <!-- 04 / Экосистема -->
     <section class="section" id="companion" aria-labelledby="companion-title">
       <div class="container">
         <div class="companion" id="companion-box">
           <header class="section-header">
-            <p class="section-index mono"><span>04/ Экосистема</span><span class="is-secondary">Apache-2.0 · Работает офлайн · Без сборщика</span></p>
+            <p class="section-index mono"><span>05/ Экосистема</span><span class="is-secondary">Apache-2.0 · Работает офлайн · Без сборщика</span></p>
             <h2 class="section-title" id="companion-title">Elenetaria: справочник элементов на Wolframium UI</h2>
             <p class="section-desc">Elenetaria — интерактивная химическая энциклопедия: периодическая система из 118 элементов, карточки атомов и 12 расчётных инструментов. Проект стал первоисточником Wolframium UI и остаётся рабочим примером системы: в нём применены все пять семейств в светлом и тёмном режимах. Скриншоты в каталоге и на этой вкладке сняты с Elenetaria.</p>
           </header>
@@ -740,5 +877,6 @@ document.documentElement.setAttribute('data-theme', 'light');</pre>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script type="module" src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/components.js"></script>
 </body>
 </html>

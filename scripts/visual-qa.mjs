@@ -250,6 +250,34 @@ async function main() {
     }
   }
 
+  /* --- Библиотека компонентов на главной странице --- */
+  await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+  issues = [];
+  await loaded(`${base}/index.html?theme-family=aurum&theme=light#components`);
+  await sleep(250);
+  const homepageCatalog = await evaluate(`({
+    count: document.querySelectorAll('#components [data-component]').length,
+    overflow: document.documentElement.scrollWidth > innerWidth,
+    hasStyles: [...document.styleSheets].some((sheet) => sheet.href?.endsWith('/assets/css/components.css')),
+    hasScript: [...document.scripts].some((script) => script.src.endsWith('/assets/js/components.js'))
+  })`);
+  if (homepageCatalog.count !== 31) failures.push(`главная страница: компонентных паттернов ${homepageCatalog.count}, ожидалось 31`);
+  if (homepageCatalog.overflow) failures.push('главная страница: горизонтальная прокрутка на ширине 1440px');
+  if (!homepageCatalog.hasStyles || !homepageCatalog.hasScript) failures.push('главная страница: не загружены стили или интерактивность компонентов');
+  await evaluate(`document.querySelector('#components #wui-tab-details').click()`);
+  if (!(await evaluate(`document.getElementById('wui-panel-details').hidden === false`))) failures.push('главная страница: вкладки компонентов не переключают панели');
+  await evaluate(`document.getElementById('sample-toggle').click()`);
+  if (await evaluate(`document.getElementById('sample-toggle').getAttribute('aria-checked') !== 'false'`)) failures.push('главная страница: переключатель компонентов не меняет состояние');
+  if (issues.length) failures.push(`главная страница: ${[...new Set(issues)].join('; ')}`);
+
+  await call('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+  issues = [];
+  await loaded(`${base}/index.html?theme-family=cuprum&theme=dark#components`);
+  await sleep(250);
+  const homepageMobile = await evaluate(`({ overflow: document.documentElement.scrollWidth > innerWidth, width: innerWidth, scroll: document.documentElement.scrollWidth })`);
+  if (homepageMobile.overflow) failures.push(`главная страница: горизонтальная прокрутка на ширине 390px (${homepageMobile.scroll} > ${homepageMobile.width})`);
+  if (issues.length) failures.push(`главная страница на мобильной ширине: ${[...new Set(issues)].join('; ')}`);
+
   /* --- Каталог компонентов --- */
   await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
   issues = [];

@@ -60,9 +60,9 @@ try {
   for (const [file, version] of [
     ['tokens/core.json', coreVersion],
     ['assets/data/families.json', registryVersion],
-    ['assets/css/theme.css', cssVersion],
-    ['service-worker.js', cacheVersion]
+    ['assets/css/theme.css', cssVersion]
   ]) if (version !== packageVersion) fail(file, 'версия ' + String(version) + ' не совпадает с package.json (' + packageVersion + ')');
+  if (!cacheVersion || !cacheVersion.startsWith(packageVersion)) fail('service-worker.js', 'версия кэша не соответствует релизу ' + packageVersion);
 } catch (error) {
   fail('version', 'не удалось сверить номера версий: ' + error.message);
 }
@@ -155,7 +155,7 @@ for (const [page, info] of Object.entries(htmlInfo)) {
 /* ---------- 4. Структура главной страницы (главное ТЗ) ---------- */
 const index = htmlInfo['index.html']?.html ?? '';
 if (index) {
-  const order = ['hero', 'overview', 'lineup', 'principles', 'companion', 'community'];
+  const order = ['hero', 'overview', 'lineup', 'principles', 'components', 'companion', 'community'];
   let last = -1;
   for (const id of order) {
     const pos = index.indexOf(`id="${id}"`);
@@ -180,10 +180,15 @@ if (index) {
   if (!/class="hero-tag mono"/.test(index) || !/class="proof-strip"/.test(index)) fail('index.html', 'в hero нет шильдика или строки подтверждений');
   if ((index.match(/class="hero-actions"[\s\S]*?<\/div>/)?.[0].match(/-button/g) || []).length < 2) fail('index.html', 'в hero должны быть две кнопки');
 
-  for (const [id, num] of [['overview', '01/'], ['lineup', '02/'], ['principles', '03/'], ['companion', '04/']]) {
+  for (const [id, num] of [['overview', '01/'], ['lineup', '02/'], ['principles', '03/'], ['components', '04/'], ['companion', '05/']]) {
     const section = index.match(new RegExp(`id="${id}"[\\s\\S]*?<p class="section-index mono"><span>([^<]+)</span>`));
     if (!section || !section[1].startsWith(num)) fail('index.html', `индекс раздела #${id} должен начинаться с «${num}»`);
   }
+
+  const homepageCatalog = index.match(/id="components"[\\s\\S]*?id="companion"/)?.[0] ?? '';
+  const homepageComponents = ['sidebar', 'toolbar', 'breadcrumbs', 'tabs', 'window', 'titlebar', 'taskbar', 'snap-layout', 'button', 'toggle', 'slider', 'select', 'data-grid', 'tree-view', 'property-inspector', 'parameter-panel', 'progress', 'status', 'notification', 'context-menu', 'tooltip', 'dialog', 'search', 'filter', 'sort', 'pagination', 'chart', 'measurement-scale', 'technical-indicator', 'schematic', 'monitoring-dashboard'];
+  for (const name of homepageComponents) if (!homepageCatalog.includes('data-component="' + name + '"')) fail('index.html', 'нет демонстрации компонента ' + name + ' в библиотеке на главной странице');
+  if ((homepageCatalog.match(/data-component="/g) || []).length !== homepageComponents.length) fail('index.html', 'количество компонентных паттернов в библиотеке не совпадает с реестром');
 
   const cards = [...index.matchAll(/<article class="panel module-card[^"]*" id="card-(\w+)" data-family="(\w+)"[\s\S]*?<\/article>/g)];
   if (cards.length !== FAMILIES.length) fail('index.html', `карточек семейств ${cards.length}, ожидалось ${FAMILIES.length}`);
@@ -201,7 +206,8 @@ if (index) {
   if (!/role="tablist"/.test(companion)) fail('index.html', 'в разделе «Экосистема» нет вкладок');
   if ((companion.match(/class="(primary|secondary)-button"/g) || []).length < 2) fail('index.html', 'в разделе «Экосистема» должны быть две кнопки');
   if (!/class="community panel"/.test(index) || !/\/issues"/.test(index)) fail('index.html', 'нет блока призыва к участию со ссылкой на обсуждения');
-  if (!index.includes('href="components.html"')) fail('index.html', 'нет ссылки на каталог компонентов');
+  if (!index.includes('href="#components"')) fail('index.html', 'нет перехода к библиотеке компонентов на главной странице');
+  if (!index.includes('assets/css/components.css') || !index.includes('assets/js/components.js')) fail('index.html', 'не подключены стили или интерактивность компонентов');
   if (index.includes('desktop-shell') || index.includes('window-controls') || index.includes('Wolframium Desktop') || index.includes('Windows')) fail('index.html', 'в главной странице остались элементы экспериментальной оболочки');
 
   const footerCols = (index.match(/<nav class="footer-col"/g) || []).length;

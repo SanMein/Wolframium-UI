@@ -9,7 +9,7 @@
 - Уточнена нормативная спецификация: паттерны окон и рабочих областей не означают наличие собственного оконного менеджера или системной среды.
 
 ### Добавлено
-- Отдельный каталог компонентов: Sidebar, Toolbar, Breadcrumbs, Tabs, Window, Titlebar, Taskbar, Snap Layout, Button, Toggle, Slider, Select, Data Grid, Tree View, Property Inspector, Parameter Panel, Progress, Status, Notification, Context Menu, Tooltip, Dialog, Search, Filter, Sort и Pagination.
+- Каталог компонентов интегрирован в главную страницу и доступен также как отдельная страница. В состав входят Sidebar, Toolbar, Breadcrumbs, Tabs, Window, Titlebar, Taskbar, Snap Layout, Button, Toggle, Slider, Select, Data Grid, Tree View, Property Inspector, Parameter Panel, Progress, Status, Notification, Context Menu, Tooltip, Dialog, Search, Filter, Sort и Pagination.
 - Инженерные паттерны: Chart, Measurement Scale, Technical Indicator, Schematic и Monitoring Dashboard.
 - Интерактивность вкладок, переключателей, ползунков, предустановок компоновки, контекстного меню, диалогов, уведомлений, поиска, фильтрации, сортировки и постраничного вывода.
 - Статические проверки структуры каталога и синтаксиса его JavaScript.
