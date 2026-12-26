@@ -1,7 +1,7 @@
 {
   "id": "argentum",
   "index": "04",
-  "name": "Серебро",
+  "name": "Argentum",
   "latinName": "Argentum",
   "symbol": "Ag",
   "atomicNumber": 47,
@@ -35,7 +35,12 @@
         "--accent-argentum": "#D8DEE6",
         "--accent-argentum-hover": "#EBF0F5",
         "--accent-argentum-active": "#BFC7D1",
-        "--accent-ice": "#7AA8CC"
+        "--accent-ice": "#7AA8CC",
+        "--material-texture": "repeating-linear-gradient(0deg, transparent 0 4px, rgba(216, 222, 230, 0.045) 4px 5px), repeating-linear-gradient(90deg, transparent 0 23px, rgba(122, 168, 204, 0.035) 23px 24px)",
+        "--material-detail": "#7AA8CC",
+        "--material-radius": "2px",
+        "--material-border-style": "double",
+        "--material-detail-style": "solid"
       }
     },
     "light": {
@@ -58,8 +63,19 @@
         "--accent-argentum": "#2B3038",
         "--accent-argentum-hover": "#1B1F24",
         "--accent-argentum-active": "#101216",
-        "--accent-ice": "#426A8C"
+        "--accent-ice": "#426A8C",
+        "--material-texture": "repeating-linear-gradient(0deg, transparent 0 4px, rgba(43, 48, 56, 0.04) 4px 5px), repeating-linear-gradient(90deg, transparent 0 23px, rgba(66, 106, 140, 0.03) 23px 24px)",
+        "--material-detail": "#426A8C",
+        "--material-radius": "2px",
+        "--material-border-style": "double",
+        "--material-detail-style": "solid"
       }
     }
+  },
+  "material": {
+    "surface": "Satin silver",
+    "texture": "Fine horizontal satin brushing",
+    "edge": "Double polished border",
+    "corner": "Tight radius"
   }
 }
