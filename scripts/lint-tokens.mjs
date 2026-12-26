@@ -41,17 +41,22 @@ for (const id of FAMILIES) {
   const fam = json(file);
   if (fam.id !== id) fail(`${file}: поле id должно быть «${id}»`);
   for (const key of ['accentPrimaryToken', 'accentSecondaryToken', 'radiusLg']) if (!fam[key]) fail(`${file}: нет поля ${key}`);
-  if (id === 'wolframium' ? fam.radiusLg !== '8px' : fam.radiusLg !== '6px') fail(`${file}: radiusLg=${fam.radiusLg}, ожидалось ${id === 'wolframium' ? '8px' : '6px'}`);
+  const expectedRadius = id === 'wolframium' || id === 'uranium' ? '8px' : '6px';
+  if (fam.radiusLg !== expectedRadius) fail(`${file}: radiusLg=${fam.radiusLg}, ожидалось ${expectedRadius}`);
+  if (!fam.material || !['surface', 'texture', 'edge', 'corner'].every((key) => fam.material[key])) fail(`${file}: отсутствует паспорт материальных свойств`);
 
   for (const mode of MODES) {
     const m = fam.modes?.[mode];
     if (!m) { fail(`${file}: нет режима ${mode}`); continue; }
     profiles++;
     const t = m.tokens;
-    const need = [...REQUIRED, fam.accentPrimaryToken, `${fam.accentPrimaryToken}-hover`, `${fam.accentPrimaryToken}-active`, fam.accentSecondaryToken];
+    const need = [...REQUIRED, fam.accentPrimaryToken, `${fam.accentPrimaryToken}-hover`, `${fam.accentPrimaryToken}-active`, fam.accentSecondaryToken, '--material-texture', '--material-detail', '--material-radius', '--material-border-style', '--material-detail-style'];
     for (const key of need) {
       if (!(key in t)) { fail(`${id}/${mode}: нет токена ${key}`); continue; }
-      if (!HEX.test(t[key]) && !RGBA.test(t[key])) fail(`${id}/${mode}: значение ${key}=${t[key]} не является цветом #RRGGBB или rgba()`);
+      if (key === '--material-texture') { if (!/(?:repeating-linear|repeating-radial)-gradient\\(/.test(t[key])) fail(`${id}/${mode}: некорректная материальная текстура`); }
+      else if (key === '--material-radius') { if (!/^\\d+(?:\\.\\d+)?px$/.test(t[key]) || Number.parseFloat(t[key]) > 8) fail(`${id}/${mode}: радиус материального слоя должен быть от 0 до 8px`); }
+      else if (key === '--material-border-style' || key === '--material-detail-style') { if (!['solid', 'double', 'dashed', 'dotted'].includes(t[key])) fail(`${id}/${mode}: недопустимый стиль кромки ${t[key]}`); }
+      else if (!HEX.test(t[key]) && !RGBA.test(t[key])) fail(`${id}/${mode}: значение ${key}=${t[key]} не является цветом #RRGGBB или rgba()`);
     }
     if (m.colorScheme !== mode) fail(`${id}/${mode}: color-scheme=${m.colorScheme}`);
     // Запрет чистых белого и чёрного в фонах
@@ -130,7 +135,7 @@ for (const file of cssFiles) {
   const at = (i) => `${file}:${i + 1}`;
   lines.forEach((line, i) => {
     if (/backdrop-filter|filter\s*:\s*blur|drop-shadow|text-shadow/.test(line)) fail(`${at(i)}: размытие и свечение запрещены`);
-    if (/(?<!repeating-)(linear|radial|conic)-gradient\(/.test(line)) fail(`${at(i)}: градиенты запрещены (допустим только repeating-linear-gradient для штриховой градуировки)`);
+    if (/(?<!repeating-)(linear|radial|conic)-gradient\(/.test(line)) fail(`${at(i)}: градиенты запрещены (допустимы только repeating-linear-gradient и repeating-radial-gradient для материальных текстур)`);
     if (/@import|url\(\s*['"]?https?:/.test(line)) fail(`${at(i)}: внешние ресурсы в CSS запрещены`);
     if (/transition[^:]*:/.test(line) && /\b(ease|ease-in|ease-out|ease-in-out|linear)\b/.test(line.replace('ease-mechanical', ''))) fail(`${at(i)}: переходы используют только var(--ease-mechanical)`);
 
@@ -166,6 +171,7 @@ for (const [needle, label] of [
   ['tabular-nums', 'табличные цифры'],
   ['cubic-bezier(0.2, 0, 0, 1)', 'кривая плавности cubic-bezier(0.2, 0, 0, 1)'],
   ['--radius-lg: 6px', 'радиус 6px для семейств с компактной геометрией'],
+  ['--material-texture', 'материальные текстуры'],
   ['--space-8: 48px', 'генерируемая шкала отступов'],
   ['--control-height-lg: 36px', 'шкала высоты контролов'],
   ['--font-size-display: 22px', 'типографическая шкала']
