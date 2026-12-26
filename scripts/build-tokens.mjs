@@ -74,7 +74,7 @@ function buildCss() {
     }
   }
 
-  out.push('/* Максимальный радиус семейств: 6px независимо от режима */');
+  out.push('/* Профили с компактным радиусом: 6px */');
   const narrow = families.filter((f) => f.radiusLg !== core.radii.lg);
   out.push(narrow.map((f) => `:root[data-theme-family="${f.id}"]`).join(',\n') + ' {');
   out.push(`  --radius-lg: ${narrow[0].radiusLg};`);
