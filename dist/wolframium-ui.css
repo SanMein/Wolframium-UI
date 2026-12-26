@@ -491,7 +491,7 @@
 
 }
 
-/* Максимальный радиус семейств: 6px независимо от режима */
+/* Профили с компактным радиусом: 6px */
 :root[data-theme-family="aurum"],
 :root[data-theme-family="argentum"],
 :root[data-theme-family="cuprum"],
