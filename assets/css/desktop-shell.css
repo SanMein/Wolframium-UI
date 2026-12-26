@@ -451,3 +451,8 @@ body.desktop-shell .toast {
     transition-duration: .01ms !important;
   }
 }
+
+/* На компактных телефонах название приложения уступает место системным контролам. */
+@media (max-width: 480px) {
+  body.desktop-shell .header-inner .brand-mark span { display: none; }
+}
