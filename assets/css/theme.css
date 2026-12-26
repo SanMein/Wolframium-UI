@@ -1,4 +1,4 @@
-/* Wolframium UI 0.4.0 — слой визуальной спецификации.
+/* Wolframium UI 0.4.1 — слой визуальной спецификации.
    Файл создан скриптом scripts/build-tokens.mjs из манифестов каталога tokens/.
    Вручную не редактируется: изменения вносятся в манифесты и в tokens/partials/. */
 
@@ -97,6 +97,12 @@
   --accent-wolframium-hover: #F59B56;
   --accent-wolframium-active: #DC7628;
   --accent-alloy: #6EA0CC;
+  --material-texture: repeating-linear-gradient(0deg, transparent 0 7px, rgba(240, 138, 60, 0.045) 7px 8px), repeating-linear-gradient(90deg, transparent 0 7px, rgba(110, 160, 204, 0.035) 7px 8px);
+  --material-detail: #6EA0CC;
+  --material-radius: 0px;
+  --material-border-style: solid;
+  --material-detail-style: solid;
+
 }
 
 /* Wolframium (light) */
@@ -120,6 +126,12 @@
   --accent-wolframium-hover: #B04D12;
   --accent-wolframium-active: #99410E;
   --accent-alloy: #3B668C;
+  --material-texture: repeating-linear-gradient(0deg, transparent 0 7px, rgba(160, 83, 31, 0.045) 7px 8px), repeating-linear-gradient(90deg, transparent 0 7px, rgba(59, 102, 140, 0.035) 7px 8px);
+  --material-detail: #3B668C;
+  --material-radius: 0px;
+  --material-border-style: solid;
+  --material-detail-style: solid;
+
 }
 
 /* Uranium (dark) */
@@ -143,6 +155,12 @@
   --accent-uranium-hover: #85EB73;
   --accent-uranium-active: #54C441;
   --accent-isotope: #4DB8A8;
+  --material-texture: repeating-radial-gradient(circle at 50% 50%, transparent 0 9px, rgba(108, 224, 88, 0.045) 9px 10px);
+  --material-detail: #4DB8A8;
+  --material-radius: 8px;
+  --material-border-style: solid;
+  --material-detail-style: solid;
+
 }
 
 /* Uranium (light) */
@@ -166,6 +184,12 @@
   --accent-uranium-hover: #256331;
   --accent-uranium-active: #1C4D26;
   --accent-isotope: #3B6E68;
+  --material-texture: repeating-radial-gradient(circle at 50% 50%, transparent 0 9px, rgba(47, 122, 62, 0.045) 9px 10px);
+  --material-detail: #3B6E68;
+  --material-radius: 8px;
+  --material-border-style: solid;
+  --material-detail-style: solid;
+
 }
 
 /* Aurum (dark) */
@@ -189,6 +213,12 @@
   --accent-aurum-hover: #E0BE4B;
   --accent-aurum-active: #BD9A28;
   --accent-bronze: #A69274;
+  --material-texture: repeating-linear-gradient(135deg, transparent 0 10px, rgba(212, 175, 55, 0.045) 10px 11px), repeating-linear-gradient(0deg, transparent 0 17px, rgba(166, 146, 116, 0.035) 17px 18px);
+  --material-detail: #A69274;
+  --material-radius: 4px;
+  --material-border-style: solid;
+  --material-detail-style: double;
+
 }
 
 /* Aurum (light) */
@@ -212,6 +242,12 @@
   --accent-aurum-hover: #82611C;
   --accent-aurum-active: #6B4F15;
   --accent-bronze: #6E5D44;
+  --material-texture: repeating-linear-gradient(135deg, transparent 0 10px, rgba(154, 116, 36, 0.045) 10px 11px), repeating-linear-gradient(0deg, transparent 0 17px, rgba(110, 93, 68, 0.035) 17px 18px);
+  --material-detail: #6E5D44;
+  --material-radius: 4px;
+  --material-border-style: solid;
+  --material-detail-style: double;
+
 }
 
 /* Argentum (dark) */
@@ -235,6 +271,12 @@
   --accent-argentum-hover: #EBF0F5;
   --accent-argentum-active: #BFC7D1;
   --accent-ice: #7AA8CC;
+  --material-texture: repeating-linear-gradient(0deg, transparent 0 4px, rgba(216, 222, 230, 0.045) 4px 5px), repeating-linear-gradient(90deg, transparent 0 23px, rgba(122, 168, 204, 0.035) 23px 24px);
+  --material-detail: #7AA8CC;
+  --material-radius: 2px;
+  --material-border-style: double;
+  --material-detail-style: solid;
+
 }
 
 /* Argentum (light) */
@@ -258,6 +300,12 @@
   --accent-argentum-hover: #1B1F24;
   --accent-argentum-active: #101216;
   --accent-ice: #426A8C;
+  --material-texture: repeating-linear-gradient(0deg, transparent 0 4px, rgba(43, 48, 56, 0.04) 4px 5px), repeating-linear-gradient(90deg, transparent 0 23px, rgba(66, 106, 140, 0.03) 23px 24px);
+  --material-detail: #426A8C;
+  --material-radius: 2px;
+  --material-border-style: double;
+  --material-detail-style: solid;
+
 }
 
 /* Cuprum (dark) */
@@ -281,6 +329,12 @@
   --accent-cuprum-hover: #EB9A78;
   --accent-cuprum-active: #CE754F;
   --accent-patina: #45B5A2;
+  --material-texture: repeating-linear-gradient(45deg, transparent 0 9px, rgba(228, 138, 100, 0.045) 9px 10px), repeating-linear-gradient(-45deg, transparent 0 13px, rgba(69, 181, 162, 0.04) 13px 14px);
+  --material-detail: #45B5A2;
+  --material-radius: 6px;
+  --material-border-style: solid;
+  --material-detail-style: dashed;
+
 }
 
 /* Cuprum (light) */
@@ -304,6 +358,12 @@
   --accent-cuprum-hover: #9C4522;
   --accent-cuprum-active: #82371A;
   --accent-patina: #267368;
+  --material-texture: repeating-linear-gradient(45deg, transparent 0 9px, rgba(181, 84, 45, 0.045) 9px 10px), repeating-linear-gradient(-45deg, transparent 0 13px, rgba(38, 115, 104, 0.035) 13px 14px);
+  --material-detail: #267368;
+  --material-radius: 6px;
+  --material-border-style: solid;
+  --material-detail-style: dashed;
+
 }
 
 /* Titanium (dark) */
@@ -329,6 +389,12 @@
   --accent-alloy-titanium: #6F97A8;
   --material-texture: repeating-linear-gradient(118deg, transparent 0 7px, rgba(154, 193, 209, 0.045) 7px 8px);
   --material-detail: #6F97A8;
+  --material-texture: repeating-linear-gradient(118deg, transparent 0 7px, rgba(154, 193, 209, 0.045) 7px 8px);
+  --material-detail: #6F97A8;
+  --material-radius: 6px;
+  --material-border-style: solid;
+  --material-detail-style: solid;
+
 }
 
 /* Titanium (light) */
@@ -354,6 +420,12 @@
   --accent-alloy-titanium: #496F80;
   --material-texture: repeating-linear-gradient(118deg, transparent 0 7px, rgba(55, 95, 115, 0.045) 7px 8px);
   --material-detail: #496F80;
+  --material-texture: repeating-linear-gradient(118deg, transparent 0 7px, rgba(55, 95, 115, 0.045) 7px 8px);
+  --material-detail: #496F80;
+  --material-radius: 6px;
+  --material-border-style: solid;
+  --material-detail-style: solid;
+
 }
 
 /* Graphite (dark) */
@@ -379,6 +451,12 @@
   --accent-mineral: #9DAA9A;
   --material-texture: repeating-linear-gradient(0deg, transparent 0 13px, rgba(205, 195, 161, 0.045) 13px 14px), repeating-linear-gradient(90deg, transparent 0 13px, rgba(205, 195, 161, 0.045) 13px 14px);
   --material-detail: #9DAA9A;
+  --material-texture: repeating-linear-gradient(0deg, transparent 0 13px, rgba(205, 195, 161, 0.045) 13px 14px), repeating-linear-gradient(90deg, transparent 0 13px, rgba(205, 195, 161, 0.045) 13px 14px);
+  --material-detail: #9DAA9A;
+  --material-radius: 2px;
+  --material-border-style: dashed;
+  --material-detail-style: dashed;
+
 }
 
 /* Graphite (light) */
@@ -404,10 +482,15 @@
   --accent-mineral: #65766C;
   --material-texture: repeating-linear-gradient(0deg, transparent 0 13px, rgba(80, 73, 55, 0.055) 13px 14px), repeating-linear-gradient(90deg, transparent 0 13px, rgba(80, 73, 55, 0.055) 13px 14px);
   --material-detail: #65766C;
+  --material-texture: repeating-linear-gradient(0deg, transparent 0 13px, rgba(80, 73, 55, 0.055) 13px 14px), repeating-linear-gradient(90deg, transparent 0 13px, rgba(80, 73, 55, 0.055) 13px 14px);
+  --material-detail: #65766C;
+  --material-radius: 2px;
+  --material-border-style: dashed;
+  --material-detail-style: dashed;
+
 }
 
 /* Максимальный радиус семейств: 6px независимо от режима */
-:root[data-theme-family="uranium"],
 :root[data-theme-family="aurum"],
 :root[data-theme-family="argentum"],
 :root[data-theme-family="cuprum"],
@@ -918,13 +1001,20 @@ dialog.modal::backdrop { background: var(--scrim); }
   border: 0;
 }
 
-/* Материальные слои новых семейств. Текстура всегда остаётся вторичной по отношению к содержимому. */
+/* Материальные слои. Геометрия и текстура задаются токенами выбранного семейства. */
+.panel,
+.panel-raised {
+  background-image: var(--material-texture, none);
+  border-radius: var(--material-radius, var(--radius-card));
+  border-style: var(--material-border-style, solid);
+}
 .material-preview {
   min-height: 84px;
   position: relative;
   overflow: hidden;
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-control);
+  border-radius: var(--material-radius, var(--radius-control));
+  border-style: var(--material-border-style, solid);
   background-color: var(--bg-elevated);
   background-image: var(--material-texture, none);
 }
@@ -932,35 +1022,10 @@ dialog.modal::backdrop { background: var(--scrim); }
   content: "";
   position: absolute;
   inset: 8px;
-  border: 1px solid color-mix(in srgb, var(--material-detail, var(--border-strong)) 42%, transparent);
+  border: 1px var(--material-detail-style, solid) color-mix(in srgb, var(--material-detail, var(--border-strong)) 42%, transparent);
   pointer-events: none;
 }
-:root[data-theme-family="titanium"] .panel:not(dialog.modal),
-:root[data-theme-family="titanium"] .wui-card,
-:root[data-theme-family="titanium"] .material-preview {
-  background-image: var(--material-texture);
-}
-:root[data-theme-family="titanium"] .module-card {
-  border-top-color: var(--material-detail);
-}
-:root[data-theme-family="titanium"] .material-preview::after {
-  inset: 8px;
-  border-width: 1px 0 0 1px;
-  border-color: var(--material-detail);
-}
-:root[data-theme-family="graphite"] .panel:not(dialog.modal),
-:root[data-theme-family="graphite"] .wui-card,
-:root[data-theme-family="graphite"] .material-preview {
-  background-image: var(--material-texture);
-}
-:root[data-theme-family="graphite"] .material-preview::after {
-  inset: 9px;
-  border: 1px dashed var(--material-detail);
-  outline: 1px solid color-mix(in srgb, var(--material-detail) 28%, transparent);
-  outline-offset: -4px;
-  opacity: .8;
-}
-:root[data-theme-family="graphite"] .module-card {
-  border-bottom-style: dashed;
-  border-bottom-color: var(--material-detail);
+.module-card {
+  border-top-color: var(--material-detail, var(--border-strong));
+  border-top-style: var(--material-detail-style, solid);
 }
