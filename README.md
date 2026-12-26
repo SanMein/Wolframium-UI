@@ -48,6 +48,7 @@ components.html                    интерактивный каталог к�
 about.html, sources.html,          служебные страницы
 privacy.html, accessibility.html,
 terms.html, 404.html
+dist/wolframium-ui.css              готовый CSS для внешнего подключения
 assets/css/theme.css               генерируемый слой токенов
 assets/css/style.css               структурная раскладка сайта
 assets/css/components.css          стили каталога компонентов
@@ -98,7 +99,8 @@ docs/                              спецификация, дорожная к
 - `components/contract.json` — машинно-читаемая структура того же контракта.
 - [Дорожная карта](docs/ROADMAP.md) — последовательность дальнейшего развития.
 - [Регламент управления](docs/GOVERNANCE.md) — совместимость токенов и приёмка релизов.
-- [Направление версии 0.3.4](docs/DESIGN-DIRECTION-0.3.4.md) — универсальная концепция дизайн-системы.
+- [Архитектура](docs/ARCHITECTURE.md) — слои системы и материальные семейства.
+- [Интеграция](docs/INTEGRATION.md) — подключение CSS и JavaScript API к стороннему приложению.
 - [Журнал изменений](CHANGELOG.md) — история версий.
 
 ## Лицензия
